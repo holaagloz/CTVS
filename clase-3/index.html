@@ -1,0 +1,1267 @@
+<!doctype html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clase 3 · Seguimiento de campañas y primeras métricas · CTVS</title>
+  <meta name="description" content="Clase 3 de la formación comercial digital de CTVS: revisar campañas después de publicarlas, leer las métricas principales, detectar señales de alerta y decidir con criterio.">
+  <meta name="author" content="Gloz Studio">
+  <!-- Material de clase privado: que no aparezca en buscadores. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#024AA9">
+  <meta name="color-scheme" content="light">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CR">
+  <meta property="og:site_name" content="Gloz Studio">
+  <meta property="og:title" content="Clase 3 · Seguimiento de campañas y primeras métricas">
+  <meta property="og:description" content="Formación comercial digital CTVS: métricas, aprendizaje, público, recomendaciones de Meta y decisiones de presupuesto.">
+  <meta property="og:image" content="https://www.studiogloz.com/og-imagen.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Gloz: detrás de cada post hay una estrategia">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300..800&family=Yeseva+One&display=swap">
+  <!-- Estilos de la Clase 1 (tokens y base), componentes de la Clase 2 y los nuevos de esta clase -->
+  <link rel="stylesheet" href="../css/estilos.css?v=2">
+  <link rel="stylesheet" href="../clase-2/css/clase-2.css?v=1">
+  <link rel="stylesheet" href="css/clase-3.css?v=1">
+
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+</head>
+<body>
+
+  <!-- Símbolos reutilizables: logo de Gloz e íconos de trazo -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="logo-gloz" viewBox="4.5 -71.5 211 73">
+      <path d="M32.50 1.50Q24.90 1.50 18.50-2.80Q12.10-7.10 8.30-15.35Q4.50-23.60 4.50-35L4.50-35Q4.50-46.50 8.45-54.75Q12.40-63 19.55-67.25Q26.70-71.50 36.10-71.50L36.10-71.50Q41.80-71.50 47.60-68.20L47.60-68.20Q49.80-67 52-65L52-65Q53.70-67.60 55.50-69.10L55.50-69.10Q57.30-70.40 57.50-70.50L57.50-70.50L60-70.50L60-51.50L56-51.50Q54.70-56.30 52.10-60.20L52.10-60.20Q49.70-64 46.15-66.50Q42.60-69 38-69L38-69Q31.10-69 26.55-61Q22-53 22-35L22-35Q22-17 26.05-9.50Q30.10-2 36.50-2L36.50-2Q40.20-2 43.20-6L43.20-6Q44.30-7.50 45.50-10L45.50-10L45.50-33L39.50-34.50L39.50-36L68-36L68-34.50L62-33L62 0.50L60.50 0.50Q53.20 0.50 49.40-3.50L49.40-3.50Q47.70-5.30 47-7.50L47-7.50Q45.60-5 43.70-3L43.70-3Q39.20 1.50 32.50 1.50L32.50 1.50Z"/>
+      <path d="M74 0L74-1.50L80-3L80-67L74-68.50L74-70L87-70Q96-70 96-61L96-61L96-3L102-1.50L102 0L74 0Z"/>
+      <path d="M134.50 1.50Q122.10 1.50 115.05-5.55Q108-12.60 108-25L108-25Q108-37.40 115.05-44.45Q122.10-51.50 134.50-51.50L134.50-51.50Q146.90-51.50 153.95-44.45Q161-37.40 161-25L161-25Q161-12.60 153.95-5.55Q146.90 1.50 134.50 1.50L134.50 1.50ZM134.50-0.50Q138.50-0.50 141.25-6.10Q144-11.70 144-25L144-25Q144-38.30 141.25-43.90Q138.50-49.50 134.50-49.50L134.50-49.50Q130.50-49.50 127.75-43.90Q125-38.30 125-25L125-25Q125-11.70 127.75-6.10Q130.50-0.50 134.50-0.50L134.50-0.50Z"/>
+      <path d="M169 0L169-2.50L197.50-47.50L179.50-47.50Q179.50-42 176.20-36.40L176.20-36.40Q174.90-34.30 173-32.50L173-32.50L170-32.50L170-50L215.50-50L215.50-47.50L187-2.50L206-2.50Q206-8.20 209.20-13.60L209.20-13.60Q210.60-15.90 212.50-17.50L212.50-17.50L215.50-17.50L215.50 0L169 0Z"/>
+    </symbol>
+    <symbol id="i-copiar" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-ojo" viewBox="0 0 48 48"><path d="M4 24s7-13 20-13 20 13 20 13-7 13-20 13S4 24 4 24z"/><circle cx="24" cy="24" r="6"/></symbol>
+    <symbol id="i-pensar" viewBox="0 0 48 48"><path d="M17 36v-3a12 12 0 1 1 14 0v3z"/><path d="M19 41h10M24 13v4M17 20l3 2M31 20l-3 2"/></symbol>
+    <symbol id="i-ajuste" viewBox="0 0 48 48"><path d="M8 14h20M36 14h4M8 34h4M20 34h20"/><circle cx="32" cy="14" r="4"/><circle cx="16" cy="34" r="4"/></symbol>
+    <symbol id="i-reloj" viewBox="0 0 48 48"><circle cx="24" cy="25" r="16"/><path d="M24 16v9l6 4M19 5h10"/></symbol>
+  </svg>
+
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- ========== BARRA FIJA: sección actual, cronómetro e índice ========== -->
+  <div class="barra" data-barra>
+    <div class="barra__fila">
+      <a class="barra__clase" href="#inicio">Clase 3</a>
+      <p class="barra__actual" aria-live="polite"><span class="barra__num" data-barra-num>·</span><span class="barra__tit" data-barra-tit>El recorrido de hoy</span></p>
+      <a class="barra__crono" href="#cronograma" data-crono-chip hidden><span class="barra__punto" aria-hidden="true"></span><span data-crono-chip-txt>00:00</span></a>
+      <button class="barra__indice" type="button" aria-expanded="false" aria-controls="indice" data-indice-btn>
+        <span class="barra__hamb" aria-hidden="true"><i></i><i></i></span>Índice
+      </button>
+    </div>
+    <span class="barra__progreso" aria-hidden="true"><span data-progreso></span></span>
+
+    <nav class="indice" id="indice" aria-label="Índice de la clase" data-indice hidden>
+      <div class="indice__cols">
+        <div>
+          <p class="indice__parte">Parte 1 · Leer la campaña</p>
+          <ol class="indice__lista">
+            <li><a href="#recorrido"><span>·</span>El recorrido de hoy</a></li>
+            <li><a href="#despues"><span>1</span>Después de publicar</a></li>
+            <li><a href="#metricas"><span>2</span>Leer las métricas</a></li>
+            <li><a href="#aprendizaje"><span>3</span>El proceso de aprendizaje</a></li>
+          </ol>
+          <p class="indice__parte">Parte 2 · Mejorar con criterio</p>
+          <ol class="indice__lista">
+            <li><a href="#publico"><span>4</span>¿Público correcto?</a></li>
+            <li><a href="#recomendaciones"><span>5</span>Recomendaciones de Meta</a></li>
+            <li><a href="#mejorar"><span>6</span>Herramientas para mejorar</a></li>
+          </ol>
+        </div>
+        <div>
+          <p class="indice__parte">Parte 3 · Decidir</p>
+          <ol class="indice__lista">
+            <li><a href="#pausar"><span>7</span>Pausar o crear otra campaña</a></li>
+            <li><a href="#presupuesto"><span>8</span>Presupuesto</a></li>
+            <li><a href="#ia"><span>9</span>IA y Meta AI</a></li>
+            <li><a href="#cierre"><span>✓</span>Cierre de la clase</a></li>
+            <li><a href="#recursos"><span>+</span>Recursos</a></li>
+          </ol>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <!-- ========== /BARRA FIJA ========== -->
+
+  <!-- ========== PORTADA ========== -->
+  <header class="portada" id="inicio">
+    <div class="marco sobre-azul">
+      <nav class="nav" aria-label="Gloz Studio">
+        <a class="nav__logo" href="https://www.studiogloz.com/" aria-label="Gloz Studio, ir al sitio web">
+          <svg aria-hidden="true" focusable="false"><use href="#logo-gloz"/></svg>
+        </a>
+        <p class="nav__doc">CTVS<span class="nav__doc-extra"> / Formación comercial digital</span></p>
+      </nav>
+
+      <div class="portada__grid">
+        <div class="portada__texto">
+          <h1 class="titulo">
+            <span class="titulo__a">Clase</span>
+            <span class="titulo__b">03</span>
+            <span class="titulo__c">Seguimiento de campañas y primeras métricas</span>
+          </h1>
+
+          <div class="proposito">
+            <p class="proposito__lbl">Objetivo de la clase</p>
+            <p>Que cada asesor aprenda a revisar sus campañas después de publicarlas, interpretar las métricas principales, detectar señales de alerta y tomar decisiones responsables para cuidar su presupuesto y mejorar los resultados.</p>
+          </div>
+
+          <dl class="datos">
+            <div class="dato">
+              <dt>Duración</dt>
+              <dd><span class="dato__num">90</span><span class="dato__ud">minutos</span></dd>
+            </div>
+            <div class="dato">
+              <dt>Módulos</dt>
+              <dd><span class="dato__num">9</span><span class="dato__ud">en el cronograma</span></dd>
+            </div>
+            <div class="dato">
+              <dt>Recursos</dt>
+              <dd><span class="dato__num">6</span><span class="dato__ud">interactivos</span></dd>
+            </div>
+          </dl>
+
+          <a class="boton" href="#recorrido">Empezar la clase
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+          </a>
+        </div>
+
+        <!-- Firma visual heredada de las clases anteriores: la ruta de hoy en tarjetas -->
+        <ol class="ruta" aria-label="La clase de hoy, por partes">
+          <li class="ruta__item" style="--i:0; --rot:-2deg">
+            <a class="ruta__card" href="#despues">
+              <span class="ruta__sem">Parte 1 · 00:00–00:35</span>
+              <span class="ruta__tit">Leer la campaña: qué pasa después de publicar</span>
+              <span class="ruta__clases">Módulos 1 a 3</span>
+            </a>
+            <svg class="ruta__flecha" viewBox="0 0 110 56" aria-hidden="true" focusable="false">
+              <path pathLength="1" d="M8 4c22 4 62 10 82 40"/>
+              <path pathLength="1" d="M78 41l13 6 2-14"/>
+            </svg>
+          </li>
+          <li class="ruta__item" style="--i:1; --rot:1.6deg">
+            <a class="ruta__card" href="#publico">
+              <span class="ruta__sem">Parte 2 · 00:35–01:05</span>
+              <span class="ruta__tit">Mejorar con criterio: público, recomendaciones y herramientas</span>
+              <span class="ruta__clases">Módulos 4 a 6</span>
+            </a>
+            <svg class="ruta__flecha" viewBox="0 0 110 56" aria-hidden="true" focusable="false">
+              <path pathLength="1" d="M8 4c22 4 62 10 82 40"/>
+              <path pathLength="1" d="M78 41l13 6 2-14"/>
+            </svg>
+          </li>
+          <li class="ruta__item" style="--i:2; --rot:-1.2deg">
+            <a class="ruta__card" href="#pausar">
+              <span class="ruta__sem">Parte 3 · 01:05–01:30</span>
+              <span class="ruta__tit">Decidir: pausar, ajustar el presupuesto y usar la IA</span>
+              <span class="ruta__clases">Módulos 7 a 9 y cierre</span>
+            </a>
+          </li>
+        </ol>
+      </div>
+
+      <p class="vertical" aria-hidden="true">Clase 3 · Formación comercial digital</p>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ========== RECORRIDO Y CRONOGRAMA ========== -->
+    <section class="recorrido" id="recorrido" data-seccion="·" data-titulo="El recorrido de hoy" aria-labelledby="t-recorrido">
+      <div class="wrap">
+        <div class="recorrido__top">
+          <div>
+            <h2 class="titular" id="t-recorrido">Publicar no es el final: <strong>es el comienzo del seguimiento</strong></h2>
+            <p class="intro">En la clase anterior construimos la primera campaña. Hoy vamos a aprender a mirarla con atención: qué nos dicen los números, qué señales merecen una revisión y cómo tomar decisiones sin actuar por ansiedad ni por miedo a tocar algo.</p>
+          </div>
+          <div class="poder">
+            <h3 class="sub">Lo que vamos a lograr</h3>
+            <ul class="lista">
+              <li>Revisar las campañas después de publicarlas.</li>
+              <li>Interpretar las métricas principales y relacionarlas entre sí.</li>
+              <li>Detectar señales de alerta en los números y en las conversaciones.</li>
+              <li>Tomar decisiones responsables para cuidar el presupuesto y mejorar los resultados.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Cronograma con cronómetro: la profesora lo inicia y la página marca el módulo en curso -->
+        <div class="crono" id="cronograma" data-crono data-crono-total="90">
+          <div class="crono__cab">
+            <div>
+              <h3 class="sub">Recorrido de los 90 minutos</h3>
+              <p class="crono__ayuda">Iniciá el cronómetro al empezar: el módulo en curso se marca solo y queda visible en la barra de arriba.</p>
+            </div>
+            <div class="crono__panel" data-crono-panel>
+              <p class="crono__reloj"><span data-crono-tiempo>00:00</span><span class="crono__total"> / 90:00</span></p>
+              <p class="crono__ahora" data-crono-ahora>Cronómetro detenido</p>
+              <div class="crono__btns">
+                <button class="btn btn--azul" type="button" data-crono-play>Iniciar</button>
+                <button class="btn btn--linea" type="button" data-crono-reset>Reiniciar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="crono__barra" aria-hidden="true" data-crono-barra>
+            <span style="--m:8">1</span><span style="--m:15">2</span><span style="--m:12">3</span><span style="--m:12">4</span><span style="--m:8">5</span><span style="--m:10">6</span><span style="--m:10">7</span><span style="--m:8">8</span><span style="--m:5">9</span><span style="--m:2">✓</span>
+            <i class="crono__aguja" data-crono-aguja></i>
+          </div>
+          <div class="crono__partes" aria-hidden="true">
+            <span style="--m:35">Parte 1 · 35 min</span><span style="--m:30">Parte 2 · 30 min</span><span style="--m:25">Parte 3 · 25 min</span>
+          </div>
+
+          <ol class="agenda" data-agenda>
+            <li data-min="0" data-dur="8"><span class="agenda__h">00:00–00:08</span><span class="agenda__d">8 min</span><a href="#despues">¿Qué sucede después de publicar una campaña?</a></li>
+            <li data-min="8" data-dur="15"><span class="agenda__h">00:08–00:23</span><span class="agenda__d">15 min</span><a href="#metricas">Aprender a leer las métricas del Administrador de anuncios</a></li>
+            <li data-min="23" data-dur="12"><span class="agenda__h">00:23–00:35</span><span class="agenda__d">12 min</span><a href="#aprendizaje">El proceso de aprendizaje de Meta</a></li>
+            <li data-min="35" data-dur="12"><span class="agenda__h">00:35–00:47</span><span class="agenda__d">12 min</span><a href="#publico">¿Estamos llegando al público correcto?</a></li>
+            <li data-min="47" data-dur="8"><span class="agenda__h">00:47–00:55</span><span class="agenda__d">8 min</span><a href="#recomendaciones">Las recomendaciones de Meta: ¿debemos aceptar todas?</a></li>
+            <li data-min="55" data-dur="10"><span class="agenda__h">00:55–01:05</span><span class="agenda__d">10 min</span><a href="#mejorar">Herramientas para mejorar una campaña</a></li>
+            <li data-min="65" data-dur="10"><span class="agenda__h">01:05–01:15</span><span class="agenda__d">10 min</span><a href="#pausar">¿Cuándo pausar una campaña y cuándo crear una nueva?</a></li>
+            <li data-min="75" data-dur="8"><span class="agenda__h">01:15–01:23</span><span class="agenda__d">8 min</span><a href="#presupuesto">Presupuesto: aumentar, mantener o disminuir</a></li>
+            <li data-min="83" data-dur="5"><span class="agenda__h">01:23–01:28</span><span class="agenda__d">5 min</span><a href="#ia">Herramientas de inteligencia artificial y Meta AI</a></li>
+            <li data-min="88" data-dur="2"><span class="agenda__h">01:28–01:30</span><span class="agenda__d">2 min</span><a href="#cierre">Cierre y margen de la clase</a></li>
+          </ol>
+          <p class="crono__nota">Las demostraciones en pantalla están incluidas en el tiempo de cada módulo. El cierre funciona también como margen para ajustar el ritmo del grupo.</p>
+        </div>
+      </div>
+    </section>
+    <!-- ========== /RECORRIDO ========== -->
+
+    <!-- ========== PARTE 1 ========== -->
+    <div class="parte" aria-hidden="true">
+      <div class="wrap parte__fila">
+        <span class="parte__n">1</span>
+        <p class="parte__txt"><span>Parte 1</span>Leer la campaña</p>
+      </div>
+    </div>
+
+    <!-- ========== MÓDULO 1. DESPUÉS DE PUBLICAR ========== -->
+    <section class="bloque" id="despues" data-seccion="1" data-titulo="¿Qué sucede después de publicar?" aria-labelledby="t-despues">
+      <div class="wrap">
+        <div class="dos dos--texto">
+          <div>
+            <p class="num-sec">Módulo 1 · 8 min</p>
+            <h2 class="titular" id="t-despues">¿Qué sucede <strong>después de publicar</strong> una campaña?</h2>
+            <p class="modo"><span class="modo__dot" aria-hidden="true"></span>Sin pantalla compartida</p>
+          </div>
+          <div class="texto">
+            <p>Publicar una campaña no significa que el trabajo terminó. Cuando activamos un anuncio comienza una etapa de seguimiento: necesitamos revisar qué está sucediendo y comprobar si la inversión está generando oportunidades.</p>
+            <p>No alcanza con crearla, activarla y esperar mensajes.</p>
+          </div>
+        </div>
+
+        <div class="revisar">
+          <h3 class="sub">1.1 · Durante el seguimiento podemos revisar</h3>
+          <ol class="revisar__grid">
+            <li><span class="revisar__n">1</span>Si la campaña y el anuncio están activos y se muestran correctamente.</li>
+            <li><span class="revisar__n">2</span>Si está consumiendo el presupuesto.</li>
+            <li><span class="revisar__n">3</span>Si está generando conversaciones.</li>
+            <li><span class="revisar__n">4</span>Cuánto estamos pagando, en promedio, por cada conversación.</li>
+            <li><span class="revisar__n">5</span>Qué tipo de personas están escribiendo y si muestran interés.</li>
+            <li><span class="revisar__n">6</span>Si aparece algún problema o alerta que requiera atención.</li>
+          </ol>
+        </div>
+
+        <!-- Secuencia de cuatro pasos: cada paso despliega su explicación -->
+        <div class="ciclo" data-tabs-box>
+          <div class="ciclo__cab">
+            <h3 class="sub">1.2 · Revisar no significa modificar todo el tiempo</h3>
+            <p class="intro">Una buena gestión requiere observar y analizar antes de hacer cambios. Si vemos un resultado que no nos gusta, primero intentamos entender qué puede estar pasando. <span class="js-solo">Tocá cada paso.</span></p>
+          </div>
+          <div class="ciclo__pasos" role="tablist" aria-label="Pasos del seguimiento" data-tabs>
+            <button class="ciclo__btn" role="tab" type="button" id="tab-c1" aria-controls="ci-1" aria-selected="true"><svg aria-hidden="true" focusable="false"><use href="#i-ojo"/></svg><span class="ciclo__n">1</span>Observar</button>
+            <button class="ciclo__btn" role="tab" type="button" id="tab-c2" aria-controls="ci-2" aria-selected="false" tabindex="-1"><svg aria-hidden="true" focusable="false"><use href="#i-pensar"/></svg><span class="ciclo__n">2</span>Analizar</button>
+            <button class="ciclo__btn" role="tab" type="button" id="tab-c3" aria-controls="ci-3" aria-selected="false" tabindex="-1"><svg aria-hidden="true" focusable="false"><use href="#i-ajuste"/></svg><span class="ciclo__n">3</span>Modificar</button>
+            <button class="ciclo__btn" role="tab" type="button" id="tab-c4" aria-controls="ci-4" aria-selected="false" tabindex="-1"><svg aria-hidden="true" focusable="false"><use href="#i-reloj"/></svg><span class="ciclo__n">4</span>Evaluar</button>
+          </div>
+          <div class="ciclo__paneles">
+            <div class="ciclo__panel" id="ci-1" role="tabpanel" aria-labelledby="tab-c1">
+              <p class="ciclo__tit">Observar</p>
+              <p>Revisar los resultados y detectar señales.</p>
+            </div>
+            <div class="ciclo__panel" id="ci-2" role="tabpanel" aria-labelledby="tab-c2">
+              <p class="ciclo__tit">Analizar</p>
+              <p>Pensar qué puede estar provocando esos resultados.</p>
+            </div>
+            <div class="ciclo__panel" id="ci-3" role="tabpanel" aria-labelledby="tab-c3">
+              <p class="ciclo__tit">Modificar</p>
+              <p>Hacer uno o, como máximo, dos cambios razonados.</p>
+            </div>
+            <div class="ciclo__panel" id="ci-4" role="tabpanel" aria-labelledby="tab-c4">
+              <p class="ciclo__tit">Evaluar</p>
+              <p>Dejar pasar un tiempo y comprobar cómo responde la campaña.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="contraste">
+          <div class="contraste__item">
+            <p class="contraste__lbl">No demuestra por sí solo un problema</p>
+            <p>Durante el primer día llegan pocas conversaciones.</p>
+          </div>
+          <div class="contraste__item contraste__item--alerta">
+            <p class="contraste__lbl">Merece una revisión</p>
+            <p>Pasan varios días, la campaña consume una parte importante del presupuesto y casi no genera resultados.</p>
+          </div>
+        </div>
+
+        <p class="manifiesto" data-reveal><span class="manifiesto__lbl">Idea importante</span>No debemos modificar una campaña por ansiedad ni dejarla funcionando indefinidamente por miedo a tocar algo. Tenemos que <span class="subraya">decidir<svg viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M3 11C70 4 160 3 297 8"/></svg></span> a partir de lo que observamos.</p>
+      </div>
+    </section>
+    <!-- ========== /MÓDULO 1 ========== -->
+
+    <!-- ========== MÓDULO 2. MÉTRICAS ========== -->
+    <section class="bloque bloque--blanco" id="metricas" data-seccion="2" data-titulo="Leer las métricas del Administrador de anuncios" aria-labelledby="t-metricas">
+      <div class="wrap">
+        <p class="num-sec">Módulo 2 · 15 min</p>
+        <h2 class="titular" id="t-metricas">Aprender a leer las <strong>métricas</strong> del Administrador de anuncios</h2>
+        <p class="intro">Antes de decidir si una campaña funciona o necesita cambios, tenemos que entender los números que nos muestra Meta. No hace falta ser experto en estadísticas: necesitamos comprender las métricas principales y relacionarlas entre sí.</p>
+
+        <aside class="pantalla" aria-label="Momento de compartir pantalla">
+          <div class="pantalla__barra">
+            <span class="pantalla__puntos" aria-hidden="true"><i></i><i></i><i></i></span>
+            <a class="pantalla__url" href="https://adsmanager.facebook.com/" target="_blank" rel="noopener">adsmanager.facebook.com</a>
+            <span class="pantalla__vivo">En pantalla</span>
+          </div>
+          <div class="pantalla__cuerpo">
+            <p class="pantalla__lbl">La profesora comparte pantalla antes de explicar cada métrica</p>
+            <p>Primero muestra dónde se encuentra cada indicador en el Administrador de anuncios y luego volvemos a la página para leer la explicación.</p>
+          </div>
+        </aside>
+
+        <!-- Panel de métricas de ejemplo: cada columna abre su explicación -->
+        <div class="panel-am" data-tabs-box>
+          <div class="am__barra">
+            <span class="pantalla__puntos" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="am__url">Administrador de anuncios · interfaz ilustrativa</span>
+            <span class="panel-am__fict">Cifras ficticias</span>
+          </div>
+          <div class="panel-am__fila" aria-hidden="true">
+            <span class="am__on"></span><span class="panel-am__nombre">Liberty | Internet hogar | [zona] | WhatsApp</span><span class="panel-am__estado">Activa</span>
+          </div>
+          <p class="panel-am__ayuda js-solo">Tocá cada columna para ver qué significa.</p>
+          <div class="panel-am__cols" role="tablist" aria-label="Métricas principales" data-tabs>
+            <button class="panel-am__col" role="tab" type="button" id="tab-m1" aria-controls="me-1" aria-selected="true"><span>Alcance</span><strong>5.000</strong></button>
+            <button class="panel-am__col" role="tab" type="button" id="tab-m2" aria-controls="me-2" aria-selected="false" tabindex="-1"><span>Impresiones</span><strong>8.000</strong></button>
+            <button class="panel-am__col" role="tab" type="button" id="tab-m3" aria-controls="me-3" aria-selected="false" tabindex="-1"><span>Resultados</span><strong>30</strong></button>
+            <button class="panel-am__col" role="tab" type="button" id="tab-m4" aria-controls="me-4" aria-selected="false" tabindex="-1"><span>Costo por resultado</span><strong>₡500</strong></button>
+            <button class="panel-am__col" role="tab" type="button" id="tab-m5" aria-controls="me-5" aria-selected="false" tabindex="-1"><span>Importe gastado</span><strong>₡15.000</strong></button>
+            <button class="panel-am__col" role="tab" type="button" id="tab-m6" aria-controls="me-6" aria-selected="false" tabindex="-1"><span>CTR</span><strong>2%</strong></button>
+            <button class="panel-am__col" role="tab" type="button" id="tab-m7" aria-controls="me-7" aria-selected="false" tabindex="-1"><span>Frecuencia</span><strong>1,6</strong></button>
+          </div>
+
+          <div class="panel-am__cuerpo">
+            <article class="met" id="me-1" role="tabpanel" aria-labelledby="tab-m1">
+              <p class="met__n">2.1</p>
+              <h3 class="met__tit">Alcance</h3>
+              <p class="met__def">Indica cuántas personas diferentes vieron nuestro anuncio.</p>
+              <p class="met__ej"><span>Ejemplo</span>Si el alcance es 5.000, significa que aproximadamente 5.000 personas únicas recibieron el anuncio.</p>
+              <p class="met__para"><span>¿Para qué nos sirve?</span>Nos ayuda a saber a cuántas personas llegamos. Tener mucho alcance no significa necesariamente que consigamos clientes potenciales.</p>
+            </article>
+            <article class="met" id="me-2" role="tabpanel" aria-labelledby="tab-m2">
+              <p class="met__n">2.2</p>
+              <h3 class="met__tit">Impresiones</h3>
+              <p class="met__def">Indican cuántas veces se mostró el anuncio en total.</p>
+              <p class="met__ej"><span>Ejemplo</span>Si tenemos 5.000 de alcance y 8.000 impresiones, el anuncio se mostró 8.000 veces a 5.000 personas diferentes; algunas lo vieron más de una vez.</p>
+              <p class="met__para"><span>¿Para qué nos sirve?</span>Sirven para entender cuántas veces se entregó el anuncio.</p>
+            </article>
+            <article class="met" id="me-3" role="tabpanel" aria-labelledby="tab-m3">
+              <p class="met__n">2.3</p>
+              <h3 class="met__tit">Resultados</h3>
+              <p class="met__def">Son las acciones que Meta registra según el objetivo y la configuración de la campaña. En una campaña orientada a conversaciones, nos interesa observar las conversaciones iniciadas que registra Meta.</p>
+              <p class="met__ej"><span>Ejemplo</span>Una campaña consiguió 35 conversaciones. Eso no significa que haya concretado 35 ventas.</p>
+              <p class="met__para"><span>¿Para qué nos sirve?</span>Una conversación es una oportunidad, no una venta confirmada.</p>
+            </article>
+            <article class="met" id="me-4" role="tabpanel" aria-labelledby="tab-m4">
+              <p class="met__n">2.4</p>
+              <h3 class="met__tit">Costo por resultado</h3>
+              <p class="met__def">Indica cuánto estamos pagando, en promedio, por cada resultado obtenido.</p>
+              <p class="met__ej"><span>Ejemplo</span>Si invertimos ₡15.000 y conseguimos 30 conversaciones, el costo promedio es ₡500 por conversación.</p>
+              <p class="met__para"><span>¿Para qué nos sirve?</span>Nos permite relacionar la inversión con los resultados. Debemos evaluar si ese costo es razonable para nuestro presupuesto y nuestro negocio.</p>
+            </article>
+            <article class="met" id="me-5" role="tabpanel" aria-labelledby="tab-m5">
+              <p class="met__n">2.5</p>
+              <h3 class="met__tit">Importe gastado</h3>
+              <p class="met__def">Indica cuánto dinero consumió la campaña hasta el momento en que consultamos los datos.</p>
+              <p class="met__ej"><span>Ejemplo</span>No es lo mismo conseguir 20 conversaciones invirtiendo ₡10.000 que conseguirlas invirtiendo ₡30.000.</p>
+              <p class="met__para"><span>¿Para qué nos sirve?</span>Siempre debemos mirar el gasto junto con la cantidad y la calidad de los resultados.</p>
+            </article>
+            <article class="met" id="me-6" role="tabpanel" aria-labelledby="tab-m6">
+              <p class="met__n">2.6</p>
+              <h3 class="met__tit">CTR (porcentaje de clics)</h3>
+              <p class="met__def">Muestra qué proporción de impresiones generó clics, según la variante de CTR que estemos consultando.</p>
+              <p class="met__ej"><span>Ejemplo</span>Si el anuncio tuvo 1.000 impresiones y 20 clics, ese CTR es del 2%.</p>
+              <p class="met__para"><span>¿Para qué nos sirve?</span>Puede ayudar a observar si el anuncio despierta interés para interactuar. Un CTR alto no garantiza que las personas sean compradores potenciales.</p>
+            </article>
+            <article class="met" id="me-7" role="tabpanel" aria-labelledby="tab-m7">
+              <p class="met__n">2.7</p>
+              <h3 class="met__tit">Frecuencia</h3>
+              <p class="met__def">Indica cuántas veces, en promedio, una persona vio el anuncio.</p>
+              <p class="met__ej"><span>Ejemplo</span>Si tenemos 4.000 impresiones y 2.000 personas de alcance, la frecuencia es 2.</p>
+              <p class="met__para"><span>¿Para qué nos sirve?</span>Si aumenta, observemos si los resultados se mantienen o empeoran. Una frecuencia elevada no significa automáticamente que el anuncio esté funcionando mal.</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Tres ejemplos con la misma inversión -->
+        <div class="ejemplos" data-ejemplos>
+          <div class="ejemplos__cab">
+            <div>
+              <p class="etiqueta">Tres ejemplos visuales</p>
+              <h3 class="sub">Comparemos campañas con la misma inversión</h3>
+              <p class="intro">Una misma cantidad de dinero puede generar resultados muy diferentes.</p>
+            </div>
+            <p class="fict"><strong>Cifras ficticias.</strong> Se utilizan únicamente con fines didácticos.</p>
+          </div>
+
+          <!-- Comparación rápida en barras -->
+          <div class="barras3" data-barras3>
+            <div class="barras3__cab">
+              <p class="barras3__lbl">Comparar por</p>
+              <div class="seg seg--claro" role="group" aria-label="Qué comparar">
+                <button type="button" class="seg__btn" aria-pressed="false" data-b3="gasto">Importe gastado</button>
+                <button type="button" class="seg__btn" aria-pressed="true" data-b3="conv">Conversaciones</button>
+                <button type="button" class="seg__btn" aria-pressed="false" data-b3="costo">Costo por conversación</button>
+              </div>
+            </div>
+            <ul class="barras3__lista">
+              <li class="barras3__fila barras3__fila--ok" data-gasto="15000" data-conv="30" data-costo="500">
+                <span class="barras3__nom">Ejemplo 1</span><span class="barras3__pista"><b></b></span><span class="barras3__val" data-b3-val>30</span>
+              </li>
+              <li class="barras3__fila barras3__fila--pend" data-gasto="15000" data-conv="12" data-costo="1250">
+                <span class="barras3__nom">Ejemplo 2</span><span class="barras3__pista"><b></b></span><span class="barras3__val" data-b3-val>12</span>
+              </li>
+              <li class="barras3__fila barras3__fila--alerta" data-gasto="15000" data-conv="2" data-costo="7500">
+                <span class="barras3__nom">Ejemplo 3</span><span class="barras3__pista"><b></b></span><span class="barras3__val" data-b3-val>2</span>
+              </li>
+            </ul>
+            <p class="barras3__nota" data-b3-nota aria-live="polite">Con la misma inversión, el Ejemplo 1 consigue 15 veces más conversaciones que el Ejemplo 3.</p>
+          </div>
+
+          <div class="ejemplos__grid">
+            <article class="ej ej--ok">
+              <p class="ej__estado">Ejemplo 1 · Buen rendimiento</p>
+              <dl class="ej__datos">
+                <div><dt>Importe gastado</dt><dd>₡15.000</dd></div>
+                <div><dt>Conversaciones</dt><dd>30</dd></div>
+                <div><dt>Alcance</dt><dd>5.000 personas</dd></div>
+                <div><dt>Impresiones</dt><dd>8.000</dd></div>
+                <div class="ej__clave"><dt>Costo por conversación</dt><dd>₡500</dd></div>
+              </dl>
+              <p class="ej__txt"><span>¿Qué observamos?</span>La campaña genera conversaciones a un costo conveniente dentro de este ejemplo. Tiene resultados y un volumen de contactos que podemos seguir evaluando.</p>
+              <p class="ej__txt"><span>¿Qué podemos hacer?</span>Mantener el seguimiento y comprobar que las conversaciones sean de personas interesadas. No modificarla solamente por querer hacer algo.</p>
+            </article>
+            <article class="ej ej--pend">
+              <p class="ej__estado">Ejemplo 2 · Necesita mejoras</p>
+              <dl class="ej__datos">
+                <div><dt>Importe gastado</dt><dd>₡15.000</dd></div>
+                <div><dt>Conversaciones</dt><dd>12</dd></div>
+                <div><dt>Alcance</dt><dd>4.800 personas</dd></div>
+                <div><dt>Impresiones</dt><dd>9.000</dd></div>
+                <div class="ej__clave"><dt>Costo por conversación</dt><dd>₡1.250</dd></div>
+              </dl>
+              <p class="ej__txt"><span>¿Qué observamos?</span>La campaña consigue conversaciones, pero paga más del doble por cada una que en el primer ejemplo.</p>
+              <p class="ej__txt"><span>¿Qué podemos hacer?</span>Revisar creatividad, atractivo de la promoción, público e intereses y calidad de los contactos. No necesariamente hay que pausarla: primero identificar qué puede estar afectando los resultados.</p>
+            </article>
+            <article class="ej ej--alerta">
+              <p class="ej__estado">Ejemplo 3 · Mal rendimiento</p>
+              <dl class="ej__datos">
+                <div><dt>Importe gastado</dt><dd>₡15.000</dd></div>
+                <div><dt>Conversaciones</dt><dd>2</dd></div>
+                <div><dt>Alcance</dt><dd>5.200 personas</dd></div>
+                <div><dt>Impresiones</dt><dd>14.000</dd></div>
+                <div class="ej__clave"><dt>Costo por conversación</dt><dd>₡7.500</dd></div>
+              </dl>
+              <p class="ej__txt"><span>¿Qué observamos?</span>La campaña consumió la misma inversión, pero solamente generó dos conversaciones. Es una señal importante de que algo puede estar fallando.</p>
+              <p class="ej__txt"><span>¿Qué podemos hacer?</span>Revisar configuración, destino de mensajes, público, creatividad y oferta. Si ya se probaron mejoras razonables y no responde, evaluar pausarla y replantear la estrategia.</p>
+            </article>
+          </div>
+
+          <div class="aviso aviso--alerta">
+            <p class="aviso__lbl">Importante</p>
+            <p>Estos ejemplos no establecen costos ideales ni parámetros universales. Un costo conveniente depende del servicio, la zona, la oferta, el presupuesto y la calidad de los contactos.</p>
+          </div>
+        </div>
+
+        <!-- Calculadora: costo por conversación -->
+        <div class="costo" data-costo>
+          <div class="costo__lado">
+            <p class="etiqueta">Calculadora · Costo por conversación</p>
+            <h3 class="sub">Inversión dividida por la cantidad de conversaciones</h3>
+            <p class="costo__aviso"><strong>No es el costo por venta:</strong> una conversación es una oportunidad que todavía debe ser atendida.</p>
+          </div>
+          <div class="costo__calc">
+            <p class="costo__practica">Probá con tus números o con los de los ejemplos:</p>
+            <div class="costo__campos">
+              <label class="costo__campo"><span>Inversión (₡)</span><input type="number" inputmode="numeric" min="0" step="500" value="15000" data-costo-gasto></label>
+              <span class="costo__op" aria-hidden="true">÷</span>
+              <label class="costo__campo"><span>Conversaciones</span><input type="number" inputmode="numeric" min="0" step="1" value="30" data-costo-conv></label>
+            </div>
+            <p class="costo__res" aria-live="polite"><span class="costo__lbl">Costo promedio por conversación</span><span class="costo__num" data-costo-res>₡500</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ========== /MÓDULO 2 ========== -->
+
+    <!-- ========== MÓDULO 3. APRENDIZAJE ========== -->
+    <section class="bloque" id="aprendizaje" data-seccion="3" data-titulo="El proceso de aprendizaje de Meta" aria-labelledby="t-aprendizaje">
+      <div class="wrap">
+        <div class="dos dos--texto">
+          <div>
+            <p class="num-sec">Módulo 3 · 12 min</p>
+            <h2 class="titular" id="t-aprendizaje">El proceso de <strong>aprendizaje</strong> de Meta</h2>
+            <p class="modo"><span class="modo__dot" aria-hidden="true"></span>Recurso visual · sin demostración obligatoria</p>
+          </div>
+          <div class="texto">
+            <p>Cuando activamos una campaña, Meta necesita tiempo y resultados para conocer mejor qué personas tienen más probabilidades de realizar la acción que buscamos. A ese período inicial se lo conoce como <strong>fase de aprendizaje.</strong></p>
+          </div>
+        </div>
+
+        <!-- Línea de tiempo simple -->
+        <ol class="linea" data-reveal>
+          <li class="linea__item" style="--i:0">
+            <span class="linea__n">1</span>
+            <p class="linea__tit">Campaña recién publicada</p>
+            <p>Empieza a mostrarse y a recibir las primeras interacciones.</p>
+          </li>
+          <li class="linea__item" style="--i:1">
+            <span class="linea__n">2</span>
+            <p class="linea__tit">Meta reúne información</p>
+            <p>Observa quiénes interactúan con el anuncio y quiénes terminan iniciando una conversación.</p>
+          </li>
+          <li class="linea__item" style="--i:2">
+            <span class="linea__n">3</span>
+            <p class="linea__tit">La entrega se va optimizando</p>
+            <p>Con esa información intenta mostrar el anuncio a las personas con más probabilidades de escribir.</p>
+          </li>
+        </ol>
+
+        <div class="dos dos--texto aprende3">
+          <div>
+            <h3 class="sub">3.1 · ¿Qué significa que una campaña esté aprendiendo?</h3>
+            <p class="intro">Imaginemos que publicamos un anuncio para conseguir conversaciones por WhatsApp. Al principio, Meta todavía está reuniendo información y, con ella, intenta mejorar la entrega.</p>
+            <p class="intro">Durante esta etapa, los resultados pueden variar. Un día podemos recibir más mensajes y otro día menos. <strong>Eso no significa automáticamente que la campaña esté fallando.</strong></p>
+          </div>
+          <div class="ref50">
+            <p class="ref50__lbl">3.2 · ¿Cuándo termina el aprendizaje?</p>
+            <p class="ref50__num">≈ 50 <span>eventos de optimización</span></p>
+            <p class="ref50__dias">en un período de 7 días</p>
+            <p class="ref50__txt">Es la <strong>referencia habitual</strong> de Meta para que un conjunto de anuncios pueda salir de la fase de aprendizaje. Es una referencia, no una garantía de buenos resultados ni una regla idéntica para todas las campañas.</p>
+            <p class="ref50__txt">Si una campaña recibe pocos resultados, puede tardar más en reunir información o permanecer en <strong>aprendizaje limitado.</strong></p>
+          </div>
+        </div>
+
+        <div class="cambios">
+          <div>
+            <h3 class="sub">3.3 · ¿Qué cambios pueden afectar el aprendizaje?</h3>
+            <p class="intro">Algunos cambios importantes pueden hacer que Meta vuelva a evaluar la entrega o que el conjunto de anuncios entre nuevamente en aprendizaje.</p>
+          </div>
+          <ul class="cambios__lista">
+            <li>Aumentar el presupuesto de manera muy brusca.</li>
+            <li>Cambiar significativamente la segmentación.</li>
+            <li>Modificar elementos importantes de la configuración.</li>
+            <li>Realizar cambios relevantes en el anuncio o en la estrategia de entrega.</li>
+          </ul>
+          <p class="cambios__nota">No todos los cambios tienen el mismo impacto. Una modificación pequeña no necesariamente reinicia el aprendizaje. Por eso conviene evitar cambios bruscos y evaluar cómo responde la campaña.</p>
+        </div>
+
+        <div class="uno-dos">
+          <div class="uno-dos__vis" aria-hidden="true">
+            <span class="uno-dos__chip">1 cambio</span>
+            <span class="uno-dos__chip">o 2 como máximo</span>
+            <span class="uno-dos__flecha">→</span>
+            <span class="uno-dos__chip uno-dos__chip--t">Tiempo para observar</span>
+          </div>
+          <div>
+            <h3 class="sub">3.4 · ¿Por qué evitar muchos cambios al mismo tiempo?</h3>
+            <p>Es recomendable modificar una cosa o, como máximo, dos, y después dejar pasar un tiempo para observar cómo responde la campaña. Luego podemos realizar otro ajuste si hace falta. No significa que hacer dos cambios sea necesariamente negativo: buscamos evitar modificar constantemente la campaña sin darle tiempo para mostrar cómo responde.</p>
+          </div>
+        </div>
+
+        <p class="manifiesto" data-reveal><span class="manifiesto__lbl">Para recordar</span>Una campaña necesita tiempo y datos para optimizarse. No confundamos paciencia con dejar una campaña que consume presupuesto sin resultados: hay que encontrar el <span class="subraya">equilibrio.<svg viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M3 11C70 4 160 3 297 8"/></svg></span></p>
+      </div>
+    </section>
+    <!-- ========== /MÓDULO 3 ========== -->
+
+    <!-- ========== PARTE 2 ========== -->
+    <div class="parte" aria-hidden="true">
+      <div class="wrap parte__fila">
+        <span class="parte__n">2</span>
+        <p class="parte__txt"><span>Parte 2</span>Mejorar con criterio</p>
+      </div>
+    </div>
+
+    <!-- ========== MÓDULO 4. PÚBLICO CORRECTO ========== -->
+    <section class="bloque bloque--blanco" id="publico" data-seccion="4" data-titulo="¿Estamos llegando al público correcto?" aria-labelledby="t-publico">
+      <div class="wrap">
+        <p class="num-sec">Módulo 4 · 12 min</p>
+        <h2 class="titular" id="t-publico">¿Estamos llegando al <strong>público correcto?</strong></h2>
+        <p class="intro">No alcanza con mirar cuántas conversaciones genera una campaña. También tenemos que observar qué sucede con esas conversaciones: puede haber mensajes, pero las personas no responder después del primer contacto, no mostrar interés o no avanzar en la consulta.</p>
+
+        <aside class="pantalla" aria-label="Momento de compartir pantalla">
+          <div class="pantalla__barra">
+            <span class="pantalla__puntos" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="pantalla__url">Ads Manager · Conjunto de anuncios · Público</span>
+            <span class="pantalla__vivo">En pantalla</span>
+          </div>
+          <div class="pantalla__cuerpo">
+            <p class="pantalla__lbl">La profesora comparte pantalla: segmentación del conjunto de anuncios</p>
+            <p>Dónde revisar la segmentación y dónde consultar o modificar las opciones de público e intereses disponibles en esa cuenta. No todas las cuentas muestran exactamente las mismas opciones.</p>
+          </div>
+        </aside>
+
+        <!-- 4.1 La historia en WhatsApp -->
+        <div class="chat-ej">
+          <div class="chat-ej__txt">
+            <p class="etiqueta">4.1 · El interés real de las personas que escriben</p>
+            <p class="chat-ej__desc">Un anuncio de internet para el hogar consigue 25 conversaciones en los primeros días. A simple vista parece un buen resultado…</p>
+            <p class="chat-ej__mas">Pero al revisar WhatsApp vemos que muchas personas preguntan solamente el precio y después desaparecen. Puede ser una señal de curiosidad sin suficiente intención de contratar. <strong>No demuestra por sí solo que el público sea incorrecto:</strong> también puede depender de la oferta, la creatividad, el momento o la atención comercial.</p>
+          </div>
+          <div class="chat" aria-label="Ejemplo ilustrativo de conversación por WhatsApp">
+            <p class="chat__msg chat__msg--cliente">Hola, ¿precio?</p>
+            <p class="chat__msg chat__msg--asesor">¡Hola! Con gusto te ayudo. ¿En qué zona necesitás el servicio?</p>
+            <p class="chat__sin">Sin respuesta</p>
+          </div>
+        </div>
+
+        <!-- 4.2 · 4.3 · 4.4: tres lugares donde mirar -->
+        <div class="mirar">
+          <h3 class="sub">Tres lugares donde mirar antes de cambiar la campaña</h3>
+          <div class="mirar__grid">
+            <article class="mirar__item">
+              <p class="mirar__n">4.2</p>
+              <h4>Los intereses y la segmentación</h4>
+              <p>Según las opciones de la cuenta, podemos probar otros intereses, quitar algunos que no parecen aportar, revisar si el público es demasiado amplio y comprobar que las ubicaciones correspondan a las zonas donde podemos vender.</p>
+              <p class="mirar__nota">No existe una lista mágica de intereses que garantice ventas. Además, Meta puede usar señales adicionales para distribuir los anuncios: seleccionar un interés no garantiza que todas las personas alcanzadas tengan esa característica.</p>
+            </article>
+            <article class="mirar__item">
+              <p class="mirar__n">4.3</p>
+              <h4>La creatividad y el mensaje</h4>
+              <p>Un diseño llamativo que no explica qué se ofrece, cuál es el beneficio o las condiciones puede atraer contactos poco interesados.</p>
+              <ul class="lista lista--2 mirar__preg">
+                <li>¿El anuncio explica claramente qué estamos ofreciendo?</li>
+                <li>¿La promoción se entiende?</li>
+                <li>¿El beneficio principal está visible?</li>
+                <li>¿El mensaje atrae a personas que podrían necesitar el servicio?</li>
+                <li>¿Lo que comunica el anuncio coincide con lo que ofrecemos por WhatsApp?</li>
+              </ul>
+            </article>
+            <article class="mirar__item mirar__item--yo">
+              <p class="mirar__n">4.4</p>
+              <h4>Nuestra atención comercial</h4>
+              <p>No podemos responsabilizar siempre a la publicidad. Puede ocurrir que respondamos demasiado tarde, que la respuesta sea fría o automática, que no contestemos lo que preguntaron o que enviemos demasiada información de golpe.</p>
+              <p class="mirar__nota">Antes de modificar una campaña, revisemos si aprovechamos las oportunidades que llegan. La atención, el seguimiento y el cierre se trabajan con más profundidad en la clase 4.</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- 4.5 Actividad: comparador de calidad de contactos -->
+        <div class="ab" data-ab>
+          <div class="ab__cab">
+            <p class="actividad__lbl">4.5 · Actividad · Cantidad versus calidad</p>
+            <h3 class="sub">¿Cuál de estas dos campañas te parece más conveniente?</h3>
+            <p class="ab__ayuda js-solo">Elegí una antes de ver el resultado.</p>
+          </div>
+          <div class="ab__grid">
+            <button type="button" class="ab__card" data-ab-op="a" aria-pressed="false">
+              <span class="ab__letra">A</span>
+              <span class="ab__lbl">Conversaciones</span>
+              <span class="ab__num">50</span>
+              <span class="ab__oculto"><span class="ab__lbl">Contactos con interés concreto</span><span class="ab__num ab__num--chico">10</span><span class="ab__prop"><b style="--p:.2"></b><em>20%</em></span></span>
+            </button>
+            <button type="button" class="ab__card" data-ab-op="b" aria-pressed="false">
+              <span class="ab__letra">B</span>
+              <span class="ab__lbl">Conversaciones</span>
+              <span class="ab__num">30</span>
+              <span class="ab__oculto"><span class="ab__lbl">Contactos con interés concreto</span><span class="ab__num ab__num--chico">15</span><span class="ab__prop"><b style="--p:.5"></b><em>50%</em></span></span>
+            </button>
+          </div>
+          <div class="ab__res" data-ab-res aria-live="polite">
+            <p class="ab__fb" data-ab-fb></p>
+            <p>La campaña B consiguió menos conversaciones, pero una proporción mayor de contactos interesados. <strong>La cantidad de mensajes no cuenta toda la historia:</strong> por eso relacionamos los datos de Meta con lo que realmente sucede en WhatsApp.</p>
+            <p class="ab__nota">“Contactos con interés concreto” es una clasificación ilustrativa basada en la revisión de los mensajes; no es una métrica automática que Meta calcule. Cifras ficticias.</p>
+          </div>
+          <div class="actividad__acc">
+            <button type="button" class="btn btn--linea btn--chico" data-ab-reset hidden>Volver a elegir</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ========== /MÓDULO 4 ========== -->
+
+    <!-- ========== MÓDULO 5. RECOMENDACIONES DE META ========== -->
+    <section class="bloque" id="recomendaciones" data-seccion="5" data-titulo="Las recomendaciones de Meta" aria-labelledby="t-reco">
+      <div class="wrap">
+        <p class="num-sec">Módulo 5 · 8 min</p>
+        <h2 class="titular" id="t-reco">Las recomendaciones de Meta: <strong>¿debemos aceptar todas?</strong></h2>
+        <p class="intro">Cuando activamos una campaña, Meta puede mostrar recomendaciones para intentar mejorar su rendimiento. Algunas pueden ser útiles, pero no significa que debamos aceptarlas automáticamente.</p>
+
+        <aside class="pantalla" aria-label="Momento de compartir pantalla">
+          <div class="pantalla__barra">
+            <span class="pantalla__puntos" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="pantalla__url">Ads Manager · Recomendaciones</span>
+            <span class="pantalla__vivo">En pantalla</span>
+          </div>
+          <div class="pantalla__cuerpo">
+            <p class="pantalla__lbl">La profesora comparte pantalla: dónde aparecen las recomendaciones</p>
+            <p>Cómo abrirlas para leer qué cambio propone Meta. Las recomendaciones y su ubicación pueden variar según la cuenta.</p>
+          </div>
+        </aside>
+
+        <div class="reco3">
+          <h3 class="sub">5.1 · Ejemplos de recomendaciones</h3>
+          <div class="reco3__grid">
+            <article class="reco3__item">
+              <p class="reco3__tag">Meta sugiere</p>
+              <h4>Aumentar el presupuesto</h4>
+              <p>Antes de hacerlo, preguntémonos si tenemos dinero disponible, si la campaña está funcionando bien, si el costo por conversación justifica invertir más y si podemos atender más contactos.</p>
+              <p class="reco3__clave">No tiene sentido aumentar el presupuesto de una campaña que todavía no demuestra buenos resultados.</p>
+            </article>
+            <article class="reco3__item">
+              <p class="reco3__tag">Meta sugiere</p>
+              <h4>Agregar otro anuncio</h4>
+              <p>No significa automáticamente que se duplicará el gasto: la distribución depende de cómo esté configurado el presupuesto (a nivel de campaña o de conjunto de anuncios) y de cómo Meta entregue los anuncios.</p>
+              <p class="reco3__clave">Revisemos si tenemos una creatividad que aporte algo diferente y si el presupuesto permite probarla.</p>
+            </article>
+            <article class="reco3__item">
+              <p class="reco3__tag">Meta sugiere</p>
+              <h4>Ampliar el público</h4>
+              <p>Puede ayudar a llegar a más personas, pero si el asesor tiene zonas específicas de cobertura debe comprobar que la expansión no alcance a personas a las que no puede ofrecer el servicio.</p>
+              <p class="reco3__clave">Las zonas autorizadas siguen siendo la condición principal.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="cinco">
+          <h3 class="sub">5.2 · Cinco preguntas antes de aceptar una recomendación</h3>
+          <ol class="cinco__lista">
+            <li><span>1</span>¿Qué cambio me está proponiendo Meta?</li>
+            <li><span>2</span>¿Qué busca conseguir con ese cambio?</li>
+            <li><span>3</span>¿Cómo puede afectar mi presupuesto?</li>
+            <li><span>4</span>¿Realmente necesito hacer ese cambio?</li>
+            <li><span>5</span>¿Cómo voy a comprobar si funcionó?</li>
+          </ol>
+        </div>
+
+        <!-- Actividad: evaluador de recomendaciones -->
+        <div class="evalua" data-evalua>
+          <div class="evalua__cab">
+            <p class="actividad__lbl">Actividad · Evaluador de recomendaciones</p>
+            <h3 class="sub">¿Qué harías con cada recomendación?</h3>
+            <p class="evalua__ayuda">Tres situaciones ficticias. Ninguna opción es correcta en todos los casos: lo importante es el motivo de la decisión.</p>
+          </div>
+          <ol class="evalua__lista">
+            <li class="caso" data-caso>
+              <div class="caso__aviso">
+                <span class="caso__meta" aria-hidden="true">Meta</span>
+                <p><strong>“Aumentá tu presupuesto para conseguir más resultados.”</strong></p>
+              </div>
+              <p class="caso__ctx"><span>Tu situación</span>La campaña lleva dos días, tiene pocas conversaciones y el costo por conversación está más alto de lo que esperabas.</p>
+              <div class="caso__ops" role="group" aria-label="Tu decisión">
+                <button type="button" class="caso__op" data-op="aceptar" aria-pressed="false">Aceptar</button>
+                <button type="button" class="caso__op" data-op="todavia" aria-pressed="false">No aceptar todavía</button>
+                <button type="button" class="caso__op" data-op="analizar" aria-pressed="false">Analizar primero</button>
+              </div>
+              <div class="caso__fbs" aria-live="polite">
+                <p class="caso__fb" data-fb="aceptar"><strong>Si aceptás:</strong> invertirías más en una campaña que todavía no demuestra buenos resultados, y un aumento brusco puede alterar la entrega. Conviene esperar a entender qué está pasando.</p>
+                <p class="caso__fb" data-fb="todavia"><strong>Si no aceptás todavía:</strong> es una decisión razonable. Primero observamos cómo evoluciona y revisamos qué puede estar afectando el costo antes de invertir más.</p>
+                <p class="caso__fb" data-fb="analizar"><strong>Si analizás primero:</strong> también tiene sentido. Repasá las cinco preguntas: ¿tenés dinero disponible?, ¿el costo justifica invertir más?, ¿podés atender más contactos?</p>
+              </div>
+            </li>
+            <li class="caso" data-caso>
+              <div class="caso__aviso">
+                <span class="caso__meta" aria-hidden="true">Meta</span>
+                <p><strong>“Agregá otro anuncio a este conjunto.”</strong></p>
+              </div>
+              <p class="caso__ctx"><span>Tu situación</span>La campaña funciona de forma estable y ya tenés preparada otra pieza, con un enfoque visual distinto y la promoción vigente.</p>
+              <div class="caso__ops" role="group" aria-label="Tu decisión">
+                <button type="button" class="caso__op" data-op="aceptar" aria-pressed="false">Aceptar</button>
+                <button type="button" class="caso__op" data-op="todavia" aria-pressed="false">No aceptar todavía</button>
+                <button type="button" class="caso__op" data-op="analizar" aria-pressed="false">Analizar primero</button>
+              </div>
+              <div class="caso__fbs" aria-live="polite">
+                <p class="caso__fb" data-fb="aceptar"><strong>Si aceptás:</strong> puede tener sentido, porque tenés una creatividad que aporta algo diferente. Después observá cómo se distribuye el presupuesto y cómo responde cada anuncio.</p>
+                <p class="caso__fb" data-fb="todavia"><strong>Si no aceptás todavía:</strong> también es válido si preferís reunir más información de la campaña actual antes de sumar otra pieza.</p>
+                <p class="caso__fb" data-fb="analizar"><strong>Si analizás primero:</strong> revisá cómo está configurado el presupuesto. Agregar un anuncio no duplica automáticamente el gasto, pero sí cambia cómo se reparte la entrega.</p>
+              </div>
+            </li>
+            <li class="caso" data-caso>
+              <div class="caso__aviso">
+                <span class="caso__meta" aria-hidden="true">Meta</span>
+                <p><strong>“Ampliá tu público para llegar a más personas.”</strong></p>
+              </div>
+              <p class="caso__ctx"><span>Tu situación</span>Solo podés vender en tres distritos y ya recibís algunos mensajes de personas de otras zonas.</p>
+              <div class="caso__ops" role="group" aria-label="Tu decisión">
+                <button type="button" class="caso__op" data-op="aceptar" aria-pressed="false">Aceptar</button>
+                <button type="button" class="caso__op" data-op="todavia" aria-pressed="false">No aceptar todavía</button>
+                <button type="button" class="caso__op" data-op="analizar" aria-pressed="false">Analizar primero</button>
+              </div>
+              <div class="caso__fbs" aria-live="polite">
+                <p class="caso__fb" data-fb="aceptar"><strong>Si aceptás:</strong> corrés el riesgo de llegar a más personas a las que no podés ofrecer el servicio. Con zonas tan específicas, primero hay que cuidar la cobertura.</p>
+                <p class="caso__fb" data-fb="todavia"><strong>Si no aceptás todavía:</strong> es prudente. Antes conviene revisar la segmentación geográfica, porque ya llegan contactos de fuera de tu zona.</p>
+                <p class="caso__fb" data-fb="analizar"><strong>Si analizás primero:</strong> revisá qué cambiaría exactamente y si la expansión respeta tus distritos. Si no los respeta, la recomendación no se ajusta a tu situación.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <p class="manifiesto" data-reveal><span class="manifiesto__lbl">Idea principal</span>Meta es una herramienta de trabajo, no quien toma las <span class="subraya">decisiones<svg viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M3 11C70 4 160 3 297 8"/></svg></span> por nosotros. Conocemos nuestro presupuesto, nuestras zonas de venta, las promociones vigentes y la calidad de los contactos que necesitamos.</p>
+      </div>
+    </section>
+    <!-- ========== /MÓDULO 5 ========== -->
+
+    <!-- ========== MÓDULO 6. HERRAMIENTAS PARA MEJORAR ========== -->
+    <section class="bloque bloque--blanco" id="mejorar" data-seccion="6" data-titulo="Herramientas para mejorar una campaña" aria-labelledby="t-mejorar">
+      <div class="wrap">
+        <div class="dos dos--texto">
+          <div>
+            <p class="num-sec">Módulo 6 · 10 min</p>
+            <h2 class="titular" id="t-mejorar">Herramientas para <strong>mejorar</strong> una campaña</h2>
+            <p class="modo"><span class="modo__dot" aria-hidden="true"></span>Recurso visual · sin demostración obligatoria</p>
+          </div>
+          <div class="texto">
+            <p>Cuando una campaña no consigue los resultados que esperamos, podemos probar diferentes mejoras.</p>
+            <p><strong>La clave es identificar qué puede estar fallando y elegir qué probar,</strong> en lugar de cambiar todo sin un motivo.</p>
+          </div>
+        </div>
+
+        <!-- Flujo: problema → herramienta → qué observar -->
+        <div class="flujo" data-tabs-box>
+          <div class="flujo__cab">
+            <h3 class="sub">Del problema a la prueba</h3>
+            <div class="tabs flujo__tabs" role="tablist" aria-label="Tipo de mejora" data-tabs>
+              <button class="tabs__btn" role="tab" type="button" id="tab-f1" aria-controls="fl-1" aria-selected="true">Creatividad</button>
+              <button class="tabs__btn" role="tab" type="button" id="tab-f2" aria-controls="fl-2" aria-selected="false" tabindex="-1">Público</button>
+              <button class="tabs__btn" role="tab" type="button" id="tab-f3" aria-controls="fl-3" aria-selected="false" tabindex="-1">Oferta y mensaje</button>
+            </div>
+          </div>
+
+          <div class="flujo__panel" id="fl-1" role="tabpanel" aria-labelledby="tab-f1">
+            <ol class="flujo__pasos">
+              <li><span class="flujo__lbl">Problema detectado</span>El anuncio lleva varios días activo y el diseño no destaca el beneficio principal.</li>
+              <li><span class="flujo__lbl">Herramienta que podemos probar</span>Otra creatividad que comunique mejor la promoción, con un enfoque visual distinto y una llamada a la acción clara.</li>
+              <li><span class="flujo__lbl">Qué resultado observar</span>Si cambian las conversaciones y el costo por conversación.</li>
+            </ol>
+            <p class="flujo__nota"><strong>6.1</strong> No siempre necesitamos cambiar toda la campaña: en muchos casos podemos probar otro anuncio dentro de la estructura existente.</p>
+          </div>
+          <div class="flujo__panel" id="fl-2" role="tabpanel" aria-labelledby="tab-f2">
+            <ol class="flujo__pasos">
+              <li><span class="flujo__lbl">Problema detectado</span>Las personas que llegan no muestran interés.</li>
+              <li><span class="flujo__lbl">Herramienta que podemos probar</span>Revisar la segmentación: otros intereses disponibles, las ubicaciones y si el público es demasiado amplio o reducido.</li>
+              <li><span class="flujo__lbl">Qué resultado observar</span>Si mejora la calidad de los contactos en WhatsApp.</li>
+            </ol>
+            <p class="flujo__nota"><strong>6.3</strong> Los cambios deben respetar las zonas donde realmente se puede ofrecer el servicio.</p>
+          </div>
+          <div class="flujo__panel" id="fl-3" role="tabpanel" aria-labelledby="tab-f3">
+            <ol class="flujo__pasos">
+              <li><span class="flujo__lbl">Problema detectado</span>El diseño y el público parecen bien, pero la promoción no resulta atractiva o no explica por qué contratar.</li>
+              <li><span class="flujo__lbl">Herramienta que podemos probar</span>Destacar otro beneficio, explicar mejor qué incluye el servicio, comunicar con claridad una promoción vigente o usar un mensaje más directo.</li>
+              <li><span class="flujo__lbl">Qué resultado observar</span>Si las personas avanzan en la consulta en lugar de quedarse solo en el precio.</li>
+            </ol>
+            <p class="flujo__nota"><strong>6.4</strong> A veces el problema no está en el diseño ni en el público, sino en la oferta y el mensaje.</p>
+          </div>
+        </div>
+
+        <div class="dos dos--texto variantes">
+          <div>
+            <h3 class="sub">6.2 · Diferentes contenidos en un mismo anuncio</h3>
+            <p class="intro">Algunas cuentas tienen disponible una función para incorporar diferentes recursos creativos dentro de un mismo anuncio. Según la función y la configuración, Meta puede utilizar distintas combinaciones para mostrar el contenido.</p>
+          </div>
+          <div class="si-no">
+            <p class="si-no__item"><span>Si la cuenta tiene esa opción</span>Podemos evaluar si conviene usarla para probar diferentes imágenes, videos o elementos creativos.</p>
+            <p class="si-no__item"><span>Si no está disponible</span>Podemos crear anuncios alternativos con diferentes enfoques y comparar sus resultados.</p>
+            <p class="si-no__nota">Agregar más contenidos o anuncios no garantiza mejores resultados. También debemos considerar cómo se distribuye el presupuesto.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ========== /MÓDULO 6 ========== -->
+
+    <!-- ========== PARTE 3 ========== -->
+    <div class="parte" aria-hidden="true">
+      <div class="wrap parte__fila">
+        <span class="parte__n">3</span>
+        <p class="parte__txt"><span>Parte 3</span>Decidir</p>
+      </div>
+    </div>
+
+    <!-- ========== MÓDULO 7. PAUSAR O CREAR OTRA ========== -->
+    <section class="bloque" id="pausar" data-seccion="7" data-titulo="¿Pausar o crear otra campaña?" aria-labelledby="t-pausar">
+      <div class="wrap">
+        <p class="num-sec">Módulo 7 · 10 min</p>
+        <h2 class="titular" id="t-pausar">¿Cuándo <strong>pausar</strong> una campaña y cuándo crear una nueva?</h2>
+        <p class="intro">Esta sección es especialmente importante para quienes trabajan con presupuestos limitados. No todas las campañas funcionan: algunas necesitan ajustes y otras necesitan replantearse. <strong>No debemos seguir invirtiendo indefinidamente en una campaña que no da señales de mejora.</strong></p>
+
+        <!-- Siete situaciones, desplegables -->
+        <div class="situ">
+          <h3 class="sub">Siete situaciones que merecen una decisión</h3>
+          <div class="situ__lista">
+            <details class="situ__item">
+              <summary><span class="situ__n">7.1</span>El costo por conversación es demasiado alto</summary>
+              <div class="situ__cuerpo">
+                <p>Un asesor tiene un presupuesto diario de ₡3.000 y paga ₡1.500 por conversación. Ya revisó la creatividad, el público y la configuración, pero el costo sigue elevado.</p>
+                <p>Debe preguntarse si ese costo es sostenible, si la campaña muestra señales de mejora, si los contactos tienen calidad y cuánto más puede invertir. Si después de pruebas razonables el costo sigue fuera de lo que puede permitirse, puede ser momento de pausar y probar otro enfoque.</p>
+              </div>
+            </details>
+            <details class="situ__item">
+              <summary><span class="situ__n">7.2</span>Consume presupuesto y no genera resultados</summary>
+              <div class="situ__cuerpo">
+                <p>Si ya consumió una parte importante del presupuesto y prácticamente no generó conversaciones, no la dejemos funcionando indefinidamente. Revisemos la configuración, el destino de mensajes, la creatividad, el público y si el presupuesto permite seguir probando. Si no encontramos una solución razonable, consideremos pausarla.</p>
+              </div>
+            </details>
+            <details class="situ__item">
+              <summary><span class="situ__n">7.3</span>Atrae personas que no pueden contratar</summary>
+              <div class="situ__cuerpo">
+                <p>Si llegan constantemente mensajes de personas fuera de la zona de cobertura, primero hay que revisar y corregir la segmentación geográfica. Si sigue atrayendo contactos inadecuados, puede ser necesario replantear la estructura o la estrategia.</p>
+              </div>
+            </details>
+            <details class="situ__item">
+              <summary><span class="situ__n">7.4</span>La creatividad deja de funcionar</summary>
+              <div class="situ__cuerpo">
+                <p>Un anuncio puede empezar bien y después perder efectividad. Señales: aumenta la frecuencia, disminuyen las interacciones, sube el costo por conversación o se generan menos resultados. Puede ser momento de probar otra propuesta visual o mensaje. No necesariamente hay que pausar toda la campaña.</p>
+              </div>
+            </details>
+            <details class="situ__item">
+              <summary><span class="situ__n">7.5</span>Hay errores importantes de configuración</summary>
+              <div class="situ__cuerpo">
+                <p>Objetivo incorrecto, destino de mensajes mal configurado, ubicaciones equivocadas, promoción incorrecta o problemas con el número de WhatsApp. Primero identifiquemos si podemos corregir la configuración existente. Si la estructura está mal planteada y no permite alcanzar el objetivo, puede convenir crear otra correctamente configurada.</p>
+              </div>
+            </details>
+            <details class="situ__item">
+              <summary><span class="situ__n">7.6</span>Se probaron mejoras y la campaña no responde</summary>
+              <div class="situ__cuerpo">
+                <p>Si ya revisamos la creatividad, el público, el mensaje y otros aspectos, pero sigue con pocos resultados, costos elevados o contactos de baja calidad, consideremos que esa estrategia no está funcionando. En lugar de seguir invirtiendo en la misma propuesta, podemos detenerla y probar una diferente.</p>
+              </div>
+            </details>
+            <details class="situ__item">
+              <summary><span class="situ__n">7.7</span>El presupuesto no permite seguir probando</summary>
+              <div class="situ__cuerpo">
+                <p>Cada asesor tiene un presupuesto diferente. Es importante establecer cuánto estamos dispuestos a invertir para probar una campaña y cuánto podemos gastar sin obtener resultados. No se trata de abandonarla demasiado rápido, pero tampoco de consumir todo el presupuesto esperando que mejore.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- 7.8 Pausar, modificar o crear -->
+        <div class="pmc">
+          <h3 class="sub">7.8 · ¿Pausar, modificar o crear otra campaña?</h3>
+          <div class="pmc__grid">
+            <article class="pmc__item"><p class="pmc__verbo">Pausar</p><p>Detener temporalmente la inversión para evitar que siga consumiendo presupuesto.</p></article>
+            <article class="pmc__item"><p class="pmc__verbo">Modificar</p><p>Corregir algún elemento de la campaña o del anuncio.</p></article>
+            <article class="pmc__item"><p class="pmc__verbo">Crear otra</p><p>Comenzar con una estructura nueva cuando el problema está en la configuración o en la estrategia general.</p></article>
+          </div>
+          <p class="pmc__nota">Crear una campaña nueva no garantiza mejores resultados. Si repetimos el mismo público, la misma oferta y la misma creatividad, probablemente repitamos el problema.</p>
+        </div>
+
+        <!-- Semáforo de decisiones + actividad -->
+        <div class="semaforo" data-semaforo>
+          <div class="semaforo__cab">
+            <p class="etiqueta etiqueta--claro">El semáforo de decisiones</p>
+            <h3 class="sub">Tres colores para ordenar la decisión</h3>
+          </div>
+          <div class="semaforo__luces">
+            <article class="luz luz--verde">
+              <span class="luz__foco" aria-hidden="true"></span>
+              <p class="luz__tit">Verde · Mantener y observar</p>
+              <p>Genera resultados, el costo es razonable y los contactos muestran interés. No necesitamos modificarla solamente por querer hacer algo.</p>
+            </article>
+            <article class="luz luz--amarillo">
+              <span class="luz__foco" aria-hidden="true"></span>
+              <p class="luz__tit">Amarillo · Analizar y optimizar</p>
+              <p>El costo comienza a subir, hay menos conversaciones o los contactos no parecen adecuados. Revisar creatividad, público, mensaje y atención.</p>
+            </article>
+            <article class="luz luz--rojo">
+              <span class="luz__foco" aria-hidden="true"></span>
+              <p class="luz__tit">Rojo · Evaluar pausar o replantear</p>
+              <p>Consume presupuesto sin resultados, presenta errores importantes o mantiene un rendimiento inadecuado después de probar mejoras.</p>
+            </article>
+          </div>
+
+          <div class="juego">
+            <p class="actividad__lbl actividad__lbl--claro">Actividad · ¿Qué color le darías?</p>
+            <p class="juego__ayuda">Elegí una opción para cada situación y compará con el semáforo.</p>
+            <ol class="juego__lista">
+              <li class="sit" data-sit="verde">
+                <p class="sit__txt">La campaña genera conversaciones a un costo que podés sostener y las personas preguntan por la cobertura en su dirección.</p>
+                <div class="sit__ops" role="group" aria-label="Tu decisión">
+                  <button type="button" class="sit__op sit__op--verde" data-luz="verde" aria-pressed="false">Mantener</button>
+                  <button type="button" class="sit__op sit__op--amarillo" data-luz="amarillo" aria-pressed="false">Optimizar</button>
+                  <button type="button" class="sit__op sit__op--rojo" data-luz="rojo" aria-pressed="false">Evaluar pausa</button>
+                </div>
+                <p class="sit__fb" aria-live="polite"><span class="sit__veredicto" data-veredicto></span>Verde: tiene resultados, un costo razonable y contactos con interés. Mantener el seguimiento sin cambiarla por querer hacer algo.</p>
+              </li>
+              <li class="sit" data-sit="amarillo">
+                <p class="sit__txt">El costo por conversación empezó a subir y varias personas solo preguntan el precio y no responden más.</p>
+                <div class="sit__ops" role="group" aria-label="Tu decisión">
+                  <button type="button" class="sit__op sit__op--verde" data-luz="verde" aria-pressed="false">Mantener</button>
+                  <button type="button" class="sit__op sit__op--amarillo" data-luz="amarillo" aria-pressed="false">Optimizar</button>
+                  <button type="button" class="sit__op sit__op--rojo" data-luz="rojo" aria-pressed="false">Evaluar pausa</button>
+                </div>
+                <p class="sit__fb" aria-live="polite"><span class="sit__veredicto" data-veredicto></span>Amarillo: hay señales para analizar. Revisar la creatividad, el público, el mensaje y también cómo estamos atendiendo.</p>
+              </li>
+              <li class="sit" data-sit="rojo">
+                <p class="sit__txt">La campaña consumió una parte importante del presupuesto y casi no generó conversaciones, aun después de revisar la creatividad y el público.</p>
+                <div class="sit__ops" role="group" aria-label="Tu decisión">
+                  <button type="button" class="sit__op sit__op--verde" data-luz="verde" aria-pressed="false">Mantener</button>
+                  <button type="button" class="sit__op sit__op--amarillo" data-luz="amarillo" aria-pressed="false">Optimizar</button>
+                  <button type="button" class="sit__op sit__op--rojo" data-luz="rojo" aria-pressed="false">Evaluar pausa</button>
+                </div>
+                <p class="sit__fb" aria-live="polite"><span class="sit__veredicto" data-veredicto></span>Rojo: consume presupuesto sin resultados después de probar mejoras. Evaluar pausarla y replantear la estrategia.</p>
+              </li>
+              <li class="sit" data-sit="amarillo">
+                <p class="sit__txt">El anuncio empezó bien, pero ahora la frecuencia sube y llegan menos conversaciones.</p>
+                <div class="sit__ops" role="group" aria-label="Tu decisión">
+                  <button type="button" class="sit__op sit__op--verde" data-luz="verde" aria-pressed="false">Mantener</button>
+                  <button type="button" class="sit__op sit__op--amarillo" data-luz="amarillo" aria-pressed="false">Optimizar</button>
+                  <button type="button" class="sit__op sit__op--rojo" data-luz="rojo" aria-pressed="false">Evaluar pausa</button>
+                </div>
+                <p class="sit__fb" aria-live="polite"><span class="sit__veredicto" data-veredicto></span>Amarillo: la creatividad puede estar perdiendo efectividad. Probar otra propuesta visual o mensaje; no necesariamente pausar toda la campaña.</p>
+              </li>
+              <li class="sit" data-sit="amarillo">
+                <p class="sit__txt">Recibís muchos mensajes de personas que viven fuera de tu zona de cobertura.</p>
+                <div class="sit__ops" role="group" aria-label="Tu decisión">
+                  <button type="button" class="sit__op sit__op--verde" data-luz="verde" aria-pressed="false">Mantener</button>
+                  <button type="button" class="sit__op sit__op--amarillo" data-luz="amarillo" aria-pressed="false">Optimizar</button>
+                  <button type="button" class="sit__op sit__op--rojo" data-luz="rojo" aria-pressed="false">Evaluar pausa</button>
+                </div>
+                <p class="sit__fb" aria-live="polite"><span class="sit__veredicto" data-veredicto></span>Amarillo: primero revisar y corregir la segmentación geográfica. Si sigue atrayendo contactos inadecuados, puede ser necesario replantear la estructura.</p>
+              </li>
+              <li class="sit" data-sit="rojo">
+                <p class="sit__txt">Descubrís que el destino de mensajes está mal configurado y no lleva a tu número de WhatsApp.</p>
+                <div class="sit__ops" role="group" aria-label="Tu decisión">
+                  <button type="button" class="sit__op sit__op--verde" data-luz="verde" aria-pressed="false">Mantener</button>
+                  <button type="button" class="sit__op sit__op--amarillo" data-luz="amarillo" aria-pressed="false">Optimizar</button>
+                  <button type="button" class="sit__op sit__op--rojo" data-luz="rojo" aria-pressed="false">Evaluar pausa</button>
+                </div>
+                <p class="sit__fb" aria-live="polite"><span class="sit__veredicto" data-veredicto></span>Rojo: es un error importante. Evitar que siga consumiendo presupuesto y ver si se puede corregir la configuración; si la estructura está mal planteada, puede convenir crear otra.</p>
+              </li>
+            </ol>
+            <div class="juego__pie">
+              <p class="juego__cuenta" data-juego-cuenta aria-live="polite"></p>
+              <button type="button" class="btn btn--linea btn--chico" data-juego-reset hidden>Volver a empezar</button>
+            </div>
+          </div>
+
+          <p class="semaforo__nota"><strong>No existe un número fijo</strong> de días o de conversaciones que determine automáticamente la pausa. Se considera la inversión consumida, los resultados, el contexto, los cambios probados y el presupuesto disponible.</p>
+        </div>
+      </div>
+    </section>
+    <!-- ========== /MÓDULO 7 ========== -->
+
+    <!-- ========== MÓDULO 8. PRESUPUESTO ========== -->
+    <section class="bloque bloque--blanco" id="presupuesto" data-seccion="8" data-titulo="Presupuesto: aumentar, mantener o disminuir" aria-labelledby="t-presu">
+      <div class="wrap">
+        <p class="num-sec">Módulo 8 · 8 min</p>
+        <h2 class="titular" id="t-presu">Presupuesto: cuándo <strong>aumentar, mantener o disminuir</strong> la inversión</h2>
+        <p class="intro">El presupuesto es una de las herramientas más importantes para administrar una campaña. No siempre necesitamos invertir más para conseguir mejores resultados: primero tenemos que comprender cómo está funcionando y si tiene sentido aumentar la inversión.</p>
+
+        <div class="amd">
+          <article class="amd__item amd__item--sube">
+            <p class="amd__ico" aria-hidden="true">↑</p>
+            <h3 class="amd__tit">8.1 · Aumentar</h3>
+            <p>Cuando la campaña genera conversaciones, el costo es razonable, los contactos muestran interés, el asesor puede atender más consultas y tiene presupuesto disponible.</p>
+            <p class="amd__ej">Si invierte ₡3.000 diarios y consigue conversaciones a un costo que considera conveniente, puede evaluar un incremento gradual.</p>
+          </article>
+          <article class="amd__item">
+            <p class="amd__ico" aria-hidden="true">=</p>
+            <h3 class="amd__tit">8.2 · Mantener</h3>
+            <p>Cuando la campaña funciona correctamente, pero todavía necesitamos reunir información. Puede ser mejor mantener el presupuesto y observar cómo se comporta durante los próximos días.</p>
+          </article>
+          <article class="amd__item amd__item--baja">
+            <p class="amd__ico" aria-hidden="true">↓</p>
+            <h3 class="amd__tit">8.3 · Disminuir</h3>
+            <p>Cuando el presupuesto se consume demasiado rápido, los resultados no justifican la inversión, el asesor necesita limitar el gasto o recibe más contactos de los que puede atender.</p>
+            <p class="amd__ej">Reducir ayuda a controlar la inversión, pero no soluciona por sí solo un problema de segmentación o creatividad.</p>
+          </article>
+        </div>
+
+        <!-- 8.4 Aumentos bruscos frente a progresivos -->
+        <div class="salto">
+          <div class="salto__txt">
+            <h3 class="sub">8.4 · ¿Por qué evitar aumentos bruscos?</h3>
+            <p>Pasar de golpe de ₡3.000 a ₡10.000 diarios porque queremos más conversaciones es un cambio grande que puede alterar la entrega y el comportamiento de la campaña. Cuando los resultados son buenos y queremos crecer, conviene hacer <strong>aumentos progresivos y observar cómo responde.</strong></p>
+            <p class="salto__nota">No existe un porcentaje universal que funcione para todas las cuentas. La magnitud del cambio depende del rendimiento, el presupuesto y la situación de la campaña.</p>
+          </div>
+          <div class="salto__vis" aria-hidden="true">
+            <figure class="salto__fig">
+              <div class="salto__barras salto__barras--brusco"><b style="--h:.3"><em>₡3.000</em></b><b style="--h:1"><em>₡10.000</em></b></div>
+              <figcaption>Brusco</figcaption>
+            </figure>
+            <figure class="salto__fig">
+              <div class="salto__barras"><b style="--h:.3"></b><b style="--h:.42"></b><b style="--h:.55"></b><b style="--h:.68"></b></div>
+              <figcaption>Progresivo, observando</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Simulador de presupuesto: 7, 15 y 30 días -->
+        <div class="simu sim3" data-sim3>
+          <div class="simu__cab">
+            <div>
+              <p class="etiqueta">Simulador de presupuesto</p>
+              <h3 class="sub">¿Cuánto representa tu presupuesto diario?</h3>
+            </div>
+          </div>
+          <div class="sim3__grid">
+            <label class="sim3__campo">
+              <span>Presupuesto diario (₡)</span>
+              <input type="number" inputmode="numeric" min="0" step="500" placeholder="Escribí un monto" data-sim3-dia>
+            </label>
+            <div class="sim3__res" aria-live="polite">
+              <p class="res"><span class="res__lbl">7 días</span><span class="res__num" data-sim3-dias="7">—</span></p>
+              <p class="res"><span class="res__lbl">15 días</span><span class="res__num" data-sim3-dias="15">—</span></p>
+              <p class="res res--grande"><span class="res__lbl">30 días</span><span class="res__num" data-sim3-dias="30">—</span></p>
+            </div>
+          </div>
+          <p class="sim3__nota">Es un total estimado: multiplica el monto diario por la cantidad de días. El gasto real de cada día puede variar. La página no sugiere un presupuesto ideal: el monto depende de lo que cada asesor puede sostener.</p>
+        </div>
+      </div>
+    </section>
+    <!-- ========== /MÓDULO 8 ========== -->
+
+    <!-- ========== MÓDULO 9. IA Y META AI ========== -->
+    <section class="bloque" id="ia" data-seccion="9" data-titulo="Herramientas de IA y Meta AI" aria-labelledby="t-ia">
+      <div class="wrap">
+        <p class="num-sec">Módulo 9 · 5 min</p>
+        <h2 class="titular" id="t-ia">Herramientas de <strong>inteligencia artificial</strong> y Meta AI</h2>
+        <p class="intro">Meta incorpora funciones que pueden ayudar a crear, adaptar y optimizar anuncios, además de ofrecer sugerencias para mejorar campañas. Es importante conocerlas y utilizarlas con criterio.</p>
+
+        <aside class="pantalla" aria-label="Momento de compartir pantalla">
+          <div class="pantalla__barra">
+            <span class="pantalla__puntos" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="pantalla__url">Ads Manager · Funciones de IA</span>
+            <span class="pantalla__vivo">En pantalla</span>
+          </div>
+          <div class="pantalla__cuerpo">
+            <p class="pantalla__lbl">La profesora comparte pantalla: herramientas de IA disponibles en la cuenta</p>
+            <p>La disponibilidad puede variar por cuenta, formato y configuración. Solo se muestran las funciones que estén efectivamente disponibles en la demostración.</p>
+          </div>
+        </aside>
+
+        <div class="dos dos--texto ia3">
+          <div>
+            <h3 class="sub">9.1 · ¿Para qué pueden servir?</h3>
+            <ul class="chips">
+              <li>Obtener sugerencias de mejora</li>
+              <li>Generar o adaptar recursos creativos</li>
+              <li>Crear variaciones de elementos publicitarios</li>
+              <li>Recibir recomendaciones de configuración</li>
+              <li>Explorar alternativas para presentar un anuncio</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="sub">9.2 · La IA no reemplaza nuestro criterio</h3>
+            <p class="intro">Que una herramienta genere una imagen, un texto o una recomendación no significa que sea adecuada para nuestro negocio. Antes de usar el resultado, revisemos:</p>
+            <ul class="lista">
+              <li>Que la información sea correcta.</li>
+              <li>Que la promoción esté vigente.</li>
+              <li>Que los beneficios se comuniquen bien.</li>
+              <li>Que se respete la identidad visual de Liberty.</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="manifiesto" data-reveal><span class="manifiesto__lbl">Para recordar</span>La inteligencia artificial puede ayudarnos a trabajar más rápido, pero nosotros debemos <span class="subraya">revisar<svg viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M3 11C70 4 160 3 297 8"/></svg></span> el resultado antes de utilizarlo.</p>
+      </div>
+    </section>
+    <!-- ========== /MÓDULO 9 ========== -->
+
+    <!-- ========== CIERRE ========== -->
+    <section class="cierre" id="cierre" data-seccion="✓" data-titulo="Cierre de la clase" aria-labelledby="t-cierre">
+      <div class="marco sobre-azul cierre__marco">
+        <div class="wrap">
+          <h2 class="cierre__lbl" id="t-cierre">Cierre de la clase</h2>
+          <p class="cierre__txt">Administrar una campaña implica mucho más que activar un anuncio y esperar mensajes. Una buena gestión requiere <strong>observar los resultados, comprender las métricas, conocer a las personas que llegan</strong> y tomar decisiones responsables con el <em>presupuesto.</em></p>
+          <ul class="cierre3">
+            <li>No todas las campañas funcionan de la misma manera: debemos aprender a interpretar sus resultados.</li>
+            <li>No todas las recomendaciones de Meta son necesariamente convenientes para nuestra situación.</li>
+            <li>No debemos seguir invirtiendo en una campaña solamente porque ya está creada: tenemos que saber cuándo mejorarla y cuándo replantearla.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <!-- ========== /CIERRE ========== -->
+
+    <!-- ========== QUÉ SIGUE ========== -->
+    <section class="bloque bloque--blanco sigue" aria-labelledby="t-sigue">
+      <div class="wrap">
+        <div class="antes sigue__caja">
+          <p class="etiqueta">Qué sigue en la clase 4</p>
+          <h2 class="sub" id="t-sigue">Atención, seguimiento y cierre</h2>
+          <p class="intro">Hoy vimos que no siempre el problema está en la publicidad. En la próxima clase vamos a profundizar en cómo atender los contactos que llegan, darles seguimiento y acompañarlos hasta el cierre.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== RECURSOS ========== -->
+    <section class="bloque recursos" id="recursos" data-seccion="+" data-titulo="Recursos de consulta y referencias" aria-labelledby="t-recursos">
+      <div class="wrap recursos__grid">
+        <div>
+          <p class="etiqueta">Consulta | Material de apoyo</p>
+          <h2 class="titular" id="t-recursos"><strong>Recursos</strong> de consulta y referencias</h2>
+          <p class="intro">Este contenido se elaboró a partir del plan de estudios de CTVS y de las decisiones didácticas de la capacitación. Los ejemplos numéricos son ficticios: no son promedios del mercado, costos recomendados ni resultados garantizados.</p>
+          <div class="aviso">
+            <p class="aviso__lbl">Nota sobre la interfaz</p>
+            <p>Los nombres de las métricas, las recomendaciones y las funciones de IA pueden variar según la cuenta, el objetivo y las actualizaciones de Meta. Si la interfaz es diferente, seguí la lógica del recorrido y verificá los nombres actuales en tu cuenta.</p>
+          </div>
+        </div>
+        <div>
+          <h3 class="sub">Enlaces de consulta</h3>
+          <ul class="links">
+            <li><a href="../propuesta/"><span>CTVS</span>Plan de estudio CTVS</a></li>
+            <li><a href="../"><span>CTVS</span>Clase 1 · El potencial de las ventas digitales</a></li>
+            <li><a href="../clase-2/"><span>CTVS</span>Clase 2 · De la estrategia al lanzamiento</a></li>
+            <li><a href="https://www.facebook.com/business/help/112167992830700" target="_blank" rel="noopener"><span>Servicio de ayuda de Meta</span>Información sobre la fase de aprendizaje</a></li>
+            <li><a href="https://en-gb.facebook.com/business/m/small-business/am-advertiser-success-center/ad-improvement" target="_blank" rel="noopener"><span>Meta for Business</span>Performance metrics and improvement</a></li>
+            <li><a href="https://business-auth.facebook.com/business/m/small-business/am-advertiser-success-center/ad-creation/budget-and-schedule" target="_blank" rel="noopener"><span>Meta Advertiser Success Center</span>Budget and schedule</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <!-- ========== /RECURSOS ========== -->
+
+  </main>
+
+  <!-- ========== FIRMA ========== -->
+  <footer class="firma">
+    <div class="wrap">
+      <p class="firma__por">Clase preparada por</p>
+      <a class="firma__logo" href="https://www.studiogloz.com/" aria-label="Gloz Studio">
+        <svg aria-hidden="true" focusable="false"><use href="#logo-gloz"/></svg>
+      </a>
+      <p class="firma__lema">Detrás de cada post hay una <em>estrategia.</em></p>
+
+      <ul class="contacto">
+        <li><span>WhatsApp</span><a href="https://wa.me/50662652841" rel="noopener" target="_blank">+506 6265 2841</a></li>
+        <li><span>Correo</span><a href="mailto:holaagloz@gmail.com">holaagloz@gmail.com</a></li>
+        <li><span>Instagram</span><a href="https://www.instagram.com/studiogloz" rel="noopener" target="_blank">@studiogloz</a></li>
+        <li><span>Sitio web</span><a href="https://www.studiogloz.com/" rel="noopener" target="_blank">studiogloz.com</a></li>
+      </ul>
+
+      <div class="firma__pie">
+        <p>CTVS · Formación comercial digital · Clase 3</p>
+        <p>© 2026 Gloz Studio</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=1" defer></script>
+</body>
+</html>
