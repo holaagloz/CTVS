@@ -1,0 +1,985 @@
+<!doctype html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clase 4 · Seguimiento de campañas y gestión de contactos · CTVS</title>
+  <meta name="description" content="Clase 4 de la formación comercial digital de CTVS: registrar los resultados de cada campaña, aprovechar una campaña que funcionó y organizar los contactos de WhatsApp.">
+  <meta name="author" content="Gloz Studio">
+  <!-- Material de clase privado: que no aparezca en buscadores. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#024AA9">
+  <meta name="color-scheme" content="light">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CR">
+  <meta property="og:site_name" content="Gloz Studio">
+  <meta property="og:title" content="Clase 4 · Seguimiento de campañas y gestión de contactos">
+  <meta property="og:description" content="Formación comercial digital CTVS: plantilla de registro, reutilizar una campaña que funcionó, bandeja de Meta Business Suite, etiquetas, respuestas rápidas y estados de WhatsApp.">
+  <meta property="og:image" content="https://www.studiogloz.com/og-imagen.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Gloz: detrás de cada post hay una estrategia">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300..800&family=Yeseva+One&display=swap">
+  <!-- Estilos de la Clase 1 (tokens y base), componentes de las Clases 2 y 3 y los nuevos de esta clase -->
+  <link rel="stylesheet" href="../css/estilos.css?v=2">
+  <link rel="stylesheet" href="../clase-2/css/clase-2.css?v=1">
+  <link rel="stylesheet" href="../clase-3/css/clase-3.css?v=1">
+  <link rel="stylesheet" href="css/clase-4.css?v=1">
+
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+</head>
+<body>
+
+  <!-- Símbolos reutilizables: logo de Gloz e íconos de trazo -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="logo-gloz" viewBox="4.5 -71.5 211 73">
+      <path d="M32.50 1.50Q24.90 1.50 18.50-2.80Q12.10-7.10 8.30-15.35Q4.50-23.60 4.50-35L4.50-35Q4.50-46.50 8.45-54.75Q12.40-63 19.55-67.25Q26.70-71.50 36.10-71.50L36.10-71.50Q41.80-71.50 47.60-68.20L47.60-68.20Q49.80-67 52-65L52-65Q53.70-67.60 55.50-69.10L55.50-69.10Q57.30-70.40 57.50-70.50L57.50-70.50L60-70.50L60-51.50L56-51.50Q54.70-56.30 52.10-60.20L52.10-60.20Q49.70-64 46.15-66.50Q42.60-69 38-69L38-69Q31.10-69 26.55-61Q22-53 22-35L22-35Q22-17 26.05-9.50Q30.10-2 36.50-2L36.50-2Q40.20-2 43.20-6L43.20-6Q44.30-7.50 45.50-10L45.50-10L45.50-33L39.50-34.50L39.50-36L68-36L68-34.50L62-33L62 0.50L60.50 0.50Q53.20 0.50 49.40-3.50L49.40-3.50Q47.70-5.30 47-7.50L47-7.50Q45.60-5 43.70-3L43.70-3Q39.20 1.50 32.50 1.50L32.50 1.50Z"/>
+      <path d="M74 0L74-1.50L80-3L80-67L74-68.50L74-70L87-70Q96-70 96-61L96-61L96-3L102-1.50L102 0L74 0Z"/>
+      <path d="M134.50 1.50Q122.10 1.50 115.05-5.55Q108-12.60 108-25L108-25Q108-37.40 115.05-44.45Q122.10-51.50 134.50-51.50L134.50-51.50Q146.90-51.50 153.95-44.45Q161-37.40 161-25L161-25Q161-12.60 153.95-5.55Q146.90 1.50 134.50 1.50L134.50 1.50ZM134.50-0.50Q138.50-0.50 141.25-6.10Q144-11.70 144-25L144-25Q144-38.30 141.25-43.90Q138.50-49.50 134.50-49.50L134.50-49.50Q130.50-49.50 127.75-43.90Q125-38.30 125-25L125-25Q125-11.70 127.75-6.10Q130.50-0.50 134.50-0.50L134.50-0.50Z"/>
+      <path d="M169 0L169-2.50L197.50-47.50L179.50-47.50Q179.50-42 176.20-36.40L176.20-36.40Q174.90-34.30 173-32.50L173-32.50L170-32.50L170-50L215.50-50L215.50-47.50L187-2.50L206-2.50Q206-8.20 209.20-13.60L209.20-13.60Q210.60-15.90 212.50-17.50L212.50-17.50L215.50-17.50L215.50 0L169 0Z"/>
+    </symbol>
+    <symbol id="i-copiar" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-nuevo" viewBox="0 0 48 48"><rect x="6" y="10" width="20" height="28" rx="3"/><path d="M26 24h8M30 20l4 4-4 4"/><rect x="34" y="14" width="10" height="20" rx="2" stroke-dasharray="3 3"/></symbol>
+    <symbol id="i-duplicar" viewBox="0 0 48 48"><rect x="6" y="6" width="24" height="28" rx="3"/><rect x="18" y="14" width="24" height="28" rx="3"/></symbol>
+    <symbol id="i-editar" viewBox="0 0 48 48"><rect x="6" y="8" width="28" height="32" rx="3"/><path d="M27 33l14-14 4 4-14 14h-4z"/></symbol>
+  </svg>
+
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- ========== BARRA FIJA: sección actual, cronómetro e índice ========== -->
+  <div class="barra" data-barra>
+    <div class="barra__fila">
+      <a class="barra__clase" href="#inicio">Clase 4</a>
+      <p class="barra__actual" aria-live="polite"><span class="barra__num" data-barra-num>·</span><span class="barra__tit" data-barra-tit>El recorrido de hoy</span></p>
+      <a class="barra__crono" href="#cronograma" data-crono-chip hidden><span class="barra__punto" aria-hidden="true"></span><span data-crono-chip-txt>00:00</span></a>
+      <button class="barra__indice" type="button" aria-expanded="false" aria-controls="indice" data-indice-btn>
+        <span class="barra__hamb" aria-hidden="true"><i></i><i></i></span>Índice
+      </button>
+    </div>
+    <span class="barra__progreso" aria-hidden="true"><span data-progreso></span></span>
+
+    <nav class="indice" id="indice" aria-label="Índice de la clase" data-indice hidden>
+      <div class="indice__cols">
+        <div>
+          <p class="indice__parte">Parte 1 · Campañas y seguimiento</p>
+          <ol class="indice__lista">
+            <li><a href="#recorrido"><span>·</span>El recorrido de hoy</a></li>
+            <li><a href="#registro"><span>1</span>Registro de resultados</a></li>
+            <li><a href="#aprovechar"><span>2</span>Aprovechar una campaña que funcionó</a></li>
+            <li><a href="#para-que"><span>3</span>¿Para qué hacemos todo esto?</a></li>
+          </ol>
+        </div>
+        <div>
+          <p class="indice__parte">Parte 2 · WhatsApp y contactos</p>
+          <ol class="indice__lista">
+            <li><a href="#bandeja"><span>4</span>Meta Business Suite</a></li>
+            <li><a href="#etiquetas"><span>5</span>Etiquetas</a></li>
+            <li><a href="#respuestas"><span>6</span>Buenas prácticas y respuestas rápidas</a></li>
+            <li><a href="#estados"><span>7</span>Vínculo y estados</a></li>
+            <li><a href="#cierre"><span>✓</span>Cierre de la clase</a></li>
+            <li><a href="#recursos"><span>+</span>Recursos</a></li>
+          </ol>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <!-- ========== /BARRA FIJA ========== -->
+
+  <!-- ========== PORTADA ========== -->
+  <header class="portada" id="inicio">
+    <div class="marco sobre-azul">
+      <nav class="nav" aria-label="Gloz Studio">
+        <a class="nav__logo" href="https://www.studiogloz.com/" aria-label="Gloz Studio, ir al sitio web">
+          <svg aria-hidden="true" focusable="false"><use href="#logo-gloz"/></svg>
+        </a>
+        <p class="nav__doc">CTVS<span class="nav__doc-extra"> / Formación comercial digital</span></p>
+      </nav>
+
+      <div class="portada__grid">
+        <div class="portada__texto">
+          <h1 class="titulo">
+            <span class="titulo__a">Clase</span>
+            <span class="titulo__b">04</span>
+            <span class="titulo__c">Seguimiento de campañas y gestión de contactos</span>
+          </h1>
+
+          <div class="proposito">
+            <p class="proposito__lbl">Objetivo de la clase</p>
+            <p>Que cada asesor registre lo que pasa en sus campañas para aprender de ellas, aproveche la experiencia de una campaña que funcionó y organice mejor a las personas que llegan por WhatsApp.</p>
+          </div>
+
+          <dl class="datos">
+            <div class="dato">
+              <dt>Duración</dt>
+              <dd><span class="dato__num">90</span><span class="dato__ud">minutos</span></dd>
+            </div>
+            <div class="dato">
+              <dt>Módulos</dt>
+              <dd><span class="dato__num">7</span><span class="dato__ud">en dos partes</span></dd>
+            </div>
+            <div class="dato">
+              <dt>Recursos</dt>
+              <dd><span class="dato__num">7</span><span class="dato__ud">interactivos</span></dd>
+            </div>
+          </dl>
+
+          <a class="boton" href="#recorrido">Empezar la clase
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+          </a>
+        </div>
+
+        <!-- Firma visual heredada de las clases anteriores: la ruta de hoy en tarjetas -->
+        <ol class="ruta" aria-label="La clase de hoy, por partes">
+          <li class="ruta__item" style="--i:0; --rot:-2deg">
+            <a class="ruta__card" href="#registro">
+              <span class="ruta__sem">Parte 1 · 00:00–00:55</span>
+              <span class="ruta__tit">Campañas y seguimiento: registrar, reutilizar y aprender</span>
+              <span class="ruta__clases">Módulos 1 a 3</span>
+            </a>
+            <svg class="ruta__flecha" viewBox="0 0 110 56" aria-hidden="true" focusable="false">
+              <path pathLength="1" d="M8 4c22 4 62 10 82 40"/>
+              <path pathLength="1" d="M78 41l13 6 2-14"/>
+            </svg>
+          </li>
+          <li class="ruta__item" style="--i:1; --rot:1.6deg">
+            <a class="ruta__card" href="#bandeja">
+              <span class="ruta__sem">Parte 2 · 00:55–01:27</span>
+              <span class="ruta__tit">WhatsApp y gestión de contactos: ordenar, responder y mantener el vínculo</span>
+              <span class="ruta__clases">Módulos 4 a 7</span>
+            </a>
+            <svg class="ruta__flecha" viewBox="0 0 110 56" aria-hidden="true" focusable="false">
+              <path pathLength="1" d="M8 4c22 4 62 10 82 40"/>
+              <path pathLength="1" d="M78 41l13 6 2-14"/>
+            </svg>
+          </li>
+          <li class="ruta__item" style="--i:2; --rot:-1.2deg">
+            <a class="ruta__card" href="#cierre">
+              <span class="ruta__sem">Cierre · 01:27–01:30</span>
+              <span class="ruta__tit">Cada campaña deja información; cada contacto, una oportunidad</span>
+              <span class="ruta__clases">Cierre general</span>
+            </a>
+          </li>
+        </ol>
+      </div>
+
+      <p class="vertical" aria-hidden="true">Clase 4 · Formación comercial digital</p>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ========== RECORRIDO Y CRONOGRAMA ========== -->
+    <section class="recorrido" id="recorrido" data-seccion="·" data-titulo="El recorrido de hoy" aria-labelledby="t-recorrido">
+      <div class="wrap">
+        <div class="recorrido__top">
+          <div>
+            <h2 class="titular" id="t-recorrido">Cada campaña deja algo: <strong>hoy aprendemos a guardarlo y aprovecharlo</strong></h2>
+            <p class="intro">En la clase anterior aprendimos a leer una campaña. Hoy damos dos pasos más: primero, registrar lo que hacemos para no empezar de cero cada mes; después, organizar y atender mejor a las personas que llegan como resultado de esas campañas.</p>
+          </div>
+          <div class="poder">
+            <h3 class="sub">Lo que vamos a lograr</h3>
+            <ul class="lista">
+              <li>Registrar la información de cada campaña de forma ordenada.</li>
+              <li>Distinguir crear una campaña nueva, duplicar y editar la campaña original.</li>
+              <li>Centralizar mensajes y organizar contactos con etiquetas.</li>
+              <li>Responder con claridad, ahorrar tiempo con respuestas rápidas y mantener el vínculo.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Cronograma con cronómetro: la profesora lo inicia y la página marca el módulo en curso -->
+        <div class="crono" id="cronograma" data-crono data-crono-total="90">
+          <div class="crono__cab">
+            <div>
+              <h3 class="sub">Recorrido de los 90 minutos</h3>
+              <p class="crono__ayuda">Iniciá el cronómetro al empezar: el módulo en curso se marca solo y queda visible en la barra de arriba.</p>
+            </div>
+            <div class="crono__panel" data-crono-panel>
+              <p class="crono__reloj"><span data-crono-tiempo>00:00</span><span class="crono__total"> / 90:00</span></p>
+              <p class="crono__ahora" data-crono-ahora>Cronómetro detenido</p>
+              <div class="crono__btns">
+                <button class="btn btn--azul" type="button" data-crono-play>Iniciar</button>
+                <button class="btn btn--linea" type="button" data-crono-reset>Reiniciar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="crono__barra" aria-hidden="true" data-crono-barra>
+            <span style="--m:25">1</span><span style="--m:20">2</span><span style="--m:10">3</span><span style="--m:5">4</span><span style="--m:5">5</span><span style="--m:12">6</span><span style="--m:10">7</span><span style="--m:3">✓</span>
+            <i class="crono__aguja" data-crono-aguja></i>
+          </div>
+          <div class="crono__partes" aria-hidden="true">
+            <span style="--m:55">Parte 1 · 55 min</span><span style="--m:32">Parte 2 · 32 min</span><span style="--m:3">✓</span>
+          </div>
+
+          <ol class="agenda" data-agenda>
+            <li data-min="0" data-dur="25"><span class="agenda__h">00:00–00:25</span><span class="agenda__d">25 min</span><a href="#registro">Registro de resultados y plantilla mensual</a></li>
+            <li data-min="25" data-dur="20"><span class="agenda__h">00:25–00:45</span><span class="agenda__d">20 min</span><a href="#aprovechar">Dos formas de aprovechar una campaña que funcionó</a></li>
+            <li data-min="45" data-dur="10"><span class="agenda__h">00:45–00:55</span><span class="agenda__d">10 min</span><a href="#para-que">Cierre de la Parte 1: aprender para mejorar mes a mes</a></li>
+            <li data-min="55" data-dur="5"><span class="agenda__h">00:55–01:00</span><span class="agenda__d">5 min</span><a href="#bandeja">Centralizar mensajes con Meta Business Suite</a></li>
+            <li data-min="60" data-dur="5"><span class="agenda__h">01:00–01:05</span><span class="agenda__d">5 min</span><a href="#etiquetas">Organizar contactos con etiquetas</a></li>
+            <li data-min="65" data-dur="12"><span class="agenda__h">01:05–01:17</span><span class="agenda__d">12 min</span><a href="#respuestas">Buenas prácticas y respuestas rápidas</a></li>
+            <li data-min="77" data-dur="10"><span class="agenda__h">01:17–01:27</span><span class="agenda__d">10 min</span><a href="#estados">Mantener el vínculo y la presencia mediante estados</a></li>
+            <li data-min="87" data-dur="3"><span class="agenda__h">01:27–01:30</span><span class="agenda__d">3 min</span><a href="#cierre">Cierre general de la clase</a></li>
+          </ol>
+          <p class="crono__nota">La Parte 2 (WhatsApp y gestión de contactos) dura 35 minutos contando el cierre general. Las demostraciones en pantalla están incluidas en el tiempo de cada módulo.</p>
+        </div>
+      </div>
+    </section>
+    <!-- ========== /RECORRIDO ========== -->
+
+    <!-- ========== PARTE 1 ========== -->
+    <div class="parte" aria-hidden="true">
+      <div class="wrap parte__fila">
+        <span class="parte__n">1</span>
+        <p class="parte__txt"><span>Parte 1 · 55 min</span>Campañas y seguimiento</p>
+      </div>
+    </div>
+
+    <!-- ========== MÓDULO 1. REGISTRO DE RESULTADOS ========== -->
+    <section class="bloque" id="registro" data-seccion="1" data-titulo="Registro de resultados" aria-labelledby="t-registro">
+      <div class="wrap">
+        <div class="dos dos--texto">
+          <div>
+            <p class="num-sec">Módulo 1 · 25 min</p>
+            <h2 class="titular" id="t-registro">Registro de resultados: <strong>aprender de cada campaña</strong></h2>
+            <p class="modo"><span class="modo__dot" aria-hidden="true"></span>Recurso visual · plantilla de ejemplo</p>
+          </div>
+          <div class="texto">
+            <p>La idea de este módulo es incorporar un hábito: <strong>guardar la información de cada campaña de forma ordenada</strong> para poder consultarla más adelante.</p>
+            <p>No volvemos a ver cómo leer las métricas ni cómo diagnosticar una campaña: eso ya lo trabajamos en la Clase 3. Hoy el foco está en registrar.</p>
+          </div>
+        </div>
+
+        <!-- Formatos posibles: no hay uno obligatorio -->
+        <div class="formatos">
+          <p class="etiqueta">Usá el formato que prefieras</p>
+          <ul class="chips">
+            <li>Excel</li>
+            <li>Google Sheets</li>
+            <li>Word</li>
+            <li>Google Docs</li>
+            <li>Cuaderno</li>
+          </ul>
+          <p class="formatos__nota">No hace falta que todos usen el mismo formato. <strong>Lo importante es registrar de manera constante.</strong></p>
+        </div>
+
+        <!-- Plantilla mensual de ejemplo: ejemplo completado o en blanco, y copia de la estructura -->
+        <div class="plantilla" data-plantilla>
+          <div class="plantilla__cab">
+            <div>
+              <p class="etiqueta">Plantilla mensual · modelo de referencia</p>
+              <h3 class="sub">Ficha de campaña del mes</h3>
+            </div>
+            <div class="plantilla__acc js-solo">
+              <div class="seg seg--claro" role="group" aria-label="Cómo ver la plantilla">
+                <button type="button" class="seg__btn" aria-pressed="true" data-pl-modo="ejemplo">Ejemplo completado</button>
+                <button type="button" class="seg__btn" aria-pressed="false" data-pl-modo="blanco">En blanco</button>
+              </div>
+              <button type="button" class="btn btn--azul btn--chico" data-pl-copiar><svg class="ico-btn" aria-hidden="true" focusable="false"><use href="#i-copiar"/></svg>Copiar la estructura</button>
+            </div>
+          </div>
+          <p class="plantilla__msg" data-pl-msg aria-live="polite"></p>
+
+          <div class="hoja">
+            <p class="hoja__fict">Datos ficticios · solo de ejemplo</p>
+            <dl class="hoja__campos">
+              <div class="campo">
+                <dt><span class="campo__n">1</span>Período</dt>
+                <dd><span class="campo__ayuda">Mes y fechas en que estuvo activa la campaña.</span><span class="campo__ej">Enero · del 3 al 31 de enero</span></dd>
+              </div>
+              <div class="campo">
+                <dt><span class="campo__n">2</span>Nombre o referencia de la campaña</dt>
+                <dd><span class="campo__ayuda">Servicio o promoción anunciada.</span><span class="campo__ej">Internet hogar · promoción del mes</span></dd>
+              </div>
+              <div class="campo campo--ancho">
+                <dt><span class="campo__n">3</span>Configuración</dt>
+                <dd><span class="campo__ayuda">Objetivo, público, segmentación y zonas utilizadas.</span><span class="campo__ej">Objetivo: mensajes por WhatsApp · Público: adultos interesados en el hogar · Zonas: [zonas con cobertura]</span></dd>
+              </div>
+              <div class="campo">
+                <dt><span class="campo__n">4</span>Presupuesto e inversión realizada</dt>
+                <dd><span class="campo__ayuda">Lo que se planificó y lo que efectivamente se gastó.</span><span class="campo__ej">Presupuesto: ₡500 diarios · Invertido: ₡15.000</span></dd>
+              </div>
+              <div class="campo">
+                <dt><span class="campo__n">5</span>Contenido utilizado</dt>
+                <dd><span class="campo__ayuda">Flyer, imagen o video; texto y promoción anunciada.</span><span class="campo__ej">Flyer de la promoción y texto con el beneficio principal</span></dd>
+              </div>
+              <div class="campo campo--ancho">
+                <dt><span class="campo__n">6</span>Resultados registrados</dt>
+                <dd>
+                  <span class="campo__ayuda">Alcance, impresiones, conversaciones y costo por conversación.</span>
+                  <span class="campo__ej campo__nums">
+                    <span><small>Alcance</small>5.000</span>
+                    <span><small>Impresiones</small>8.000</span>
+                    <span><small>Conversaciones</small>30</span>
+                    <span><small>Costo por conversación</small>₡500</span>
+                  </span>
+                </dd>
+              </div>
+              <div class="campo campo--ancho">
+                <dt><span class="campo__n">7</span>Observaciones</dt>
+                <dd><span class="campo__ayuda">Lo que querés recordar sobre los contactos y los primeros aprendizajes.</span><span class="campo__ej">Muchas consultas llegaron de noche. Las personas preguntaban sobre todo por la cobertura en su zona.</span></dd>
+              </div>
+            </dl>
+
+            <div class="mods">
+              <p class="mods__tit">Registro de modificaciones</p>
+              <div class="tabla-scroll">
+                <table class="tabla">
+                  <thead>
+                    <tr><th scope="col">Fecha</th><th scope="col">¿Qué se modificó?</th><th scope="col">Observaciones</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><span class="campo__ej">5 de enero</span></td><td><span class="campo__ej">Se reemplazó el flyer</span></td><td><span class="campo__ej">Nueva promoción</span></td></tr>
+                    <tr><td><span class="campo__ej">10 de enero</span></td><td><span class="campo__ej">Se actualizó el texto</span></td><td><span class="campo__ej">Se aclaró un beneficio</span></td></tr>
+                    <tr class="mods__vacia"><td><span class="campo__ej">&nbsp;</span></td><td><span class="campo__ej">&nbsp;</span></td><td><span class="campo__ej">&nbsp;</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="aviso aviso--clave">
+          <p class="aviso__lbl">Aclaración para la clase</p>
+          <p>Cada asesor puede replicar esta estructura en el soporte que prefiera. <strong>La plantilla es un modelo de referencia,</strong> no una obligación de usar Excel ni una aplicación específica.</p>
+        </div>
+      </div>
+    </section>
+    <!-- ========== /MÓDULO 1 ========== -->
+
+    <!-- ========== MÓDULO 2. APROVECHAR UNA CAMPAÑA ========== -->
+    <section class="bloque bloque--blanco" id="aprovechar" data-seccion="2" data-titulo="Aprovechar una campaña que funcionó" aria-labelledby="t-aprovechar">
+      <div class="wrap">
+        <p class="num-sec">Módulo 2 · 20 min</p>
+        <h2 class="titular" id="t-aprovechar">Cómo aprovechar una campaña <strong>que ya funcionó</strong></h2>
+        <p class="intro">Hay dos estrategias que suelen confundirse. Las dos aprovechan la experiencia de una campaña anterior, <strong>pero no son el mismo procedimiento.</strong> Y en el medio aparece una tercera función de Meta, “Duplicar”, que conviene entender por separado.</p>
+
+        <!-- Tres caminos, uno por pestaña -->
+        <div class="caminos" data-tabs-box>
+          <div class="caminos__tabs" role="tablist" aria-label="Tres procedimientos distintos" data-tabs>
+            <button class="camino__btn" role="tab" type="button" id="tab-k1" aria-controls="ca-1" aria-selected="true"><svg aria-hidden="true" focusable="false"><use href="#i-nuevo"/></svg><span><small>A · Estrategia</small>Crear una campaña nueva tomando otra como referencia</span></button>
+            <button class="camino__btn" role="tab" type="button" id="tab-k2" aria-controls="ca-2" aria-selected="false" tabindex="-1"><svg aria-hidden="true" focusable="false"><use href="#i-duplicar"/></svg><span><small>Función de Meta</small>“Duplicar”: crear una copia</span></button>
+            <button class="camino__btn camino__btn--tip" role="tab" type="button" id="tab-k3" aria-controls="ca-3" aria-selected="false" tabindex="-1"><svg aria-hidden="true" focusable="false"><use href="#i-editar"/></svg><span><small>B · Tip de la instructora</small>Reutilizar la misma campaña, sin duplicarla</span></button>
+          </div>
+
+          <div class="camino" id="ca-1" role="tabpanel" aria-labelledby="tab-k1">
+            <div class="esquema" aria-hidden="true">
+              <div class="esq__caja esq__caja--vieja"><small>Campaña anterior</small>Funcionó bien</div>
+              <div class="esq__flecha esq__flecha--punteada"><span>consultamos sus datos</span></div>
+              <div class="esq__caja esq__caja--nueva"><small>Campaña nueva</small>Con su propio aprendizaje</div>
+            </div>
+            <div class="camino__txt">
+              <p class="camino__tit">A. Crear una campaña nueva tomando como referencia una anterior</p>
+              <p>Consultamos los datos y la configuración de una campaña que funcionó bien para decidir qué <strong>público, zonas, objetivo, presupuesto o enfoque creativo</strong> tomar como referencia al preparar otra.</p>
+              <p class="camino__clave">En este caso <strong>sí se crea una campaña nueva,</strong> que tendrá su propio proceso de aprendizaje.</p>
+            </div>
+          </div>
+
+          <div class="camino" id="ca-2" role="tabpanel" aria-labelledby="tab-k2">
+            <div class="esquema" aria-hidden="true">
+              <div class="esq__caja esq__caja--vieja"><small>Campaña original</small>Sigue existiendo</div>
+              <div class="esq__flecha"><span>Duplicar</span></div>
+              <div class="esq__caja esq__caja--copia"><small>Copia de la campaña</small>Punto de partida</div>
+            </div>
+            <div class="camino__txt">
+              <p class="camino__tit">¿Qué significa “Duplicar” en Meta?</p>
+              <p>Es una función que <strong>crea una copia</strong> de una campaña, de un conjunto de anuncios o de un anuncio, para usarla como punto de partida.</p>
+              <p class="camino__clave">Cada asesor puede usarla si lo desea, pero <strong>no es el método que se recomienda en el tip.</strong> El consejo es otro: trabajar sobre la campaña original.</p>
+            </div>
+          </div>
+
+          <div class="camino" id="ca-3" role="tabpanel" aria-labelledby="tab-k3">
+            <div class="esquema esquema--misma" aria-hidden="true">
+              <div class="esq__caja esq__caja--vieja esq__caja--grande">
+                <small>La misma campaña</small>
+                Se conserva la estructura
+                <span class="esq__anuncio"><s>Flyer anterior</s><b>Flyer nuevo</b></span>
+              </div>
+            </div>
+            <div class="camino__txt">
+              <p class="camino__tit">B. Tip de la instructora: reutilizar la misma campaña</p>
+              <p>En lugar de duplicar o crear otra campaña, <strong>se ingresa a la campaña existente</strong> que tuvo buenos resultados y se actualiza el anuncio dentro de esa misma campaña.</p>
+              <p class="camino__clave">Es una práctica que la instructora usa y comparte desde su experiencia, <strong>no una regla universal ni una garantía</strong> de mejores resultados.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Demostración guiada: siete pasos sobre una interfaz ilustrativa -->
+        <aside class="pantalla" aria-label="Momento de compartir pantalla">
+          <div class="pantalla__barra">
+            <span class="pantalla__puntos" aria-hidden="true"><i></i><i></i><i></i></span>
+            <a class="pantalla__url" href="https://adsmanager.facebook.com/" target="_blank" rel="noopener">adsmanager.facebook.com</a>
+            <span class="pantalla__vivo">En pantalla</span>
+          </div>
+          <div class="pantalla__cuerpo">
+            <p class="pantalla__lbl">La profesora comparte pantalla, sin publicar cambios reales</p>
+            <p>Primero muestra dónde está “Duplicar” y explica que crea una copia. Después muestra cómo se entra a la campaña existente y al anuncio para reemplazar la creatividad y el texto. No se modifica ninguna cuenta real de los participantes.</p>
+          </div>
+        </aside>
+
+        <div class="guia" data-guia data-paso="1">
+          <div class="guia__cab">
+            <div>
+              <p class="etiqueta">Demostración guiada · Tip B</p>
+              <h3 class="sub">Actualizar el anuncio dentro de la campaña original</h3>
+            </div>
+            <p class="guia__cuenta js-solo" aria-live="polite"><span data-guia-n>1</span> de 7</p>
+          </div>
+
+          <div class="guia__grid">
+            <ol class="guia__pasos">
+              <li><button type="button" class="guia__paso" data-guia-ir="1" aria-current="step"><span class="guia__n">1</span>Ingresar a la campaña existente que anteriormente obtuvo buenos resultados.</button></li>
+              <li><button type="button" class="guia__paso" data-guia-ir="2"><span class="guia__n">2</span>Conservar la estructura y la configuración que se desea mantener: objetivo, público, segmentación, zonas y demás ajustes.</button></li>
+              <li><button type="button" class="guia__paso" data-guia-ir="3"><span class="guia__n">3</span>Entrar al anuncio existente.</button></li>
+              <li><button type="button" class="guia__paso" data-guia-ir="4"><span class="guia__n">4</span>Reemplazar la creatividad anterior por el nuevo flyer, imagen o video.</button></li>
+              <li><button type="button" class="guia__paso" data-guia-ir="5"><span class="guia__n">5</span>Actualizar el texto y los datos correspondientes a la nueva promoción.</button></li>
+              <li><button type="button" class="guia__paso" data-guia-ir="6"><span class="guia__n">6</span>Revisar que la información, las condiciones y las zonas de cobertura sean correctas.</button></li>
+              <li><button type="button" class="guia__paso" data-guia-ir="7"><span class="guia__n">7</span>Guardar los cambios y volver a activar la campaña, según corresponda.</button></li>
+            </ol>
+
+            <!-- Interfaz ilustrativa: lo que se resalta cambia con cada paso -->
+            <div class="mock" aria-hidden="true">
+              <div class="am__barra">
+                <span class="pantalla__puntos"><i></i><i></i><i></i></span>
+                <span class="am__url">Administrador de anuncios · interfaz ilustrativa</span>
+              </div>
+              <div class="mock__cuerpo">
+                <div class="mock__nivel mock__nivel--camp">
+                  <span class="mock__tipo">Campaña</span>
+                  <span class="mock__nombre">Liberty | Internet hogar | [zona] | WhatsApp</span>
+                  <span class="mock__estado"><i class="mock__sw"></i><em class="mock__on">Activa</em><em class="mock__off">Desactivada</em></span>
+                </div>
+                <div class="mock__nivel mock__nivel--conj">
+                  <span class="mock__tipo">Conjunto de anuncios</span>
+                  <span class="mock__tags"><span>Objetivo</span><span>Público</span><span>Segmentación</span><span>Zonas</span></span>
+                  <span class="mock__candado">Se mantiene</span>
+                </div>
+                <div class="mock__nivel mock__nivel--anun">
+                  <span class="mock__tipo">Anuncio</span>
+                  <div class="mock__anuncio">
+                    <div class="mock__flyer">
+                      <span class="mock__flyer-a">Flyer anterior</span>
+                      <span class="mock__flyer-b">Flyer nuevo</span>
+                    </div>
+                    <div class="mock__texto">
+                      <span class="mock__linea mock__linea--a">Texto de la promoción anterior</span>
+                      <span class="mock__linea mock__linea--b">Texto de la nueva promoción</span>
+                      <span class="mock__check">Información, condiciones y zonas revisadas</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="mock__pie">
+                  <span class="mock__guardar">Guardar cambios</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="guia__nav js-solo">
+            <button type="button" class="btn btn--linea btn--chico" data-guia-prev>Anterior</button>
+            <button type="button" class="btn btn--azul btn--chico" data-guia-next>Siguiente paso</button>
+          </div>
+        </div>
+
+        <p class="guia__fin">La intención es aprovechar el trabajo y la configuración de una campaña conocida, <strong>sin reconstruirla desde cero</strong> y sin confundir esta práctica con duplicar una campaña.</p>
+
+        <div class="aviso aviso--alerta">
+          <p class="aviso__lbl">Precisión técnica importante</p>
+          <p>La fase de aprendizaje se mide a nivel del <strong>conjunto de anuncios.</strong> Editar la campaña existente <strong>no garantiza</strong> que se conserve el estado de aprendizaje: cambios significativos, como reemplazar la creatividad, pueden hacer que el conjunto de anuncios vuelva a entrar en aprendizaje. La diferencia que se enseña es reutilizar la campaña original y su estructura, no crear una copia.</p>
+        </div>
+      </div>
+    </section>
+    <!-- ========== /MÓDULO 2 ========== -->
+
+    <!-- ========== MÓDULO 3. ¿PARA QUÉ HACEMOS TODO ESTO? ========== -->
+    <section class="bloque" id="para-que" data-seccion="3" data-titulo="¿Para qué hacemos todo esto?" aria-labelledby="t-para-que">
+      <div class="wrap">
+        <div class="dos dos--texto">
+          <div>
+            <p class="num-sec">Módulo 3 · 10 min · Cierre de la Parte 1</p>
+            <h2 class="titular" id="t-para-que">¿Para qué hacemos <strong>todo esto?</strong></h2>
+            <p class="modo"><span class="modo__dot" aria-hidden="true"></span>Sin pantalla compartida</p>
+          </div>
+          <ul class="lista">
+            <li>Identificar qué estrategias, configuraciones y contenidos dieron buenos resultados.</li>
+            <li>Reconocer qué conviene mantener o replicar en futuras campañas.</li>
+            <li>Aprender de lo que no funcionó para evitar repetir los mismos errores.</li>
+            <li>Registrar información de manera diaria o semanal para contar con datos propios.</li>
+            <li>Construir campañas cada vez mejores mes a mes, en lugar de empezar desde cero.</li>
+          </ul>
+        </div>
+
+        <!-- Secuencia de mejora continua: aparece paso a paso -->
+        <ol class="espiral" data-reveal aria-label="Secuencia de mejora continua">
+          <li style="--i:0"><span class="espiral__n">1</span>Registrar</li>
+          <li style="--i:1"><span class="espiral__n">2</span>Aprender</li>
+          <li style="--i:2"><span class="espiral__n">3</span>Mantener o replicar lo que funcionó</li>
+          <li style="--i:3"><span class="espiral__n">4</span>Evitar repetir errores</li>
+          <li style="--i:4"><span class="espiral__n">5</span>Mejorar campañas futuras</li>
+        </ol>
+
+        <!-- Mes a mes: cada mes suma lo aprendido en el anterior -->
+        <div class="meses" data-reveal aria-hidden="true">
+          <div class="meses__col" style="--i:0; --h:.34"><b></b><span>Mes 1</span></div>
+          <div class="meses__col" style="--i:1; --h:.56"><b></b><span>Mes 2</span></div>
+          <div class="meses__col" style="--i:2; --h:.76"><b></b><span>Mes 3</span></div>
+          <div class="meses__col" style="--i:3; --h:1"><b></b><span>Mes 4</span></div>
+          <p class="meses__txt">Cada mes sumamos lo que aprendimos en el anterior</p>
+        </div>
+
+        <blockquote class="cita">
+          <p>“¿Para qué hacemos todo esto? Para que cada campaña nos deje un aprendizaje que podamos utilizar en la siguiente. Quizás al principio no vean resultados inmediatos por empezar a registrar información y aplicar estos hábitos. Pero si lo hacen de manera diaria o semanal, con el tiempo van a saber qué funcionó, qué conviene mantener, qué pueden replicar y qué es mejor no volver a hacer.</p>
+          <p>La idea es que mes a mes puedan controlar mejor sus campañas y tomar decisiones con más conocimiento para construir mejores resultados a futuro.”</p>
+        </blockquote>
+
+        <p class="manifiesto" data-reveal><span class="manifiesto__lbl">Transición</span>Ya vimos cómo gestionar las campañas. Ahora pasamos a gestionar a las <span class="subraya">personas<svg viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M3 11C70 4 160 3 297 8"/></svg></span> que llegan como resultado de esas campañas.</p>
+      </div>
+    </section>
+    <!-- ========== /MÓDULO 3 ========== -->
+
+    <!-- ========== PARTE 2 ========== -->
+    <div class="parte" aria-hidden="true">
+      <div class="wrap parte__fila">
+        <span class="parte__n">2</span>
+        <p class="parte__txt"><span>Parte 2 · 35 min</span>WhatsApp y gestión de contactos</p>
+      </div>
+    </div>
+
+    <!-- ========== MÓDULO 4. META BUSINESS SUITE ========== -->
+    <section class="bloque bloque--blanco" id="bandeja" data-seccion="4" data-titulo="Centralizar mensajes con Meta Business Suite" aria-labelledby="t-bandeja">
+      <div class="wrap">
+        <div class="dos dos--texto">
+          <div>
+            <p class="num-sec">Módulo 4 · 5 min</p>
+            <h2 class="titular" id="t-bandeja">Centralizar mensajes con <strong>Meta Business Suite</strong></h2>
+          </div>
+          <div class="texto">
+            <p>El objetivo de esta parte es presentar herramientas sencillas para <strong>centralizar, organizar y agilizar la atención.</strong></p>
+            <p>Cuando el asesor tiene conectados sus canales (por ejemplo Instagram, Facebook Messenger y WhatsApp), puede consultar las conversaciones desde la bandeja de entrada de Meta Business Suite, siempre que la integración esté disponible y las cuentas estén correctamente vinculadas y autorizadas.</p>
+          </div>
+        </div>
+
+        <aside class="pantalla" aria-label="Momento de compartir pantalla">
+          <div class="pantalla__barra">
+            <span class="pantalla__puntos" aria-hidden="true"><i></i><i></i><i></i></span>
+            <a class="pantalla__url" href="https://business.facebook.com/" target="_blank" rel="noopener">business.facebook.com</a>
+            <span class="pantalla__vivo">En pantalla</span>
+          </div>
+          <div class="pantalla__cuerpo">
+            <p class="pantalla__lbl">Demostración breve: la bandeja de entrada</p>
+            <p>Cómo identificar o filtrar las conversaciones por canal. No se explica desde cero cómo vincular cuentas: no es el objetivo de este módulo.</p>
+          </div>
+        </aside>
+
+        <!-- Bandeja ilustrativa con filtro por canal -->
+        <div class="bandeja" data-filtro-box>
+          <div class="am__barra">
+            <span class="pantalla__puntos" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="am__url">Bandeja de entrada · interfaz ilustrativa</span>
+            <span class="panel-am__fict">Conversaciones ficticias</span>
+          </div>
+          <div class="bandeja__grid">
+            <div class="bandeja__filtros js-solo" role="group" aria-label="Filtrar por canal">
+              <button type="button" class="filtro" aria-pressed="true" data-filtro="todos">Todos</button>
+              <button type="button" class="filtro filtro--wa" aria-pressed="false" data-filtro="wa">WhatsApp</button>
+              <button type="button" class="filtro filtro--ms" aria-pressed="false" data-filtro="ms">Messenger</button>
+              <button type="button" class="filtro filtro--ig" aria-pressed="false" data-filtro="ig">Instagram</button>
+            </div>
+            <ul class="convs">
+              <li class="conv" data-f="wa"><span class="conv__av" aria-hidden="true">A</span><span class="conv__cuerpo"><span class="conv__nom">Ana</span><span class="conv__msg">Hola, ¿tienen internet en mi zona?</span></span><span class="canal canal--wa">WhatsApp</span></li>
+              <li class="conv" data-f="ig"><span class="conv__av" aria-hidden="true">L</span><span class="conv__cuerpo"><span class="conv__nom">Luis</span><span class="conv__msg">Vi la publicación de la promo, ¿me pasás info?</span></span><span class="canal canal--ig">Instagram</span></li>
+              <li class="conv" data-f="ms"><span class="conv__av" aria-hidden="true">M</span><span class="conv__cuerpo"><span class="conv__nom">Marta</span><span class="conv__msg">Buenas tardes, quería consultar por TV + internet.</span></span><span class="canal canal--ms">Messenger</span></li>
+              <li class="conv" data-f="wa"><span class="conv__av" aria-hidden="true">J</span><span class="conv__cuerpo"><span class="conv__nom">José</span><span class="conv__msg">Gracias por la información, lo hablo en casa.</span></span><span class="canal canal--wa">WhatsApp</span></li>
+              <li class="conv" data-f="ig"><span class="conv__av" aria-hidden="true">S</span><span class="conv__cuerpo"><span class="conv__nom">Sofía</span><span class="conv__msg">¿Cómo hago para contratar?</span></span><span class="canal canal--ig">Instagram</span></li>
+            </ul>
+          </div>
+          <p class="bandeja__cuenta js-solo" data-filtro-cuenta aria-live="polite"></p>
+        </div>
+
+        <div class="contraste">
+          <div class="contraste__item">
+            <p class="contraste__lbl">Ventaja</p>
+            <p>Revisar mensajes de distintos canales desde un mismo lugar, sin tener que entrar y salir de cada aplicación.</p>
+          </div>
+          <div class="contraste__item contraste__item--alerta">
+            <p class="contraste__lbl">Precisión</p>
+            <p>No todos los tipos de cuentas o configuraciones permiten centralizar siempre los tres canales. Depende de las vinculaciones, los permisos y las funciones habilitadas en la cuenta.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ========== /MÓDULO 4 ========== -->
+
+    <!-- ========== MÓDULO 5. ETIQUETAS ========== -->
+    <section class="bloque" id="etiquetas" data-seccion="5" data-titulo="Organizar contactos con etiquetas" aria-labelledby="t-etiquetas">
+      <div class="wrap">
+        <div class="dos dos--texto">
+          <div>
+            <p class="num-sec">Módulo 5 · 5 min</p>
+            <h2 class="titular" id="t-etiquetas">Organizar contactos con <strong>etiquetas</strong> de WhatsApp Business</h2>
+          </div>
+          <div class="texto">
+            <p>Las etiquetas permiten <strong>clasificar conversaciones</strong> y reconocer rápidamente en qué estado se encuentra cada contacto.</p>
+            <p>Son una ayuda para no perder consultas pendientes. Cada asesor puede adaptar los nombres a su forma de trabajo.</p>
+          </div>
+        </div>
+
+        <div class="etiq" data-filtro-box>
+          <div class="etiq__lado">
+            <p class="etiqueta">Ejemplos de etiquetas</p>
+            <div class="etiq__filtros" role="group" aria-label="Filtrar por etiqueta">
+              <button type="button" class="tag tag--todas js-solo" aria-pressed="true" data-filtro="todos">Todas</button>
+              <button type="button" class="tag tag--nuevo" aria-pressed="false" data-filtro="nuevo">Nuevo contacto</button>
+              <button type="button" class="tag tag--info" aria-pressed="false" data-filtro="info">Información enviada</button>
+              <button type="button" class="tag tag--pend" aria-pressed="false" data-filtro="pend">Pendiente de respuesta</button>
+              <button type="button" class="tag tag--fin" aria-pressed="false" data-filtro="fin">Consulta finalizada</button>
+            </div>
+            <p class="etiq__ayuda js-solo">Tocá una etiqueta para ver solo esas conversaciones.</p>
+            <div class="etiq__donde">
+              <p class="etiq__donde-tit">¿Dónde se asigna una etiqueta?</p>
+              <p>En la lista de chats, mantené presionada la conversación y tocá el ícono de etiqueta; después elegí una existente o creá una nueva. La ubicación exacta puede variar según el teléfono y la versión de la aplicación.</p>
+            </div>
+          </div>
+
+          <div class="wab" aria-label="Lista de chats ilustrativa con conversaciones ficticias">
+            <div class="wab__barra"><span>WhatsApp Business</span><span class="wab__fict">Ficticio</span></div>
+            <ul class="wab__lista">
+              <li class="wab__chat" data-f="nuevo"><span class="conv__av" aria-hidden="true">C</span><span class="conv__cuerpo"><span class="conv__nom">Carla</span><span class="conv__msg">Hola, vi el anuncio 👋</span><span class="tag tag--nuevo tag--mini">Nuevo contacto</span></span><span class="wab__hora">9:41</span></li>
+              <li class="wab__chat" data-f="info"><span class="conv__av" aria-hidden="true">R</span><span class="conv__cuerpo"><span class="conv__nom">Roberto</span><span class="conv__msg">Tú: Te envío las opciones disponibles…</span><span class="tag tag--info tag--mini">Información enviada</span></span><span class="wab__hora">9:12</span></li>
+              <li class="wab__chat" data-f="pend"><span class="conv__av" aria-hidden="true">D</span><span class="conv__cuerpo"><span class="conv__nom">Daniela</span><span class="conv__msg">Mañana te confirmo, gracias</span><span class="tag tag--pend tag--mini">Pendiente de respuesta</span></span><span class="wab__hora">Ayer</span></li>
+              <li class="wab__chat" data-f="nuevo"><span class="conv__av" aria-hidden="true">P</span><span class="conv__cuerpo"><span class="conv__nom">Pablo</span><span class="conv__msg">¿Tienen cobertura en mi barrio?</span><span class="tag tag--nuevo tag--mini">Nuevo contacto</span></span><span class="wab__hora">Ayer</span></li>
+              <li class="wab__chat" data-f="fin"><span class="conv__av" aria-hidden="true">E</span><span class="conv__cuerpo"><span class="conv__nom">Elena</span><span class="conv__msg">Perfecto, muchas gracias por la ayuda</span><span class="tag tag--fin tag--mini">Consulta finalizada</span></span><span class="wab__hora">Lun</span></li>
+              <li class="wab__chat" data-f="pend"><span class="conv__av" aria-hidden="true">G</span><span class="conv__cuerpo"><span class="conv__nom">Gabriel</span><span class="conv__msg">Lo consulto y te aviso</span><span class="tag tag--pend tag--mini">Pendiente de respuesta</span></span><span class="wab__hora">Lun</span></li>
+            </ul>
+            <p class="wab__cuenta js-solo" data-filtro-cuenta aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ========== /MÓDULO 5 ========== -->
+
+    <!-- ========== MÓDULO 6. BUENAS PRÁCTICAS Y RESPUESTAS RÁPIDAS ========== -->
+    <section class="bloque bloque--blanco" id="respuestas" data-seccion="6" data-titulo="Buenas prácticas y respuestas rápidas" aria-labelledby="t-respuestas">
+      <div class="wrap">
+        <p class="num-sec">Módulo 6 · 12 min</p>
+        <h2 class="titular" id="t-respuestas">Buenas prácticas de atención y <strong>respuestas rápidas</strong></h2>
+
+        <!-- A. Buenas prácticas -->
+        <div class="practicas">
+          <div>
+            <h3 class="sub">6.1 · Al comenzar una conversación</h3>
+            <ul class="lista">
+              <li>Saludar cordialmente y <strong>entender qué necesita la persona</strong> antes de enviar demasiada información.</li>
+              <li>Priorizar mensajes escritos, breves y claros.</li>
+              <li>Evitar audios largos con explicaciones o promociones cuando todavía no existe confianza.</li>
+              <li>Usar audios cuando el cliente los solicita, cuando ya existe confianza o cuando la persona también se comunica de esa manera.</li>
+              <li>Acompañar con imágenes cuando ayuden a explicar una opción o información.</li>
+            </ul>
+          </div>
+
+          <!-- Comparación del primer mensaje -->
+          <div class="primer" data-tabs-box>
+            <div class="seg seg--claro primer__tabs" role="tablist" aria-label="Primer mensaje" data-tabs>
+              <button type="button" class="seg__btn" role="tab" id="tab-p1" aria-controls="pm-1" aria-selected="true">Mejor así</button>
+              <button type="button" class="seg__btn" role="tab" id="tab-p2" aria-controls="pm-2" aria-selected="false" tabindex="-1">Evitar al inicio</button>
+            </div>
+            <div class="chat primer__chat" id="pm-1" role="tabpanel" aria-labelledby="tab-p1">
+              <p class="chat__msg chat__msg--cliente">Hola, vi el anuncio.</p>
+              <p class="chat__msg chat__msg--asesor" id="msg-inicial">¡Hola! Gracias por escribirnos. Con gusto te ayudo. ¿Querés conocer las opciones disponibles o tenés alguna consulta puntual?</p>
+              <p class="primer__nota primer__nota--ok">Saluda, ofrece ayuda y pregunta antes de enviar información.</p>
+            </div>
+            <div class="chat primer__chat" id="pm-2" role="tabpanel" aria-labelledby="tab-p2">
+              <p class="chat__msg chat__msg--cliente">Hola, vi el anuncio.</p>
+              <p class="chat__msg chat__msg--asesor primer__audio"><span class="primer__play" aria-hidden="true"></span><span class="primer__onda" aria-hidden="true"></span><span>3:24</span><span class="sr">Audio de 3 minutos y 24 segundos</span></p>
+              <p class="chat__msg chat__msg--asesor primer__muro">Te paso toda la información de los planes, las condiciones y los requisitos…</p>
+              <p class="primer__nota primer__nota--mal">Un audio largo y mucha información antes de saber qué necesita la persona.</p>
+            </div>
+            <div class="primer__acc js-solo">
+              <button type="button" class="btn btn--linea btn--chico" data-copiar="msg-inicial"><svg class="ico-btn" aria-hidden="true" focusable="false"><use href="#i-copiar"/></svg>Copiar el mensaje inicial</button>
+              <span class="copia-msg" data-copiar-msg aria-live="polite"></span>
+            </div>
+            <p class="primer__pie">Adaptá el tono a las pautas oficiales de Liberty.</p>
+          </div>
+        </div>
+
+        <!-- B. Respuestas rápidas con IA -->
+        <div class="rapidas">
+          <div class="rapidas__cab">
+            <p class="etiqueta">6.2 · Tip</p>
+            <h3 class="sub">Crear respuestas rápidas con ayuda de IA</h3>
+            <p class="intro">Muchas consultas contienen preguntas repetidas. Para ahorrar tiempo, podemos preparar respuestas para la información que solemos enviar y guardarlas en la función de respuestas rápidas de WhatsApp Business.</p>
+          </div>
+
+          <ol class="rapidas__pasos" data-reveal>
+            <li style="--i:0"><span class="rapidas__n">1</span>Identificar las preguntas e informaciones que más se repiten.</li>
+            <li style="--i:1"><span class="rapidas__n">2</span>Pedir ayuda a una IA para redactar respuestas claras, ordenadas y fáciles de entender.</li>
+            <li style="--i:2"><span class="rapidas__n">3</span>Revisar y corregir el contenido antes de utilizarlo.</li>
+            <li style="--i:3"><span class="rapidas__n">4</span>Guardar las respuestas en WhatsApp Business como respuestas rápidas.</li>
+            <li style="--i:4"><span class="rapidas__n">5</span>Usarlas cuando corresponda, personalizando el mensaje según la consulta.</li>
+          </ol>
+
+          <aside class="pantalla" aria-label="Momento de compartir pantalla">
+            <div class="pantalla__barra">
+              <span class="pantalla__puntos" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="pantalla__url">IA · WhatsApp Business › Respuestas rápidas</span>
+              <span class="pantalla__vivo">En pantalla</span>
+            </div>
+            <div class="pantalla__cuerpo">
+              <p class="pantalla__lbl">Demostración: de la instrucción a la respuesta guardada</p>
+              <p>Un ejemplo de instrucción a una IA para redactar una respuesta frecuente y, luego, dónde se guarda como respuesta rápida. No hace falta conectar una IA con WhatsApp ni automatizar el envío.</p>
+            </div>
+          </aside>
+
+          <!-- Del pedido a la IA a la respuesta rápida -->
+          <div class="ia-flujo">
+            <div class="ia-caja">
+              <p class="ia-caja__lbl"><span>1</span>Instrucción a la IA · ejemplo</p>
+              <p class="ia-caja__txt" id="prompt-ia">Ayudame a redactar una respuesta breve y cordial para WhatsApp. Soy asesor de Liberty y muchas personas me preguntan qué necesitan para contratar internet para el hogar. Usá solamente esta información oficial: [pegar aquí la información oficial y vigente de Liberty]. No agregues precios, beneficios ni condiciones que no estén en esa información. Máximo cinco líneas, con un tono cercano, y terminá con una pregunta para seguir la conversación.</p>
+              <div class="ia-caja__acc js-solo">
+                <button type="button" class="btn btn--linea btn--chico" data-copiar="prompt-ia"><svg class="ico-btn" aria-hidden="true" focusable="false"><use href="#i-copiar"/></svg>Copiar la instrucción</button>
+                <span class="copia-msg" data-copiar-msg aria-live="polite"></span>
+              </div>
+            </div>
+            <span class="ia-flujo__flecha" aria-hidden="true">→</span>
+            <div class="ia-caja ia-caja--resp">
+              <p class="ia-caja__lbl"><span>2</span>Respuesta revisada · ejemplo</p>
+              <p class="ia-caja__txt">¡Hola! Gracias por tu consulta 😊 Para contratar internet para tu hogar necesitamos: <mark>[requisitos según la información oficial vigente]</mark>. Si querés, primero confirmamos la cobertura en tu zona. ¿En qué distrito o barrio te encontrás?</p>
+              <p class="ia-caja__nota">Lo que está entre corchetes se completa con la información oficial y vigente.</p>
+            </div>
+            <span class="ia-flujo__flecha" aria-hidden="true">→</span>
+            <div class="ia-caja ia-caja--wa">
+              <p class="ia-caja__lbl"><span>3</span>Guardar como respuesta rápida</p>
+              <ol class="ia-ruta">
+                <li>Herramientas para la empresa</li>
+                <li>Respuestas rápidas</li>
+                <li>Agregar (+): pegar el mensaje y elegir un atajo</li>
+              </ol>
+              <p class="ia-atajo">En el chat, escribí <kbd>/</kbd> y elegí la respuesta: por ejemplo <kbd>/requisitos</kbd></p>
+              <p class="ia-caja__nota">Los nombres de los menús pueden variar según el teléfono y la versión.</p>
+            </div>
+          </div>
+
+          <div class="avisos avisos--3">
+            <div class="aviso">
+              <p class="aviso__lbl">Información oficial</p>
+              <p>Las respuestas deben basarse en información <strong>oficial y vigente de Liberty.</strong></p>
+            </div>
+            <div class="aviso">
+              <p class="aviso__lbl">Personalizar siempre</p>
+              <p>La respuesta rápida ahorra escritura, pero <strong>no reemplaza leer la consulta</strong> ni adaptar la respuesta al cliente.</p>
+            </div>
+            <div class="aviso aviso--alerta">
+              <p class="aviso__lbl">Datos personales</p>
+              <p><strong>No introducir información de clientes</strong> ni datos personales en herramientas de IA.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ========== /MÓDULO 6 ========== -->
+
+    <!-- ========== MÓDULO 7. VÍNCULO Y ESTADOS ========== -->
+    <section class="bloque" id="estados" data-seccion="7" data-titulo="Mantener el vínculo y la presencia" aria-labelledby="t-estados">
+      <div class="wrap">
+        <div class="dos dos--texto">
+          <div>
+            <p class="num-sec">Módulo 7 · 10 min</p>
+            <h2 class="titular" id="t-estados">Mantener el vínculo y la presencia <strong>mediante estados</strong></h2>
+          </div>
+          <div class="texto">
+            <p>Este consejo está pensado especialmente para quienes venden <strong>principalmente o exclusivamente por redes sociales</strong> y no hacen visitas ni ventas presenciales.</p>
+            <p class="texto__nota">También puede ser útil para quienes trabajan de forma presencial, si disponen de tiempo. Es un consejo práctico, no una obligación para todos.</p>
+          </div>
+        </div>
+
+        <!-- A. Mantener el contacto -->
+        <div class="momento">
+          <div>
+            <h3 class="sub">7.1 · Mantener el contacto después de la consulta</h3>
+            <p class="intro">Cuando la conversación ya avanzó y existe confianza, podemos proponer al cliente que guarde nuestro número profesional y, si está de acuerdo, guardar también el suyo.</p>
+            <p class="intro"><strong>¿Para qué?</strong> Para que pueda volver a contactarnos cuando necesite información, tenga otra consulta o conozca a alguien que necesite el servicio. Una buena experiencia de atención también puede favorecer recomendaciones.</p>
+          </div>
+          <div class="momento__vis">
+            <div class="momento__fase">
+              <p class="momento__lbl">Inicio de la conversación</p>
+              <p>Todavía no hay confianza: <strong>no conviene pedirlo apresuradamente.</strong></p>
+            </div>
+            <div class="momento__fase momento__fase--si">
+              <p class="momento__lbl">La conversación avanzó</p>
+              <p>Ya existe confianza: buscamos <strong>un momento natural</strong> durante la gestión.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secuencia del vínculo -->
+        <div class="vinculo">
+          <h3 class="sub">7.2 · Cómo funciona el vínculo</h3>
+          <ol class="vinculo__pasos" data-reveal>
+            <li style="--i:0"><span class="vinculo__n">1</span>El asesor atiende bien</li>
+            <li style="--i:1"><span class="vinculo__n">2</span>El cliente guarda el contacto</li>
+            <li style="--i:2"><span class="vinculo__n">3</span>Ve estados útiles</li>
+            <li style="--i:3"><span class="vinculo__n">4</span>Recuerda al asesor o lo recomienda</li>
+          </ol>
+        </div>
+
+        <!-- B. Estados: visor con ejemplos ficticios -->
+        <div class="estados">
+          <div class="estados__txt">
+            <h3 class="sub">7.3 · Usar los estados de WhatsApp para mantener presencia</h3>
+            <p class="intro">Cuando los clientes guardan el número del asesor, pueden ver sus estados (según la configuración de privacidad de WhatsApp). Así podemos compartir contenido útil y novedades <strong>sin escribir individualmente a cada contacto.</strong></p>
+            <ul class="chips estados__chips">
+              <li>Promociones vigentes y novedades del mes</li>
+              <li>Servicios disponibles</li>
+              <li>Beneficios que quizás no conocen</li>
+              <li>Recordatorios útiles sobre tu trabajo</li>
+            </ul>
+            <div class="contraste estados__eq">
+              <div class="contraste__item">
+                <p class="contraste__lbl">La idea</p>
+                <p>Una presencia profesional, útil y reconocible.</p>
+              </div>
+              <div class="contraste__item contraste__item--alerta">
+                <p class="contraste__lbl">Evitar</p>
+                <p>Publicar promociones de manera constante y saturar a los contactos.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="tel" data-estados>
+            <div class="tel__pantalla">
+              <div class="tel__segs" aria-hidden="true"><i data-seg></i><i data-seg></i><i data-seg></i><i data-seg></i></div>
+              <div class="tel__perfil" aria-hidden="true"><span class="conv__av">T</span><span>Tu nombre · Asesor<small>hace 2 h</small></span></div>
+              <article class="estado estado--a" data-estado>
+                <p class="estado__lbl">Novedades del mes</p>
+                <p class="estado__tit">Promoción vigente</p>
+                <p class="estado__txt">[Promoción oficial y vigente de Liberty]</p>
+              </article>
+              <article class="estado estado--b" data-estado>
+                <p class="estado__lbl">Servicios disponibles</p>
+                <p class="estado__tit">¿Sabías que también ofrecemos…?</p>
+                <p class="estado__txt">[Servicio disponible según la información oficial]</p>
+              </article>
+              <article class="estado estado--c" data-estado>
+                <p class="estado__lbl">Beneficios</p>
+                <p class="estado__tit">Algo que quizás no conocías</p>
+                <p class="estado__txt">[Beneficio o característica oficial del servicio]</p>
+              </article>
+              <article class="estado estado--d" data-estado>
+                <p class="estado__lbl">Recordatorio</p>
+                <p class="estado__tit">¿Tenés una consulta?</p>
+                <p class="estado__txt">Escribime por aquí y te ayudo con gusto.</p>
+              </article>
+              <button type="button" class="tel__zona tel__zona--prev js-solo" data-estado-prev aria-label="Estado anterior"></button>
+              <button type="button" class="tel__zona tel__zona--next js-solo" data-estado-next aria-label="Estado siguiente"></button>
+            </div>
+            <p class="tel__pie">Ejemplos ilustrativos<span class="js-solo"> · tocá los costados para pasar</span></p>
+          </div>
+        </div>
+
+        <div class="aviso aviso--alerta">
+          <p class="aviso__lbl">Aclaración</p>
+          <p>La visibilidad de los estados depende de que se cumplan las condiciones y los ajustes de privacidad de WhatsApp. <strong>No todos los contactos verán cada publicación.</strong> Usá ejemplos ficticios en la clase y no muestres números ni datos reales.</p>
+        </div>
+
+        <p class="manifiesto" data-reveal><span class="manifiesto__lbl">Para recordar</span>Cuando alguien necesite ayuda o conozca a otra persona que la necesite, queremos que <span class="subraya">recuerde<svg viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M3 11C70 4 160 3 297 8"/></svg></span> al asesor.</p>
+      </div>
+    </section>
+    <!-- ========== /MÓDULO 7 ========== -->
+
+    <!-- ========== CIERRE ========== -->
+    <section class="cierre" id="cierre" data-seccion="✓" data-titulo="Cierre de la clase" aria-labelledby="t-cierre">
+      <div class="marco sobre-azul cierre__marco">
+        <div class="wrap">
+          <h2 class="cierre__lbl" id="t-cierre">Cierre general · 3 min</h2>
+          <p class="cierre__txt">Cada campaña nos deja información que podemos aprovechar. Cuando <strong>registramos lo que hacemos, aprendemos de nuestras experiencias y conservamos lo que nos dio buenos resultados,</strong> podemos trabajar mejor cada mes. Y cada contacto que llega desde una publicidad puede representar una oportunidad que <em>no termina en una sola conversación.</em></p>
+          <ul class="cierre3">
+            <li>Registrar cada campaña nos permite aprender de ella y no empezar de cero.</li>
+            <li>Crear una campaña nueva, duplicar y editar la campaña original son procedimientos distintos.</li>
+            <li>Organizar los mensajes, responder de manera clara y mantener una buena relación nos permite aprovechar mejor las oportunidades.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <!-- ========== /CIERRE ========== -->
+
+    <!-- ========== QUÉ SIGUE ========== -->
+    <section class="bloque bloque--blanco sigue" aria-labelledby="t-sigue">
+      <div class="wrap">
+        <div class="antes sigue__caja">
+          <p class="etiqueta">Qué sigue en la clase 5</p>
+          <h2 class="sub" id="t-sigue">Diagnóstico de campañas</h2>
+          <p class="intro">Hoy nos enfocamos en registrar, reutilizar la experiencia y gestionar los contactos. En la próxima clase vamos a aprender a identificar problemas en una campaña y a analizar qué está ocurriendo.</p>
+          <ul class="proximas">
+            <li><span>Clase 6</span>Optimización, presupuesto, contenido y resolución de errores</li>
+            <li><span>Clase 7</span>Análisis de resultados y rendimiento comercial</li>
+            <li><span>Clase 8</span>Planificación de nuevas campañas y escalamiento</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== RECURSOS ========== -->
+    <section class="bloque recursos" id="recursos" data-seccion="+" data-titulo="Recursos de consulta y referencias" aria-labelledby="t-recursos">
+      <div class="wrap recursos__grid">
+        <div>
+          <p class="etiqueta">Consulta | Material de apoyo</p>
+          <h2 class="titular" id="t-recursos"><strong>Recursos</strong> de consulta y referencias</h2>
+          <p class="intro">Este contenido se elaboró a partir del plan de estudios de CTVS y de las decisiones didácticas de la capacitación. Los nombres, conversaciones y cifras de los ejemplos son ficticios. Las plantillas, etiquetas y respuestas rápidas son modelos de referencia, no formatos obligatorios.</p>
+          <div class="aviso">
+            <p class="aviso__lbl">Nota sobre la interfaz</p>
+            <p>Las funciones de Meta Business Suite y WhatsApp Business pueden variar según las cuentas, los permisos, las vinculaciones y las versiones disponibles. Si la interfaz es diferente, seguí la lógica del recorrido y verificá los nombres actuales en tu cuenta.</p>
+          </div>
+        </div>
+        <div>
+          <h3 class="sub">Enlaces de consulta</h3>
+          <ul class="links">
+            <li><a href="../propuesta/"><span>CTVS</span>Plan de estudio CTVS</a></li>
+            <li><a href="../"><span>CTVS</span>Clase 1 · El potencial de las ventas digitales</a></li>
+            <li><a href="../clase-2/"><span>CTVS</span>Clase 2 · De la estrategia al lanzamiento</a></li>
+            <li><a href="../clase-3/"><span>CTVS</span>Clase 3 · Seguimiento de campañas y primeras métricas</a></li>
+            <li><a href="https://www.facebook.com/business/help/112167992830700" target="_blank" rel="noopener"><span>Servicio de ayuda de Meta</span>Información sobre la fase de aprendizaje</a></li>
+            <li><a href="https://business.facebook.com/" target="_blank" rel="noopener"><span>Meta</span>Meta Business Suite</a></li>
+            <li><a href="https://business.whatsapp.com/products/business-app" target="_blank" rel="noopener"><span>WhatsApp</span>WhatsApp Business: la aplicación</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <!-- ========== /RECURSOS ========== -->
+
+  </main>
+
+  <!-- ========== FIRMA ========== -->
+  <footer class="firma">
+    <div class="wrap">
+      <p class="firma__por">Clase preparada por</p>
+      <a class="firma__logo" href="https://www.studiogloz.com/" aria-label="Gloz Studio">
+        <svg aria-hidden="true" focusable="false"><use href="#logo-gloz"/></svg>
+      </a>
+      <p class="firma__lema">Detrás de cada post hay una <em>estrategia.</em></p>
+
+      <ul class="contacto">
+        <li><span>WhatsApp</span><a href="https://wa.me/50662652841" rel="noopener" target="_blank">+506 6265 2841</a></li>
+        <li><span>Correo</span><a href="mailto:holaagloz@gmail.com">holaagloz@gmail.com</a></li>
+        <li><span>Instagram</span><a href="https://www.instagram.com/studiogloz" rel="noopener" target="_blank">@studiogloz</a></li>
+        <li><span>Sitio web</span><a href="https://www.studiogloz.com/" rel="noopener" target="_blank">studiogloz.com</a></li>
+      </ul>
+
+      <div class="firma__pie">
+        <p>CTVS · Formación comercial digital · Clase 4</p>
+        <p>© 2026 Gloz Studio</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=1" defer></script>
+</body>
+</html>
