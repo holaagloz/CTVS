@@ -1,0 +1,1282 @@
+<!doctype html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clase 5 · Método de investigación y diagnóstico de campañas · CTVS</title>
+  <meta name="description" content="Clase 5 de la formación comercial digital de CTVS: el método RASTREO para investigar una campaña antes de modificarla, Meta AI como apoyo, taller con una campaña ficticia y checklist diario.">
+  <meta name="author" content="Gloz Studio">
+  <!-- Material de clase privado: que no aparezca en buscadores. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#024AA9">
+  <meta name="color-scheme" content="light">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CR">
+  <meta property="og:site_name" content="Gloz Studio">
+  <meta property="og:title" content="Clase 5 · Método de investigación y diagnóstico de campañas">
+  <meta property="og:description" content="Formación comercial digital CTVS: método RASTREO en siete pasos, Meta AI como apoyo, ficha de diagnóstico y checklist de revisión diaria.">
+  <meta property="og:image" content="https://www.studiogloz.com/og-imagen.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Gloz: detrás de cada post hay una estrategia">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300..800&family=Yeseva+One&display=swap">
+  <!-- Estilos de la Clase 1 (tokens y base), componentes de las Clases 2, 3 y 4 y los nuevos de esta clase -->
+  <link rel="stylesheet" href="../css/estilos.css?v=2">
+  <link rel="stylesheet" href="../clase-2/css/clase-2.css?v=1">
+  <link rel="stylesheet" href="../clase-3/css/clase-3.css?v=1">
+  <link rel="stylesheet" href="../clase-4/css/clase-4.css?v=1">
+  <link rel="stylesheet" href="css/clase-5.css?v=1">
+
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+</head>
+<body>
+
+  <!-- Símbolos reutilizables: logo de Gloz e íconos de trazo -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="logo-gloz" viewBox="4.5 -71.5 211 73">
+      <path d="M32.50 1.50Q24.90 1.50 18.50-2.80Q12.10-7.10 8.30-15.35Q4.50-23.60 4.50-35L4.50-35Q4.50-46.50 8.45-54.75Q12.40-63 19.55-67.25Q26.70-71.50 36.10-71.50L36.10-71.50Q41.80-71.50 47.60-68.20L47.60-68.20Q49.80-67 52-65L52-65Q53.70-67.60 55.50-69.10L55.50-69.10Q57.30-70.40 57.50-70.50L57.50-70.50L60-70.50L60-51.50L56-51.50Q54.70-56.30 52.10-60.20L52.10-60.20Q49.70-64 46.15-66.50Q42.60-69 38-69L38-69Q31.10-69 26.55-61Q22-53 22-35L22-35Q22-17 26.05-9.50Q30.10-2 36.50-2L36.50-2Q40.20-2 43.20-6L43.20-6Q44.30-7.50 45.50-10L45.50-10L45.50-33L39.50-34.50L39.50-36L68-36L68-34.50L62-33L62 0.50L60.50 0.50Q53.20 0.50 49.40-3.50L49.40-3.50Q47.70-5.30 47-7.50L47-7.50Q45.60-5 43.70-3L43.70-3Q39.20 1.50 32.50 1.50L32.50 1.50Z"/>
+      <path d="M74 0L74-1.50L80-3L80-67L74-68.50L74-70L87-70Q96-70 96-61L96-61L96-3L102-1.50L102 0L74 0Z"/>
+      <path d="M134.50 1.50Q122.10 1.50 115.05-5.55Q108-12.60 108-25L108-25Q108-37.40 115.05-44.45Q122.10-51.50 134.50-51.50L134.50-51.50Q146.90-51.50 153.95-44.45Q161-37.40 161-25L161-25Q161-12.60 153.95-5.55Q146.90 1.50 134.50 1.50L134.50 1.50ZM134.50-0.50Q138.50-0.50 141.25-6.10Q144-11.70 144-25L144-25Q144-38.30 141.25-43.90Q138.50-49.50 134.50-49.50L134.50-49.50Q130.50-49.50 127.75-43.90Q125-38.30 125-25L125-25Q125-11.70 127.75-6.10Q130.50-0.50 134.50-0.50L134.50-0.50Z"/>
+      <path d="M169 0L169-2.50L197.50-47.50L179.50-47.50Q179.50-42 176.20-36.40L176.20-36.40Q174.90-34.30 173-32.50L173-32.50L170-32.50L170-50L215.50-50L215.50-47.50L187-2.50L206-2.50Q206-8.20 209.20-13.60L209.20-13.60Q210.60-15.90 212.50-17.50L212.50-17.50L215.50-17.50L215.50 0L169 0Z"/>
+    </symbol>
+    <symbol id="i-copiar" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-imprimir" viewBox="0 0 24 24"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></symbol>
+  </svg>
+
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- ========== BARRA FIJA: sección actual, cronómetro e índice ========== -->
+  <div class="barra" data-barra>
+    <div class="barra__fila">
+      <a class="barra__clase" href="#inicio">Clase 5</a>
+      <p class="barra__actual" aria-live="polite"><span class="barra__num" data-barra-num>·</span><span class="barra__tit" data-barra-tit>El recorrido de hoy</span></p>
+      <a class="barra__crono" href="#cronograma" data-crono-chip hidden><span class="barra__punto" aria-hidden="true"></span><span data-crono-chip-txt>00:00</span></a>
+      <button class="barra__indice" type="button" aria-expanded="false" aria-controls="indice" data-indice-btn>
+        <span class="barra__hamb" aria-hidden="true"><i></i><i></i></span>Índice
+      </button>
+    </div>
+    <span class="barra__progreso" aria-hidden="true"><span data-progreso></span></span>
+
+    <nav class="indice" id="indice" aria-label="Índice de la clase" data-indice hidden>
+      <div class="indice__cols">
+        <div>
+          <p class="indice__parte">Parte 1 · El método RASTREO</p>
+          <ol class="indice__lista">
+            <li><a href="#recorrido"><span>·</span>El recorrido de hoy</a></li>
+            <li><a href="#investigar"><span>1</span>Investigar antes de modificar</a></li>
+            <li><a href="#rastreo"><span>2</span>El método RASTREO</a></li>
+            <li><a href="#pasos"><span>3</span>Los 7 pasos y errores frecuentes</a></li>
+          </ol>
+        </div>
+        <div>
+          <p class="indice__parte">Parte 2 · Investigar en la práctica</p>
+          <ol class="indice__lista">
+            <li><a href="#meta-ai"><span>4</span>Meta AI y otras herramientas</a></li>
+            <li><a href="#taller"><span>5</span>Taller: campaña ficticia</a></li>
+            <li><a href="#checklist"><span>6</span>Checklist diario</a></li>
+            <li><a href="#cierre"><span>✓</span>Cierre de la clase</a></li>
+            <li><a href="#recursos"><span>+</span>Recursos</a></li>
+          </ol>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <!-- ========== /BARRA FIJA ========== -->
+
+  <!-- ========== PORTADA ========== -->
+  <header class="portada" id="inicio">
+    <div class="marco sobre-azul">
+      <nav class="nav" aria-label="Gloz Studio">
+        <a class="nav__logo" href="https://www.studiogloz.com/" aria-label="Gloz Studio, ir al sitio web">
+          <svg aria-hidden="true" focusable="false"><use href="#logo-gloz"/></svg>
+        </a>
+        <p class="nav__doc">CTVS<span class="nav__doc-extra"> / Formación comercial digital</span></p>
+      </nav>
+
+      <div class="portada__grid">
+        <div class="portada__texto">
+          <h1 class="titulo">
+            <span class="titulo__a">Clase</span>
+            <span class="titulo__b">05</span>
+            <span class="titulo__c">Método de investigación y diagnóstico de campañas</span>
+          </h1>
+
+          <div class="proposito">
+            <p class="proposito__lbl">Objetivo de la clase</p>
+            <p>Que cada asesor aprenda a investigar una campaña de manera ordenada, identifique posibles errores y causas, reúna información que explique lo que sucede y sepa dónde buscar ayuda cuando el problema excede sus conocimientos.</p>
+          </div>
+
+          <dl class="datos">
+            <div class="dato">
+              <dt>Duración</dt>
+              <dd><span class="dato__num">90</span><span class="dato__ud">minutos</span></dd>
+            </div>
+            <div class="dato">
+              <dt>Método</dt>
+              <dd><span class="dato__num">7</span><span class="dato__ud">pasos RASTREO</span></dd>
+            </div>
+            <div class="dato">
+              <dt>Recursos</dt>
+              <dd><span class="dato__num">6</span><span class="dato__ud">interactivos</span></dd>
+            </div>
+          </dl>
+
+          <a class="boton" href="#recorrido">Empezar la clase
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+          </a>
+        </div>
+
+        <!-- Firma visual heredada de las clases anteriores: la ruta de hoy en tarjetas -->
+        <ol class="ruta" aria-label="La clase de hoy, por partes">
+          <li class="ruta__item" style="--i:0; --rot:-2deg">
+            <a class="ruta__card" href="#investigar">
+              <span class="ruta__sem">Parte 1 · 00:00–00:45</span>
+              <span class="ruta__tit">El método RASTREO: investigar antes de modificar</span>
+              <span class="ruta__clases">Módulos 1 a 3</span>
+            </a>
+            <svg class="ruta__flecha" viewBox="0 0 110 56" aria-hidden="true" focusable="false">
+              <path pathLength="1" d="M8 4c22 4 62 10 82 40"/>
+              <path pathLength="1" d="M78 41l13 6 2-14"/>
+            </svg>
+          </li>
+          <li class="ruta__item" style="--i:1; --rot:1.6deg">
+            <a class="ruta__card" href="#meta-ai">
+              <span class="ruta__sem">Parte 2 · 00:45–01:20</span>
+              <span class="ruta__tit">Meta AI como apoyo y taller con una campaña ficticia</span>
+              <span class="ruta__clases">Módulos 4 y 5</span>
+            </a>
+            <svg class="ruta__flecha" viewBox="0 0 110 56" aria-hidden="true" focusable="false">
+              <path pathLength="1" d="M8 4c22 4 62 10 82 40"/>
+              <path pathLength="1" d="M78 41l13 6 2-14"/>
+            </svg>
+          </li>
+          <li class="ruta__item" style="--i:2; --rot:-1.2deg">
+            <a class="ruta__card" href="#checklist">
+              <span class="ruta__sem">Cierre · 01:20–01:30</span>
+              <span class="ruta__tit">Revisar todos los días no significa modificar todos los días</span>
+              <span class="ruta__clases">Módulo 6 y cierre</span>
+            </a>
+          </li>
+        </ol>
+      </div>
+
+      <p class="vertical" aria-hidden="true">Clase 5 · Formación comercial digital</p>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ========== RECORRIDO Y CRONOGRAMA ========== -->
+    <section class="recorrido" id="recorrido" data-seccion="·" data-titulo="El recorrido de hoy" aria-labelledby="t-recorrido">
+      <div class="wrap">
+        <div class="recorrido__top">
+          <div>
+            <h2 class="titular" id="t-recorrido">Antes de tocar una campaña, <strong>hay que entender qué le pasa</strong></h2>
+            <p class="intro">En la Clase 3 aprendimos a leer las métricas y en la Clase 4 a registrar lo que pasa en cada campaña. Hoy sumamos un procedimiento para usar cada vez que algo no anda bien: <strong>investigar primero, con orden, y recién después decidir.</strong></p>
+          </div>
+          <div class="poder">
+            <h3 class="sub">Lo que vamos a lograr</h3>
+            <ul class="lista">
+              <li>Identificar con claridad qué problema presenta una campaña.</li>
+              <li>Seguir un procedimiento ordenado para investigarla, revisando también la cuenta.</li>
+              <li>Reconocer errores frecuentes, plantear posibles causas y usar Meta AI y otras fuentes como apoyo.</li>
+              <li>Revisar a diario las campañas activas y documentar conclusiones antes de modificar.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Cronograma con cronómetro: la profesora lo inicia y la página marca el módulo en curso -->
+        <div class="crono" id="cronograma" data-crono data-crono-total="90">
+          <div class="crono__cab">
+            <div>
+              <h3 class="sub">Recorrido de los 90 minutos</h3>
+              <p class="crono__ayuda">Iniciá el cronómetro al empezar: el módulo en curso se marca solo y queda visible en la barra de arriba.</p>
+            </div>
+            <div class="crono__panel" data-crono-panel>
+              <p class="crono__reloj"><span data-crono-tiempo>00:00</span><span class="crono__total"> / 90:00</span></p>
+              <p class="crono__ahora" data-crono-ahora>Cronómetro detenido</p>
+              <div class="crono__btns">
+                <button class="btn btn--azul" type="button" data-crono-play>Iniciar</button>
+                <button class="btn btn--linea" type="button" data-crono-reset>Reiniciar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="crono__barra" aria-hidden="true" data-crono-barra>
+            <span style="--m:5">1</span><span style="--m:10">2</span><span style="--m:30">3</span><span style="--m:15">4</span><span style="--m:20">5</span><span style="--m:10">6</span>
+            <i class="crono__aguja" data-crono-aguja></i>
+          </div>
+          <div class="crono__partes" aria-hidden="true">
+            <span style="--m:45">Parte 1 · 45 min</span><span style="--m:35">Parte 2 · 35 min</span><span style="--m:10">Cierre</span>
+          </div>
+
+          <ol class="agenda" data-agenda>
+            <li data-min="0" data-dur="5"><span class="agenda__h">00:00–00:05</span><span class="agenda__d">5 min</span><a href="#investigar">Introducción: investigar antes de modificar</a></li>
+            <li data-min="5" data-dur="10"><span class="agenda__h">00:05–00:15</span><span class="agenda__d">10 min</span><a href="#rastreo">Presentación del método RASTREO</a></li>
+            <li data-min="15" data-dur="30"><span class="agenda__h">00:15–00:45</span><span class="agenda__d">30 min</span><a href="#pasos">Aplicación de los 7 pasos y errores frecuentes</a></li>
+            <li data-min="45" data-dur="15"><span class="agenda__h">00:45–01:00</span><span class="agenda__d">15 min</span><a href="#meta-ai">Meta AI y herramientas de investigación</a></li>
+            <li data-min="60" data-dur="20"><span class="agenda__h">01:00–01:20</span><span class="agenda__d">20 min</span><a href="#taller">Taller práctico: diagnóstico de una campaña ficticia</a></li>
+            <li data-min="80" data-dur="10"><span class="agenda__h">01:20–01:30</span><span class="agenda__d">10 min</span><a href="#checklist">Checklist diario y cierre</a></li>
+          </ol>
+          <p class="crono__nota">Las demostraciones en pantalla están incluidas en el tiempo de cada módulo. El taller se centra en investigar: las decisiones de optimización se trabajan en la Clase 6.</p>
+        </div>
+      </div>
+    </section>
+    <!-- ========== /RECORRIDO ========== -->
+
+    <!-- ========== PARTE 1 ========== -->
+    <div class="parte" aria-hidden="true">
+      <div class="wrap parte__fila">
+        <span class="parte__n">1</span>
+        <p class="parte__txt"><span>Parte 1 · 45 min</span>El método RASTREO</p>
+      </div>
+    </div>
+
+    <!-- ========== MÓDULO 1. INVESTIGAR ANTES DE MODIFICAR ========== -->
+    <section class="bloque" id="investigar" data-seccion="1" data-titulo="Investigar antes de modificar" aria-labelledby="t-investigar">
+      <div class="wrap">
+        <div class="dos dos--texto">
+          <div>
+            <p class="num-sec">Módulo 1 · 5 min</p>
+            <h2 class="titular" id="t-investigar">Investigar <strong>antes de modificar</strong></h2>
+            <p class="modo"><span class="modo__dot" aria-hidden="true"></span>Sin pantalla compartida</p>
+          </div>
+          <div class="texto">
+            <p>Cuando una campaña no da los resultados esperados, la tentación es cambiar algo enseguida: el público, el flyer, el presupuesto. Pero si no sabemos qué está pasando, <strong>podemos cambiar justo lo que funcionaba</strong> y no resolver el problema real.</p>
+            <p>Esta no es una nueva clase de métricas ni de optimización. Es un <strong>procedimiento reutilizable</strong> para investigar cada vez que una campaña presente un problema.</p>
+          </div>
+        </div>
+
+        <!-- Dos caminos frente a un problema -->
+        <div class="dos-caminos" data-reveal>
+          <div class="dos-caminos__item dos-caminos__item--mal">
+            <p class="dos-caminos__lbl">Reaccionar</p>
+            <ol class="dos-caminos__flujo">
+              <li>Veo un problema</li>
+              <li>Cambio algo “por las dudas”</li>
+              <li>No sé si mejoró ni por qué</li>
+            </ol>
+          </div>
+          <div class="dos-caminos__item dos-caminos__item--bien">
+            <p class="dos-caminos__lbl">Investigar</p>
+            <ol class="dos-caminos__flujo">
+              <li>Defino el problema</li>
+              <li>Reviso con orden y reúno evidencia</li>
+              <li>Planteo hipótesis y registro conclusiones</li>
+              <li>Recién entonces decido qué hacer</li>
+            </ol>
+          </div>
+        </div>
+
+        <p class="manifiesto" data-reveal><span class="manifiesto__lbl">Regla central</span>No modificar una campaña hasta tener identificado un <span class="subraya">problema concreto<svg viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M3 11C70 4 160 3 297 8"/></svg></span> y una hipótesis respaldada por información.</p>
+      </div>
+    </section>
+    <!-- ========== /MÓDULO 1 ========== -->
+
+    <!-- ========== MÓDULO 2. MÉTODO RASTREO ========== -->
+    <section class="bloque bloque--blanco" id="rastreo" data-seccion="2" data-titulo="El método RASTREO" aria-labelledby="t-rastreo">
+      <div class="wrap">
+        <div class="dos dos--texto">
+          <div>
+            <p class="num-sec">Módulo 2 · 10 min</p>
+            <h2 class="titular" id="t-rastreo">El método <strong>RASTREO</strong></h2>
+          </div>
+          <div class="texto">
+            <p>Siete pasos, siempre en el mismo orden, para seguir el rastro de un problema desde que lo notamos hasta que lo dejamos registrado.</p>
+            <p class="texto__nota">RASTREO es un <strong>método didáctico creado para esta capacitación.</strong> No es una metodología oficial de Meta.</p>
+          </div>
+        </div>
+
+        <!-- Firma de la clase: las siete letras unidas por un rastro que se dibuja -->
+        <div class="rastreo" data-reveal>
+          <svg class="rastreo__rastro" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path pathLength="1" d="M10 20 C 90 4, 150 36, 230 20 S 370 4, 450 20 S 590 36, 670 20 S 830 4, 990 20"/>
+          </svg>
+          <ol class="rastreo__lista" aria-label="Los siete pasos del método RASTREO">
+            <li style="--i:0"><a class="rastreo__card" href="#paso-r1"><span class="letra5">R</span><span class="rastreo__paso">Reconocer el problema</span><span class="rastreo__prop">Definir exactamente qué sucede y desde cuándo.</span></a></li>
+            <li style="--i:1"><a class="rastreo__card" href="#paso-a"><span class="letra5">A</span><span class="rastreo__paso">Asegurar que la cuenta y la campaña estén operativas</span><span class="rastreo__prop">Descartar restricciones, errores, pagos o problemas de entrega.</span></a></li>
+            <li style="--i:2"><a class="rastreo__card" href="#paso-s"><span class="letra5">S</span><span class="rastreo__paso">Supervisar la configuración</span><span class="rastreo__prop">Comprobar que la campaña esté configurada según el objetivo.</span></a></li>
+            <li style="--i:3"><a class="rastreo__card" href="#paso-t"><span class="letra5">T</span><span class="rastreo__paso">Testear el público y la entrega</span><span class="rastreo__prop">Investigar a quién llega el anuncio y dónde se muestra.</span></a></li>
+            <li style="--i:4"><a class="rastreo__card" href="#paso-r2"><span class="letra5">R</span><span class="rastreo__paso">Revisar el anuncio y las conversaciones</span><span class="rastreo__prop">Analizar la comunicación y el tipo de contactos recibidos.</span></a></li>
+            <li style="--i:5"><a class="rastreo__card" href="#paso-e"><span class="letra5">E</span><span class="rastreo__paso">Evaluar las posibles causas</span><span class="rastreo__prop">Relacionar hallazgos, contrastar hipótesis y usar apoyos de investigación.</span></a></li>
+            <li style="--i:6"><a class="rastreo__card" href="#paso-o"><span class="letra5">O</span><span class="rastreo__paso">Ordenar conclusiones y próximos pasos</span><span class="rastreo__prop">Registrar evidencias, dudas pendientes y la decisión que corresponde.</span></a></li>
+          </ol>
+          <p class="rastreo__ayuda js-solo">Tocá una letra para ver ese paso en detalle.</p>
+        </div>
+
+        <div class="avisos avisos--3 rastreo__avisos">
+          <div class="aviso aviso--clave">
+            <p class="aviso__lbl">Del problema a la decisión</p>
+            <p>Las primeras letras <strong>miran</strong> (cuenta, configuración, público, anuncio y conversaciones). Las dos últimas <strong>piensan y registran.</strong></p>
+          </div>
+          <div class="aviso">
+            <p class="aviso__lbl">Siempre en orden</p>
+            <p>Revisar la cuenta antes que el anuncio evita, por ejemplo, cambiar un flyer cuando el problema era un pago.</p>
+          </div>
+          <div class="aviso">
+            <p class="aviso__lbl">Reutilizable</p>
+            <p>Sirve para cualquier problema: menos conversaciones, costo más alto, una campaña que no gasta o contactos fuera de zona.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ========== /MÓDULO 2 ========== -->
+
+    <!-- ========== MÓDULO 3. LOS 7 PASOS ========== -->
+    <section class="bloque" id="pasos" data-seccion="3" data-titulo="Los 7 pasos y errores frecuentes" aria-labelledby="t-pasos">
+      <div class="wrap">
+        <p class="num-sec">Módulo 3 · 30 min</p>
+        <h2 class="titular" id="t-pasos">Aplicar los 7 pasos <strong>y evitar errores frecuentes</strong></h2>
+        <p class="intro">Cada paso tiene cuatro partes: <strong>qué revisar, preguntas que orientan, errores posibles y qué evidencia registrar.</strong> Recorramos uno por uno.</p>
+
+        <aside class="pantalla" aria-label="Momento de compartir pantalla">
+          <div class="pantalla__barra">
+            <span class="pantalla__puntos" aria-hidden="true"><i></i><i></i><i></i></span>
+            <a class="pantalla__url" href="https://adsmanager.facebook.com/" target="_blank" rel="noopener">adsmanager.facebook.com</a>
+            <span class="pantalla__vivo">En pantalla</span>
+          </div>
+          <div class="pantalla__cuerpo">
+            <p class="pantalla__lbl">La profesora muestra dónde mirar en cada paso</p>
+            <p>Estados de campaña, conjunto y anuncio, avisos de la cuenta, configuración de pagos y desgloses (Breakdown). Solo se muestra: no se modifica ninguna campaña.</p>
+          </div>
+        </aside>
+
+        <!-- Explorador de los siete pasos: una pestaña por letra -->
+        <div class="explora" data-tabs-box>
+          <div class="explora__tabs" role="tablist" aria-label="Pasos del método RASTREO" data-tabs>
+            <button class="explora__tab" role="tab" type="button" id="tab-r1" aria-controls="paso-r1" aria-selected="true"><span class="letra5">R</span><span class="explora__nom">Reconocer</span></button>
+            <button class="explora__tab" role="tab" type="button" id="tab-a" aria-controls="paso-a" aria-selected="false" tabindex="-1"><span class="letra5">A</span><span class="explora__nom">Asegurar</span></button>
+            <button class="explora__tab" role="tab" type="button" id="tab-s" aria-controls="paso-s" aria-selected="false" tabindex="-1"><span class="letra5">S</span><span class="explora__nom">Supervisar</span></button>
+            <button class="explora__tab" role="tab" type="button" id="tab-t" aria-controls="paso-t" aria-selected="false" tabindex="-1"><span class="letra5">T</span><span class="explora__nom">Testear</span></button>
+            <button class="explora__tab" role="tab" type="button" id="tab-r2" aria-controls="paso-r2" aria-selected="false" tabindex="-1"><span class="letra5">R</span><span class="explora__nom">Revisar</span></button>
+            <button class="explora__tab" role="tab" type="button" id="tab-e" aria-controls="paso-e" aria-selected="false" tabindex="-1"><span class="letra5">E</span><span class="explora__nom">Evaluar</span></button>
+            <button class="explora__tab" role="tab" type="button" id="tab-o" aria-controls="paso-o" aria-selected="false" tabindex="-1"><span class="letra5">O</span><span class="explora__nom">Ordenar</span></button>
+          </div>
+
+          <!-- R · Reconocer -->
+          <article class="paso5" id="paso-r1" role="tabpanel" aria-labelledby="tab-r1">
+            <header class="paso5__cab">
+              <span class="letra5 letra5--xl" aria-hidden="true">R</span>
+              <div>
+                <p class="paso5__n">Paso 1 de 7</p>
+                <h3 class="paso5__tit">Reconocer el problema</h3>
+                <p class="paso5__prop">Definir exactamente qué sucede y desde cuándo.</p>
+              </div>
+            </header>
+            <div class="paso5__grid">
+              <div class="paso5__caja">
+                <p class="paso5__lbl">Qué revisar</p>
+                <ul class="lista">
+                  <li>Definir el problema con precisión, sin descripciones generales como «la campaña funciona mal».</li>
+                  <li>Desde cuándo sucede, comparando con un período anterior razonable.</li>
+                  <li>Qué se esperaba que sucediera y qué está ocurriendo realmente.</li>
+                  <li>Si hubo modificaciones recientes en la campaña, el conjunto de anuncios o el anuncio.</li>
+                  <li>El tiempo transcurrido y el volumen de datos, para no concluir con un solo día.</li>
+                </ul>
+              </div>
+              <div class="paso5__caja paso5__caja--preg">
+                <p class="paso5__lbl">Preguntas que orientan</p>
+                <ul class="preg5">
+                  <li>¿Qué está pasando exactamente?</li>
+                  <li>¿Desde cuándo?</li>
+                  <li>¿Qué esperaba que pasara?</li>
+                  <li>¿Cambié algo en los últimos días?</li>
+                  <li>¿Tengo suficientes días y datos para afirmarlo?</li>
+                </ul>
+              </div>
+              <div class="paso5__caja paso5__caja--error">
+                <p class="paso5__lbl">Errores posibles</p>
+                <ul class="lista lista--alerta">
+                  <li>Describir el problema como «funciona mal».</li>
+                  <li>Sacar conclusiones con un solo día de datos.</li>
+                  <li>Olvidar una modificación reciente.</li>
+                </ul>
+              </div>
+              <div class="paso5__caja paso5__caja--evid">
+                <p class="paso5__lbl">Qué evidencia registrar</p>
+                <ul class="lista">
+                  <li>El problema en una frase concreta.</li>
+                  <li>Fecha de inicio y período comparado.</li>
+                  <li>Cambios recientes, con su fecha.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="paso5__nota">
+              <p class="paso5__lbl">Ejemplos de problemas bien definidos</p>
+              <ul class="chips">
+                <li>Dejó de generar conversaciones</li>
+                <li>Aumentó el costo por conversación</li>
+                <li>Está activa pero no gasta</li>
+                <li>Llegan contactos de zonas no habilitadas</li>
+                <li>Llegan consultas, pero pocas con interés real</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- A · Asegurar -->
+          <article class="paso5" id="paso-a" role="tabpanel" aria-labelledby="tab-a">
+            <header class="paso5__cab">
+              <span class="letra5 letra5--xl" aria-hidden="true">A</span>
+              <div>
+                <p class="paso5__n">Paso 2 de 7</p>
+                <h3 class="paso5__tit">Asegurar que la cuenta y la campaña estén operativas</h3>
+                <p class="paso5__prop">Descartar restricciones, errores, pagos o problemas de entrega.</p>
+              </div>
+            </header>
+            <div class="paso5__grid">
+              <div class="paso5__caja">
+                <p class="paso5__lbl">Qué revisar</p>
+                <ul class="lista">
+                  <li>Que la cuenta publicitaria esté habilitada y sin restricciones relevantes.</li>
+                  <li>El estado de la campaña, del conjunto de anuncios y del anuncio.</li>
+                  <li>Aprobación, rechazos, restricciones y avisos de entrega.</li>
+                  <li>Método de pago, saldo o incidencias de facturación.</li>
+                  <li>Si existe un límite de gasto de cuenta o de campaña que afecte la entrega.</li>
+                  <li>Permisos y accesos, si no podés administrar o editar.</li>
+                </ul>
+              </div>
+              <div class="paso5__caja paso5__caja--preg">
+                <p class="paso5__lbl">Preguntas que orientan</p>
+                <ul class="preg5">
+                  <li>¿La cuenta está habilitada?</li>
+                  <li>¿Algún nivel tiene un aviso o un rechazo?</li>
+                  <li>¿El pago está al día?</li>
+                  <li>¿Se alcanzó algún límite de gasto?</li>
+                  <li>¿Tengo permiso para editar?</li>
+                </ul>
+              </div>
+              <div class="paso5__caja paso5__caja--error">
+                <p class="paso5__lbl">Errores posibles</p>
+                <ul class="lista lista--alerta">
+                  <li>Culpar al público o al anuncio cuando el origen está en la cuenta.</li>
+                  <li>Mirar solo la campaña y no el conjunto ni el anuncio.</li>
+                  <li>Pasar por alto un aviso de facturación.</li>
+                </ul>
+              </div>
+              <div class="paso5__caja paso5__caja--evid">
+                <p class="paso5__lbl">Qué evidencia registrar</p>
+                <ul class="lista">
+                  <li>Estado de cada nivel.</li>
+                  <li>Avisos o rechazos, con su texto.</li>
+                  <li>Situación del pago y de los límites de gasto.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="paso5__nota">
+              <p class="paso5__lbl">Para explicar</p>
+              <p>Distinguir un problema de <strong>campaña</strong> de un problema de <strong>cuenta.</strong> Si una campaña no gasta, el origen podría ser una restricción, un límite de gasto o un problema de pago, y no necesariamente el público o la creatividad.</p>
+            </div>
+          </article>
+
+          <!-- S · Supervisar -->
+          <article class="paso5" id="paso-s" role="tabpanel" aria-labelledby="tab-s">
+            <header class="paso5__cab">
+              <span class="letra5 letra5--xl" aria-hidden="true">S</span>
+              <div>
+                <p class="paso5__n">Paso 3 de 7</p>
+                <h3 class="paso5__tit">Supervisar la configuración</h3>
+                <p class="paso5__prop">Comprobar que la campaña esté configurada según el objetivo.</p>
+              </div>
+            </header>
+            <div class="paso5__grid">
+              <div class="paso5__caja">
+                <p class="paso5__lbl">Qué revisar</p>
+                <ul class="lista">
+                  <li>El objetivo publicitario y si corresponde al resultado buscado.</li>
+                  <li>Presupuesto y fechas de inicio y finalización.</li>
+                  <li>El estado de campaña, conjunto de anuncios y anuncio.</li>
+                  <li>Público, intereses y ubicaciones geográficas.</li>
+                  <li>El destino de los mensajes (WhatsApp, Messenger u otro canal) y la configuración del anuncio.</li>
+                </ul>
+              </div>
+              <div class="paso5__caja paso5__caja--preg">
+                <p class="paso5__lbl">Pregunta clave</p>
+                <p class="preg5__grande">«¿Está configurada de acuerdo con lo que queremos conseguir?»</p>
+                <ul class="preg5">
+                  <li>¿Las zonas son las que puedo atender?</li>
+                  <li>¿Los mensajes llegan al canal correcto?</li>
+                </ul>
+              </div>
+              <div class="paso5__caja paso5__caja--error">
+                <p class="paso5__lbl">Errores posibles</p>
+                <ul class="lista lista--alerta">
+                  <li>Un objetivo distinto del resultado que buscamos.</li>
+                  <li>Una fecha de finalización ya vencida.</li>
+                  <li>Zonas más amplias que la cobertura que podemos atender.</li>
+                </ul>
+              </div>
+              <div class="paso5__caja paso5__caja--evid">
+                <p class="paso5__lbl">Qué evidencia registrar</p>
+                <ul class="lista">
+                  <li>Objetivo, presupuesto y fechas.</li>
+                  <li>Público y zonas configuradas.</li>
+                  <li>Destino de los mensajes.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="paso5__nota">
+              <p class="paso5__lbl">Para explicar</p>
+              <p>Si el objetivo es recibir consultas por WhatsApp, comprobar que <strong>el destino y la configuración</strong> efectivamente correspondan a ese objetivo.</p>
+            </div>
+          </article>
+
+          <!-- T · Testear -->
+          <article class="paso5" id="paso-t" role="tabpanel" aria-labelledby="tab-t">
+            <header class="paso5__cab">
+              <span class="letra5 letra5--xl" aria-hidden="true">T</span>
+              <div>
+                <p class="paso5__n">Paso 4 de 7</p>
+                <h3 class="paso5__tit">Testear el público y la entrega</h3>
+                <p class="paso5__prop">Investigar a quién llega el anuncio y dónde se muestra.</p>
+              </div>
+            </header>
+            <div class="paso5__grid">
+              <div class="paso5__caja">
+                <p class="paso5__lbl">Qué revisar</p>
+                <ul class="lista">
+                  <li>Distribución por edad y género, cuando esos datos estén disponibles.</li>
+                  <li>Ubicaciones geográficas, plataformas y ubicaciones de publicación.</li>
+                  <li>Alcance, impresiones, frecuencia y distribución de resultados.</li>
+                  <li>Los desgloses de Ads Manager (<em>Breakdown</em>) por edad, género, plataforma o ubicación.</li>
+                </ul>
+              </div>
+              <div class="paso5__caja paso5__caja--preg">
+                <p class="paso5__lbl">Preguntas que orientan</p>
+                <ul class="preg5">
+                  <li>¿A quién le está llegando el anuncio?</li>
+                  <li>¿En qué plataformas y ubicaciones se muestra?</li>
+                  <li>¿La frecuencia es alta?</li>
+                  <li>¿Los datos respaldan lo que sospecho?</li>
+                </ul>
+              </div>
+              <div class="paso5__caja paso5__caja--error">
+                <p class="paso5__lbl">Errores posibles</p>
+                <ul class="lista lista--alerta">
+                  <li>Cambiar la segmentación por intuición, sin comprobar.</li>
+                  <li>Concluir con muy pocos resultados.</li>
+                  <li>Dar por hecho que todos los desgloses están disponibles.</li>
+                </ul>
+              </div>
+              <div class="paso5__caja paso5__caja--evid">
+                <p class="paso5__lbl">Qué evidencia registrar</p>
+                <ul class="lista">
+                  <li>Qué desgloses consultaste.</li>
+                  <li>Alcance, impresiones y frecuencia del período.</li>
+                  <li>Qué dato respalda o descarta la sospecha.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="paso5__nota">
+              <p class="paso5__lbl">Para explicar</p>
+              <p><strong>No cambiar la segmentación automáticamente:</strong> primero comprobar si los datos respaldan la sospecha. La disponibilidad de desgloses depende de la configuración, el volumen de resultados y las funciones de cada cuenta.</p>
+            </div>
+          </article>
+
+          <!-- R · Revisar -->
+          <article class="paso5" id="paso-r2" role="tabpanel" aria-labelledby="tab-r2">
+            <header class="paso5__cab">
+              <span class="letra5 letra5--xl" aria-hidden="true">R</span>
+              <div>
+                <p class="paso5__n">Paso 5 de 7</p>
+                <h3 class="paso5__tit">Revisar el anuncio y las conversaciones</h3>
+                <p class="paso5__prop">Analizar la comunicación y el tipo de contactos recibidos.</p>
+              </div>
+            </header>
+            <div class="paso5__grid">
+              <div class="paso5__caja">
+                <p class="paso5__lbl">Qué revisar</p>
+                <ul class="lista">
+                  <li><strong>En el anuncio:</strong> claridad de la oferta, promoción, imagen o video, texto y llamado a la acción.</li>
+                  <li>Que las condiciones comunicadas coincidan con las condiciones reales del servicio.</li>
+                  <li><strong>En WhatsApp:</strong> qué preguntan las personas y si corresponde al servicio promocionado.</li>
+                  <li>Si los contactos pertenecen a las zonas que podés atender.</li>
+                  <li>Las dudas frecuentes y el momento en que las personas dejan de responder.</li>
+                </ul>
+              </div>
+              <div class="paso5__caja paso5__caja--preg">
+                <p class="paso5__lbl">Preguntas que orientan</p>
+                <ul class="preg5">
+                  <li>¿La oferta se entiende a primera vista?</li>
+                  <li>¿Lo que promete el anuncio coincide con la conversación?</li>
+                  <li>¿Qué preguntan las personas?</li>
+                  <li>¿En qué momento dejan de responder?</li>
+                </ul>
+              </div>
+              <div class="paso5__caja paso5__caja--error">
+                <p class="paso5__lbl">Errores posibles</p>
+                <ul class="lista lista--alerta">
+                  <li>Mirar solo Ads Manager y no leer las conversaciones.</li>
+                  <li>Comunicar condiciones distintas de las reales.</li>
+                  <li>No anotar las dudas que se repiten.</li>
+                </ul>
+              </div>
+              <div class="paso5__caja paso5__caja--evid">
+                <p class="paso5__lbl">Qué evidencia registrar</p>
+                <ul class="lista">
+                  <li>Dudas frecuentes y zona de los contactos.</li>
+                  <li>Momento en que dejan de responder.</li>
+                  <li>Diferencias entre el anuncio y la conversación.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="paso5__nota">
+              <p class="paso5__lbl">Para explicar</p>
+              <p>Ads Manager aporta información publicitaria; <strong>las conversaciones permiten comprender qué sucede del lado del potencial cliente.</strong> Relacionar la promesa del anuncio con la experiencia real de la conversación.</p>
+            </div>
+          </article>
+
+          <!-- E · Evaluar -->
+          <article class="paso5" id="paso-e" role="tabpanel" aria-labelledby="tab-e">
+            <header class="paso5__cab">
+              <span class="letra5 letra5--xl" aria-hidden="true">E</span>
+              <div>
+                <p class="paso5__n">Paso 6 de 7</p>
+                <h3 class="paso5__tit">Evaluar las posibles causas</h3>
+                <p class="paso5__prop">Relacionar hallazgos, contrastar hipótesis y usar apoyos de investigación.</p>
+              </div>
+            </header>
+            <div class="paso5__grid">
+              <div class="paso5__caja">
+                <p class="paso5__lbl">Qué revisar</p>
+                <ul class="lista">
+                  <li>Relacionar los hallazgos de los pasos anteriores, en lugar de mirar cada dato aislado.</li>
+                  <li>Plantear más de una hipótesis cuando corresponda.</li>
+                  <li>Separar lo comprobado de lo que todavía es una sospecha.</li>
+                  <li>Buscar evidencia que confirme o descarte cada hipótesis.</li>
+                  <li>Si no aparece la causa, pedir apoyo a Meta AI, documentación oficial, búsquedas web u otras IA, y contrastar sus respuestas con la cuenta.</li>
+                </ul>
+              </div>
+              <div class="paso5__caja paso5__caja--preg">
+                <p class="paso5__lbl">Preguntas que orientan</p>
+                <ul class="preg5">
+                  <li>¿Qué hallazgos se relacionan entre sí?</li>
+                  <li>¿Qué otra explicación podría haber?</li>
+                  <li>¿Qué está comprobado y qué es sospecha?</li>
+                  <li>¿Qué dato confirmaría o descartaría cada hipótesis?</li>
+                </ul>
+              </div>
+              <div class="paso5__caja paso5__caja--error">
+                <p class="paso5__lbl">Errores posibles</p>
+                <ul class="lista lista--alerta">
+                  <li>Quedarse con la primera explicación.</li>
+                  <li>Analizar cada dato por separado.</li>
+                  <li>Tomar una respuesta de IA como instrucción automática.</li>
+                </ul>
+              </div>
+              <div class="paso5__caja paso5__caja--evid">
+                <p class="paso5__lbl">Qué evidencia registrar</p>
+                <ul class="lista">
+                  <li>Cada hipótesis con su estado: comprobada, sospecha o descartada.</li>
+                  <li>El dato o la fuente que la respalda.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="paso5__nota">
+              <p class="paso5__lbl">Para explicar</p>
+              <p>No tomar recomendaciones de IA como instrucciones automáticas. <strong>La IA puede equivocarse o no tener acceso a todos los datos.</strong></p>
+            </div>
+          </article>
+
+          <!-- O · Ordenar -->
+          <article class="paso5" id="paso-o" role="tabpanel" aria-labelledby="tab-o">
+            <header class="paso5__cab">
+              <span class="letra5 letra5--xl" aria-hidden="true">O</span>
+              <div>
+                <p class="paso5__n">Paso 7 de 7</p>
+                <h3 class="paso5__tit">Ordenar conclusiones y próximos pasos</h3>
+                <p class="paso5__prop">Registrar evidencias, dudas pendientes y la decisión que corresponde.</p>
+              </div>
+            </header>
+            <div class="paso5__grid">
+              <div class="paso5__caja">
+                <p class="paso5__lbl">Qué revisar</p>
+                <ul class="lista">
+                  <li>Registrar el problema detectado y el período en que se observó.</li>
+                  <li>Anotar qué elementos se revisaron y qué evidencia se encontró.</li>
+                  <li>Listar posibles causas: cuáles están respaldadas y cuáles faltan comprobar.</li>
+                  <li>Definir qué información adicional se necesita.</li>
+                  <li>Dejar indicado el próximo paso, sin hacer cambios apresurados.</li>
+                </ul>
+              </div>
+              <div class="paso5__caja paso5__caja--preg">
+                <p class="paso5__lbl">Preguntas que orientan</p>
+                <ul class="preg5">
+                  <li>¿Qué problema detecté y en qué período?</li>
+                  <li>¿Qué revisé y qué encontré?</li>
+                  <li>¿Qué falta comprobar?</li>
+                  <li>¿Cuál es el próximo paso?</li>
+                </ul>
+              </div>
+              <div class="paso5__caja paso5__caja--error">
+                <p class="paso5__lbl">Errores posibles</p>
+                <ul class="lista lista--alerta">
+                  <li>Hacer cambios apresurados.</li>
+                  <li>No dejar registro de lo investigado.</li>
+                  <li>Mezclar hechos y suposiciones en las conclusiones.</li>
+                </ul>
+              </div>
+              <div class="paso5__caja paso5__caja--evid">
+                <p class="paso5__lbl">Qué evidencia registrar</p>
+                <ul class="lista">
+                  <li>La ficha de diagnóstico completa (la usamos en el taller).</li>
+                  <li>El próximo paso decidido.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="paso5__nota">
+              <p class="paso5__lbl">Para explicar</p>
+              <p>Este registro se puede incorporar a la <strong>plantilla de seguimiento presentada en la Clase 4.</strong></p>
+            </div>
+          </article>
+
+          <div class="explora__nav js-solo">
+            <button type="button" class="btn btn--linea btn--chico" data-tab-prev>Paso anterior</button>
+            <button type="button" class="btn btn--azul btn--chico" data-tab-next>Siguiente paso</button>
+          </div>
+        </div>
+
+        <!-- Errores frecuentes al investigar -->
+        <div class="errores5">
+          <h3 class="sub">Errores frecuentes al investigar una campaña</h3>
+          <div class="errores5__grid" data-reveal>
+            <div class="errores5__item" style="--i:0"><p class="errores5__no">Cambiar algo sin una hipótesis</p><p class="errores5__si">Primero un problema concreto y una hipótesis respaldada.</p></div>
+            <div class="errores5__item" style="--i:1"><p class="errores5__no">Concluir por lo que pasó en un solo día</p><p class="errores5__si">Considerar el tiempo transcurrido y el volumen de datos.</p></div>
+            <div class="errores5__item" style="--i:2"><p class="errores5__no">Culpar al anuncio cuando el problema es la cuenta</p><p class="errores5__si">Revisar estado, pagos, límites y avisos antes que la creatividad.</p></div>
+            <div class="errores5__item" style="--i:3"><p class="errores5__no">Mirar cada dato por separado</p><p class="errores5__si">Relacionar los hallazgos de todos los pasos.</p></div>
+            <div class="errores5__item" style="--i:4"><p class="errores5__no">Aplicar lo que dice la IA sin verificar</p><p class="errores5__si">Contrastar con los datos de la cuenta y fuentes confiables.</p></div>
+          </div>
+        </div>
+
+        <!-- Ejemplo integrador del método -->
+        <div class="integra">
+          <div class="integra__cab">
+            <p class="etiqueta">Ejemplo integrador</p>
+            <h3 class="sub">Caso: llegan contactos de zonas donde el asesor no puede ofrecer el servicio</h3>
+          </div>
+          <ol class="integra__lista" data-reveal>
+            <li style="--i:0"><span class="integra__lbl">Lo observado</span><p>Llegan consultas de personas que viven fuera de las zonas habilitadas.</p></li>
+            <li style="--i:1"><span class="integra__lbl">Qué investigar</span><p>Configuración geográfica, ubicaciones seleccionadas, texto y diseño del anuncio, ubicación de los contactos.</p></li>
+            <li style="--i:2"><span class="integra__lbl">Posibles causas</span><p>La segmentación no corresponde a las zonas habilitadas; el anuncio no aclara la cobertura; o se combinan ambos factores.</p></li>
+            <li style="--i:3"><span class="integra__lbl">Conclusión provisional</span><p>Hay indicios de que debe revisarse la segmentación geográfica y la comunicación de cobertura.</p></li>
+            <li style="--i:4" class="integra__pend"><span class="integra__lbl">Pendiente</span><p>Comprobar qué elemento está generando los contactos fuera de cobertura <strong>antes de decidir qué modificar.</strong></p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    <!-- ========== /MÓDULO 3 ========== -->
+
+    <!-- ========== PARTE 2 ========== -->
+    <div class="parte" aria-hidden="true">
+      <div class="wrap parte__fila">
+        <span class="parte__n">2</span>
+        <p class="parte__txt"><span>Parte 2 · 45 min</span>Investigar en la práctica</p>
+      </div>
+    </div>
+
+    <!-- ========== MÓDULO 4. META AI ========== -->
+    <section class="bloque bloque--blanco" id="meta-ai" data-seccion="4" data-titulo="Meta AI y otras herramientas" aria-labelledby="t-meta-ai">
+      <div class="wrap">
+        <div class="dos dos--texto">
+          <div>
+            <p class="num-sec">Módulo 4 · 15 min</p>
+            <h2 class="titular" id="t-meta-ai">Meta AI y otras herramientas <strong>como apoyo</strong></h2>
+          </div>
+          <div class="texto">
+            <p>Meta AI es una herramienta <strong>complementaria</strong> de investigación: no reemplaza al método RASTREO ni es una fuente infalible.</p>
+            <p class="texto__nota">La disponibilidad, el nombre de la función, sus capacidades y el acceso pueden variar entre cuentas y regiones. No todos los asesores tendrán las mismas opciones.</p>
+          </div>
+        </div>
+
+        <!-- Cuándo utilizarla -->
+        <div class="cuando5">
+          <h3 class="sub">Cuándo utilizarla</h3>
+          <div class="cuando5__grid">
+            <div class="cuando5__item"><span class="cuando5__n">1</span><p>Cuando no lográs identificar por qué <strong>aumentó el costo por conversación, disminuyó la entrega o cambió el rendimiento.</strong></p></div>
+            <div class="cuando5__item"><span class="cuando5__n">2</span><p>Cuando sospechás un <strong>problema externo a la campaña:</strong> límites de gasto, restricciones, pagos, errores de entrega o permisos.</p></div>
+            <div class="cuando5__item"><span class="cuando5__n">3</span><p>Cuando necesitás una <strong>segunda interpretación</strong> de los datos o ayuda para comprender un aviso de Meta.</p></div>
+          </div>
+        </div>
+
+        <aside class="pantalla" aria-label="Momento de compartir pantalla">
+          <div class="pantalla__barra">
+            <span class="pantalla__puntos" aria-hidden="true"><i></i><i></i><i></i></span>
+            <a class="pantalla__url" href="https://adsmanager.facebook.com/" target="_blank" rel="noopener">adsmanager.facebook.com</a>
+            <span class="pantalla__vivo">En pantalla</span>
+          </div>
+          <div class="pantalla__cuerpo">
+            <p class="pantalla__lbl">Demostración: solo si la función está disponible en la cuenta usada</p>
+            <p>Si Meta AI Business Assistant aparece, se muestra el acceso y el uso del prompt. Si no aparece, se muestra el prompt y las alternativas de investigación. No se simula que Meta AI ve datos que no se le compartieron.</p>
+          </div>
+        </aside>
+
+        <!-- ¿Está disponible? Dos recorridos -->
+        <div class="disp" data-tabs-box>
+          <div class="disp__cab">
+            <p class="etiqueta">Secuencia de uso</p>
+            <div class="seg seg--claro disp__tabs" role="tablist" aria-label="¿Aparece Meta AI en la cuenta?" data-tabs>
+              <button type="button" class="seg__btn" role="tab" id="tab-d1" aria-controls="disp-si" aria-selected="true">Si aparece en la cuenta</button>
+              <button type="button" class="seg__btn" role="tab" id="tab-d2" aria-controls="disp-no" aria-selected="false" tabindex="-1">Si no aparece</button>
+            </div>
+          </div>
+
+          <div class="disp__panel" id="disp-si" role="tabpanel" aria-labelledby="tab-d1">
+            <ol class="rapidas__pasos disp__pasos">
+              <li><span class="rapidas__n">1</span>Ingresar a Ads Manager y localizar el acceso a Meta AI Business Assistant.</li>
+              <li><span class="rapidas__n">2</span>Elegir el nivel a analizar: campaña, conjunto de anuncios o anuncio, cuando la función lo permita.</li>
+              <li><span class="rapidas__n">3</span>Describir el problema de manera precisa y aportar el contexto relevante.</li>
+              <li><span class="rapidas__n">4</span>Pedir posibles causas, los datos que respaldan cada hipótesis y verificaciones pendientes.</li>
+              <li><span class="rapidas__n">5</span>Contrastar las respuestas con los datos y avisos de la cuenta antes de decidir.</li>
+            </ol>
+          </div>
+
+          <div class="disp__panel" id="disp-no" role="tabpanel" aria-labelledby="tab-d2">
+            <div class="otras5">
+              <div class="otras5__item"><p class="otras5__tit">Centro de ayuda de Meta</p><p>Documentación oficial para entender avisos, estados y errores.</p></div>
+              <div class="otras5__item"><p class="otras5__tit">Búsquedas en internet</p><p>Instrucciones o soluciones para un mensaje de error específico.</p></div>
+              <div class="otras5__item"><p class="otras5__tit">Otras herramientas de IA</p><p>Explicar un mensaje de error o proponer pasos de investigación, con la información que vos le compartas.</p></div>
+            </div>
+            <p class="disp__nota">El prompt de abajo también sirve como guía: adaptalo y compartí solo los datos necesarios, sin información privada.</p>
+          </div>
+        </div>
+
+        <!-- Armador del prompt: el problema se completa y se copia -->
+        <div class="armador" data-armador>
+          <div class="armador__cab">
+            <p class="etiqueta">Prompt de ejemplo para Meta AI</p>
+            <h3 class="sub">Completá el problema y copiá el pedido</h3>
+          </div>
+          <div class="armador__grid">
+            <div class="armador__campo js-solo">
+              <label for="armador-problema">Describí el problema con precisión</label>
+              <textarea id="armador-problema" rows="4" maxlength="400" placeholder="Ej.: desde hace tres días la campaña casi no gasta y no llegan conversaciones" data-armador-in></textarea>
+              <p class="armador__ayuda">Qué pasa, desde cuándo y qué esperabas. Sin nombres, teléfonos ni datos de clientes.</p>
+            </div>
+            <div class="ia-caja armador__salida">
+              <p class="ia-caja__lbl"><span>IA</span>Pedido listo para usar</p>
+              <p class="ia-caja__txt" id="prompt-meta">«Quiero que analices esta campaña publicitaria y me ayudes a identificar por qué está presentando los siguientes resultados: <mark data-armador-out>[describir el problema]</mark>. Revisá la información disponible de la campaña, el conjunto de anuncios y los anuncios. Identificá posibles causas, indicame qué datos respaldan cada hipótesis y qué otros elementos debería revisar antes de realizar modificaciones. También quiero saber si existe algún problema de cuenta, restricción, límite de gasto o inconveniente de entrega que pueda estar afectando el funcionamiento».</p>
+              <div class="ia-caja__acc js-solo">
+                <button type="button" class="btn btn--azul btn--chico" data-copiar="prompt-meta"><svg class="ico-btn" aria-hidden="true" focusable="false"><use href="#i-copiar"/></svg>Copiar el prompt</button>
+                <span class="copia-msg" data-copiar-msg aria-live="polite"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="avisos avisos--3">
+          <div class="aviso">
+            <p class="aviso__lbl">Contrastar siempre</p>
+            <p>Las respuestas se comparan con <strong>los datos y avisos visibles en la cuenta</strong> y con fuentes confiables.</p>
+          </div>
+          <div class="aviso">
+            <p class="aviso__lbl">Sin cambios automáticos</p>
+            <p>Una sugerencia de IA es una hipótesis más para investigar, <strong>no una instrucción.</strong></p>
+          </div>
+          <div class="aviso aviso--alerta">
+            <p class="aviso__lbl">Precaución</p>
+            <p><strong>No compartir contraseñas,</strong> datos privados de las cuentas ni información personal de clientes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ========== /MÓDULO 4 ========== -->
+
+    <!-- ========== MÓDULO 5. TALLER ========== -->
+    <section class="bloque" id="taller" data-seccion="5" data-titulo="Taller: campaña ficticia" aria-labelledby="t-taller">
+      <div class="wrap">
+        <div class="dos dos--texto">
+          <div>
+            <p class="num-sec">Módulo 5 · 20 min</p>
+            <h2 class="titular" id="t-taller">Taller: diagnosticar una <strong>campaña ficticia</strong></h2>
+            <p class="modo"><span class="modo__dot" aria-hidden="true"></span>Actividad en grupo</p>
+          </div>
+          <div class="texto">
+            <p>Vamos a aplicar RASTREO sobre una campaña inventada. La consigna es <strong>investigar, no optimizar:</strong> nadie modifica nada, solo observamos, planteamos hipótesis y registramos.</p>
+          </div>
+        </div>
+
+        <!-- El caso: panel de campaña ficticia -->
+        <div class="caso5">
+          <div class="am__barra">
+            <span class="pantalla__puntos" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="am__url">Administrador de anuncios · interfaz ilustrativa</span>
+            <span class="panel-am__fict">Datos ficticios</span>
+          </div>
+
+          <div class="caso5__cuerpo">
+            <div class="caso5__problema">
+              <p class="caso5__lbl">Lo que nota el asesor</p>
+              <p>«Desde el día 10 la campaña casi no gasta y ya no llegan conversaciones. Además, algunas consultas vienen de zonas que no puedo atender.»</p>
+              <p class="caso5__hoy">Hoy es el día 12 de la campaña.</p>
+            </div>
+
+            <div class="caso5__grid">
+              <!-- Configuración -->
+              <div class="caso5__bloque">
+                <p class="caso5__tit">Configuración</p>
+                <dl class="caso5__datos">
+                  <div><dt>Campaña</dt><dd>Liberty | Internet hogar | Zona Centro | WhatsApp</dd></div>
+                  <div><dt>Objetivo</dt><dd>Interacción · mensajes a WhatsApp</dd></div>
+                  <div><dt>Presupuesto</dt><dd>₡3.000 diarios</dd></div>
+                  <div><dt>Fechas</dt><dd>Del día 1 al día 30</dd></div>
+                  <div><dt>Público</dt><dd>25 a 60 años · todos los géneros · intereses: hogar y tecnología</dd></div>
+                  <div><dt>Ubicación</dt><dd>Zona Centro + 25 km a la redonda</dd></div>
+                </dl>
+              </div>
+
+              <!-- Estados -->
+              <div class="caso5__bloque">
+                <p class="caso5__tit">Estados</p>
+                <ul class="caso5__estados">
+                  <li><span>Campaña</span><b class="est5 est5--on">Activa</b></li>
+                  <li><span>Conjunto de anuncios</span><b class="est5 est5--on">Activo</b></li>
+                  <li><span>Anuncio</span><b class="est5 est5--on">Activo · editado el día 8</b></li>
+                </ul>
+                <p class="caso5__tit caso5__tit--sep">Configuración de pagos</p>
+                <dl class="caso5__datos">
+                  <div><dt>Método de pago</dt><dd>Activo</dd></div>
+                  <div><dt>Límite de gasto de la cuenta</dt><dd>₡28.000</dd></div>
+                  <div><dt>Importe gastado</dt><dd>₡27.640</dd></div>
+                </dl>
+              </div>
+            </div>
+
+            <!-- Resultados -->
+            <div class="caso5__bloque">
+              <p class="caso5__tit">Resultados por período</p>
+              <div class="tabla-scroll">
+                <table class="tabla">
+                  <thead>
+                    <tr><th scope="col">Período</th><th scope="col">Importe gastado</th><th scope="col">Alcance</th><th scope="col">Impresiones</th><th scope="col">Conversaciones</th><th scope="col">Costo por conversación</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Días 1 a 7</td><td>₡21.000</td><td>6.200</td><td>9.800</td><td>34</td><td>₡618</td></tr>
+                    <tr><td>Días 8 y 9</td><td>₡6.000</td><td>2.100</td><td>3.000</td><td>7</td><td>₡857</td></tr>
+                    <tr><td>Días 10 a 12</td><td>₡640</td><td>230</td><td>310</td><td>0</td><td>—</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="caso5__grid">
+              <!-- Anuncio -->
+              <div class="caso5__bloque">
+                <p class="caso5__tit">Anuncio (desde el día 8)</p>
+                <div class="caso5__anuncio">
+                  <div class="caso5__flyer" aria-hidden="true"><small>Flyer nuevo</small>Internet hogar<span>[promoción del mes]</span></div>
+                  <div>
+                    <p class="caso5__copy">«¿Querés mejor internet en casa? Escribinos y te contamos las opciones para tu zona.»</p>
+                    <p class="caso5__cta">Botón: Enviar mensaje de WhatsApp</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Conversaciones -->
+              <div class="caso5__bloque">
+                <p class="caso5__tit">Algunas conversaciones recibidas</p>
+                <div class="chat caso5__chat">
+                  <p class="chat__msg chat__msg--cliente">Hola, ¿tienen internet en Zona Centro? ¿Qué opciones hay?</p>
+                  <p class="chat__msg chat__msg--cliente">Buenas, vivo en Pueblo Alto. ¿Llega hasta allá?<span class="caso5__marca">Fuera de la zona habilitada</span></p>
+                  <p class="chat__msg chat__msg--cliente">¿La promo del flyer es solo para clientes nuevos?</p>
+                  <p class="chat__msg chat__msg--asesor">Te paso los requisitos para contratar…</p>
+                  <p class="chat__msg chat__msg--cliente caso5__visto">Visto · sin respuesta desde hace dos días</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Consigna para los participantes -->
+        <div class="consigna5">
+          <div>
+            <p class="etiqueta">Consigna</p>
+            <h3 class="sub">En grupo, sobre este caso</h3>
+          </div>
+          <ol class="consigna5__lista">
+            <li>Definir el problema observado.</li>
+            <li>Aplicar los pasos de RASTREO e indicar qué revisarían en cada uno.</li>
+            <li>Identificar posibles causas y distinguir hipótesis de hechos comprobados.</li>
+            <li>Indicar qué información adicional necesitan.</li>
+            <li>Completar la ficha de diagnóstico.</li>
+          </ol>
+        </div>
+
+        <details class="lectura5">
+          <summary>Solo para la instructora: una lectura posible del caso</summary>
+          <div class="lectura5__cuerpo">
+            <div class="contraste">
+              <div class="contraste__item">
+                <p class="contraste__lbl">Hechos comprobados</p>
+                <p>El gasto cae casi a cero desde el día 10. El importe gastado está a ₡360 del límite de gasto de la cuenta. El anuncio se editó el día 8 y el costo por conversación subió en los días 8 y 9. La ubicación incluye 25 km alrededor de la zona y llegan consultas de fuera.</p>
+              </div>
+              <div class="contraste__item contraste__item--alerta">
+                <p class="contraste__lbl">Hipótesis para comprobar</p>
+                <p>(1) Se alcanzó el límite de gasto de la cuenta: revisarlo en la configuración de pagos (paso A). (2) El flyer nuevo rinde peor, aunque eso solo no explica que deje de gastar. (3) El radio de 25 km trae contactos fuera de cobertura: revisar el desglose por ubicación (pasos S y T).</p>
+              </div>
+            </div>
+            <p class="lectura5__pie">Pendiente: confirmar el límite y revisar el desglose por ubicación. <strong>No se modifica nada en el taller:</strong> las decisiones de optimización se trabajan en la Clase 6.</p>
+          </div>
+        </details>
+
+        <!-- Ficha de diagnóstico: se completa en el taller y se reutiliza -->
+        <form class="ficha5" data-ficha onsubmit="return false" aria-labelledby="t-ficha">
+          <div class="ficha5__cab">
+            <div>
+              <p class="etiqueta">Plantilla reutilizable</p>
+              <h3 class="sub" id="t-ficha">Ficha de diagnóstico RASTREO</h3>
+              <p class="ficha5__ayuda">Se guarda solo en este navegador. No escribas nombres, teléfonos ni datos de clientes.</p>
+            </div>
+            <div class="ficha5__acc js-solo">
+              <button type="button" class="btn btn--azul btn--chico" data-ficha-copiar><svg class="ico-btn" aria-hidden="true" focusable="false"><use href="#i-copiar"/></svg>Copiar la ficha</button>
+              <button type="button" class="btn btn--linea btn--chico" data-imprimir="ficha"><svg class="ico-btn" aria-hidden="true" focusable="false"><use href="#i-imprimir"/></svg>Imprimir</button>
+              <button type="button" class="btn btn--linea btn--chico" data-ficha-borrar>Borrar</button>
+            </div>
+          </div>
+          <p class="ficha5__msg" data-ficha-msg aria-live="polite"></p>
+
+          <div class="ficha5__hoja">
+            <div class="ficha5__fila ficha5__fila--2">
+              <label class="ficha5__campo"><span>Campaña analizada</span><input type="text" data-ficha="campana" data-lbl="Campaña analizada" maxlength="120"></label>
+              <label class="ficha5__campo"><span>Período observado</span><input type="text" data-ficha="periodo" data-lbl="Período observado" maxlength="80"></label>
+            </div>
+
+            <div class="ficha5__paso">
+              <span class="letra5" aria-hidden="true">R</span>
+              <div class="ficha5__fila ficha5__fila--2">
+                <label class="ficha5__campo"><span>Problema detectado</span><textarea rows="2" data-ficha="problema" data-lbl="R · Problema detectado" maxlength="400"></textarea></label>
+                <label class="ficha5__campo"><span>Qué esperaba y qué ocurre</span><textarea rows="2" data-ficha="esperado" data-lbl="R · Qué esperaba y qué ocurre" maxlength="400"></textarea></label>
+              </div>
+            </div>
+
+            <div class="ficha5__paso">
+              <span class="letra5" aria-hidden="true">A</span>
+              <label class="ficha5__campo"><span>Cuenta y campaña operativas: qué revisé y qué encontré</span><textarea rows="2" data-ficha="a" data-lbl="A · Cuenta y campaña operativas" maxlength="400"></textarea></label>
+            </div>
+            <div class="ficha5__paso">
+              <span class="letra5" aria-hidden="true">S</span>
+              <label class="ficha5__campo"><span>Configuración: qué revisé y qué encontré</span><textarea rows="2" data-ficha="s" data-lbl="S · Configuración" maxlength="400"></textarea></label>
+            </div>
+            <div class="ficha5__paso">
+              <span class="letra5" aria-hidden="true">T</span>
+              <label class="ficha5__campo"><span>Público y entrega: qué revisé y qué encontré</span><textarea rows="2" data-ficha="t" data-lbl="T · Público y entrega" maxlength="400"></textarea></label>
+            </div>
+            <div class="ficha5__paso">
+              <span class="letra5" aria-hidden="true">R</span>
+              <label class="ficha5__campo"><span>Anuncio y conversaciones: qué revisé y qué encontré</span><textarea rows="2" data-ficha="r2" data-lbl="R · Anuncio y conversaciones" maxlength="400"></textarea></label>
+            </div>
+
+            <div class="ficha5__paso">
+              <span class="letra5" aria-hidden="true">E</span>
+              <fieldset class="ficha5__hip">
+                <legend>Posibles causas y su estado</legend>
+                <div class="ficha5__hip-fila">
+                  <label class="sr" for="hip1">Hipótesis 1</label><input id="hip1" type="text" placeholder="Hipótesis 1" data-ficha="hip1" data-lbl="E · Hipótesis 1" maxlength="200">
+                  <label class="sr" for="hip1e">Estado de la hipótesis 1</label><select id="hip1e" data-ficha="hip1e" data-lbl="Estado"><option>Sospecha</option><option>Comprobada</option><option>Descartada</option></select>
+                </div>
+                <div class="ficha5__hip-fila">
+                  <label class="sr" for="hip2">Hipótesis 2</label><input id="hip2" type="text" placeholder="Hipótesis 2" data-ficha="hip2" data-lbl="E · Hipótesis 2" maxlength="200">
+                  <label class="sr" for="hip2e">Estado de la hipótesis 2</label><select id="hip2e" data-ficha="hip2e" data-lbl="Estado"><option>Sospecha</option><option>Comprobada</option><option>Descartada</option></select>
+                </div>
+                <div class="ficha5__hip-fila">
+                  <label class="sr" for="hip3">Hipótesis 3</label><input id="hip3" type="text" placeholder="Hipótesis 3" data-ficha="hip3" data-lbl="E · Hipótesis 3" maxlength="200">
+                  <label class="sr" for="hip3e">Estado de la hipótesis 3</label><select id="hip3e" data-ficha="hip3e" data-lbl="Estado"><option>Sospecha</option><option>Comprobada</option><option>Descartada</option></select>
+                </div>
+              </fieldset>
+            </div>
+
+            <div class="ficha5__paso">
+              <span class="letra5" aria-hidden="true">O</span>
+              <div class="ficha5__fila ficha5__fila--2">
+                <label class="ficha5__campo"><span>Información adicional que necesito</span><textarea rows="2" data-ficha="info" data-lbl="O · Información adicional que necesito" maxlength="400"></textarea></label>
+                <label class="ficha5__campo"><span>Próximo paso (sin cambios apresurados)</span><textarea rows="2" data-ficha="proximo" data-lbl="O · Próximo paso" maxlength="400"></textarea></label>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <div class="aviso aviso--alerta">
+          <p class="aviso__lbl">Límite del ejercicio</p>
+          <p>No se pide realizar cambios en la campaña. <strong>Las decisiones de optimización se trabajan en la Clase 6.</strong> Los datos, la campaña y las conversaciones de este caso son completamente ficticios.</p>
+        </div>
+      </div>
+    </section>
+    <!-- ========== /MÓDULO 5 ========== -->
+
+    <!-- ========== MÓDULO 6. CHECKLIST DIARIO ========== -->
+    <section class="bloque bloque--blanco" id="checklist" data-seccion="6" data-titulo="Checklist diario" aria-labelledby="t-checklist">
+      <div class="wrap">
+        <div class="dos dos--texto">
+          <div>
+            <p class="num-sec">Módulo 6 · 10 min</p>
+            <h2 class="titular" id="t-checklist">Checklist de <strong>revisión diaria</strong></h2>
+          </div>
+          <div class="texto">
+            <p>El checklist es <strong>diferente del método RASTREO.</strong> Se usa en la revisión habitual de las campañas activas para detectar señales de alerta. Si aparece una, ahí sí aplicamos RASTREO.</p>
+            <p class="texto__nota">No implica que haya que modificar la campaña todos los días.</p>
+          </div>
+        </div>
+
+        <form class="diario" data-diario onsubmit="return false" aria-labelledby="t-diario">
+          <div class="diario__cab">
+            <div>
+              <p class="etiqueta">Para consultar o imprimir</p>
+              <h3 class="sub" id="t-diario">Revisión de hoy</h3>
+              <p class="diario__cuenta js-solo" aria-live="polite"><span data-diario-n>0</span> de <span data-diario-total>16</span> revisados</p>
+            </div>
+            <div class="diario__acc js-solo">
+              <button type="button" class="btn btn--linea btn--chico" data-imprimir="diario"><svg class="ico-btn" aria-hidden="true" focusable="false"><use href="#i-imprimir"/></svg>Imprimir</button>
+              <button type="button" class="btn btn--linea btn--chico" data-diario-reset>Empezar un nuevo día</button>
+            </div>
+          </div>
+          <span class="diario__barra js-solo" aria-hidden="true"><span data-diario-barra></span></span>
+
+          <div class="diario__grid">
+            <fieldset class="diario__grupo">
+              <legend><span>1</span>Estado de la campaña</legend>
+              <label><input type="checkbox" data-diario-k="e1">¿La campaña continúa activa?</label>
+              <label><input type="checkbox" data-diario-k="e2">¿El anuncio está aprobado y entregándose?</label>
+              <label><input type="checkbox" data-diario-k="e3">¿Hay alertas o errores nuevos?</label>
+            </fieldset>
+            <fieldset class="diario__grupo">
+              <legend><span>2</span>Presupuesto y gasto</legend>
+              <label><input type="checkbox" data-diario-k="p1">¿Se está registrando gasto?</label>
+              <label><input type="checkbox" data-diario-k="p2">¿El importe gastado es coherente con el presupuesto y el tiempo transcurrido?</label>
+              <label><input type="checkbox" data-diario-k="p3">¿Hay algún límite o problema de pago?</label>
+            </fieldset>
+            <fieldset class="diario__grupo">
+              <legend><span>3</span>Resultados</legend>
+              <label><input type="checkbox" data-diario-k="r1">¿Se están generando conversaciones?</label>
+              <label><input type="checkbox" data-diario-k="r2">¿Cómo evoluciona el costo por conversación?</label>
+              <label><input type="checkbox" data-diario-k="r3">¿Hay cambios importantes respecto de los días anteriores?</label>
+            </fieldset>
+            <fieldset class="diario__grupo">
+              <legend><span>4</span>Contactos y atención</legend>
+              <label><input type="checkbox" data-diario-k="c1">¿Están llegando consultas relacionadas con el servicio?</label>
+              <label><input type="checkbox" data-diario-k="c2">¿Los contactos corresponden a las zonas que puedo atender?</label>
+              <label><input type="checkbox" data-diario-k="c3">¿Estoy respondiendo y dando seguimiento a las conversaciones?</label>
+            </fieldset>
+            <fieldset class="diario__grupo diario__grupo--ancho">
+              <legend><span>5</span>Registro</legend>
+              <label><input type="checkbox" data-diario-k="g1">¿Anoté alguna anomalía importante?</label>
+              <label><input type="checkbox" data-diario-k="g2">¿Registré los cambios que realicé?</label>
+              <label><input type="checkbox" data-diario-k="g3">¿Hay algo que deba investigar con más profundidad?</label>
+              <label><input type="checkbox" data-diario-k="g4">Si hay una señal de alerta: ¿apliqué RASTREO antes de cambiar algo?</label>
+            </fieldset>
+          </div>
+          <p class="diario__ok js-solo" data-diario-ok hidden>Revisión del día completa. Si algo llamó la atención, anotalo y aplicá RASTREO antes de modificar.</p>
+        </form>
+
+        <p class="manifiesto" data-reveal><span class="manifiesto__lbl">Nota didáctica</span>Revisar diariamente <span class="subraya">no significa<svg viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M3 11C70 4 160 3 297 8"/></svg></span> modificar diariamente. No sacar conclusiones definitivas por fluctuaciones pequeñas de un solo día.</p>
+
+        <!-- Resultado esperado de aprendizaje -->
+        <div class="aprendo5">
+          <h3 class="sub">Al terminar la clase, cada asesor puede…</h3>
+          <ul class="aprendo5__lista" data-reveal>
+            <li style="--i:0">Identificar claramente qué problema presenta una campaña.</li>
+            <li style="--i:1">Seguir un procedimiento ordenado para investigarla.</li>
+            <li style="--i:2">Revisar tanto la campaña como posibles problemas de cuenta.</li>
+            <li style="--i:3">Reconocer errores frecuentes y plantear posibles causas.</li>
+            <li style="--i:4">Utilizar Meta AI y otras fuentes para complementar la investigación.</li>
+            <li style="--i:5">Realizar una revisión diaria de las campañas activas.</li>
+            <li style="--i:6">Documentar conclusiones antes de modificar una campaña.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <!-- ========== /MÓDULO 6 ========== -->
+
+    <!-- ========== CIERRE ========== -->
+    <section class="cierre" id="cierre" data-seccion="✓" data-titulo="Cierre de la clase" aria-labelledby="t-cierre">
+      <div class="marco sobre-azul cierre__marco">
+        <div class="wrap">
+          <h2 class="cierre__lbl" id="t-cierre">Cierre de la clase</h2>
+          <p class="cierre__txt">Cuando una campaña presenta un problema, el primer paso no es cambiarla: es <strong>entender qué le pasa.</strong> Con RASTREO reconocemos el problema, revisamos con orden, planteamos hipótesis y dejamos todo registrado. <em>En esta clase investigamos y documentamos; en la siguiente aprendemos a decidir y aplicar mejoras.</em></p>
+          <ul class="cierre3">
+            <li>Investigar antes de modificar: un problema concreto y una hipótesis respaldada.</li>
+            <li>Siete pasos, siempre en el mismo orden: R-A-S-T-R-E-O.</li>
+            <li>Revisar a diario para detectar señales; aplicar RASTREO cuando aparece una.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <!-- ========== /CIERRE ========== -->
+
+    <!-- ========== QUÉ SIGUE ========== -->
+    <section class="bloque bloque--blanco sigue" aria-labelledby="t-sigue">
+      <div class="wrap">
+        <div class="antes sigue__caja">
+          <p class="etiqueta">Qué sigue en la clase 6</p>
+          <h2 class="sub" id="t-sigue">Optimización, presupuesto, contenido y resolución de errores</h2>
+          <p class="intro">Hoy aprendimos a investigar y documentar lo que le pasa a una campaña. En la próxima clase vamos a usar esa ficha de diagnóstico para decidir qué cambiar y cómo aplicar mejoras.</p>
+          <ul class="proximas">
+            <li><span>Clase 7</span>Análisis de resultados y rendimiento comercial</li>
+            <li><span>Clase 8</span>Planificación de nuevas campañas y escalamiento</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== RECURSOS ========== -->
+    <section class="bloque recursos" id="recursos" data-seccion="+" data-titulo="Recursos de consulta y referencias" aria-labelledby="t-recursos">
+      <div class="wrap recursos__grid">
+        <div>
+          <p class="etiqueta">Consulta | Material de apoyo</p>
+          <h2 class="titular" id="t-recursos"><strong>Recursos</strong> de consulta y referencias</h2>
+          <p class="intro">Este contenido se elaboró a partir del plan de estudios de CTVS y de las decisiones didácticas de la capacitación. RASTREO es un método didáctico creado para esta capacitación, no una metodología oficial de Meta. La campaña, las cifras y las conversaciones del taller son ficticias.</p>
+          <div class="aviso">
+            <p class="aviso__lbl">Nota sobre Meta AI</p>
+            <p>Meta AI Business Assistant y otras funciones de IA pueden estar en despliegue gradual. No todos los asesores tendrán las mismas opciones, y la herramienta no puede revisar cualquier problema de cuenta. Consultá las fuentes antes de impartir la clase, ya que las funciones pueden cambiar.</p>
+          </div>
+        </div>
+        <div>
+          <h3 class="sub">Enlaces de consulta</h3>
+          <ul class="links">
+            <li><a href="../propuesta/"><span>CTVS</span>Plan de estudio CTVS</a></li>
+            <li><a href="../"><span>CTVS</span>Clase 1 · El potencial de las ventas digitales</a></li>
+            <li><a href="../clase-2/"><span>CTVS</span>Clase 2 · De la estrategia al lanzamiento</a></li>
+            <li><a href="../clase-3/"><span>CTVS</span>Clase 3 · Seguimiento de campañas y primeras métricas</a></li>
+            <li><a href="../clase-4/"><span>CTVS</span>Clase 4 · Seguimiento de campañas y gestión de contactos</a></li>
+            <li><a href="https://www.facebook.com/business/learn/lessons/ai-for-meta-advertising" target="_blank" rel="noopener"><span>Meta Blueprint</span>IA para la publicidad en Meta</a></li>
+            <li><a href="https://www.facebook.com/business/resources/advertising-strategies" target="_blank" rel="noopener"><span>Meta for Business</span>Estrategias de publicidad</a></li>
+            <li><a href="https://www.facebook.com/business/help" target="_blank" rel="noopener"><span>Meta</span>Servicio de ayuda para empresas</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <!-- ========== /RECURSOS ========== -->
+
+  </main>
+
+  <!-- ========== FIRMA ========== -->
+  <footer class="firma">
+    <div class="wrap">
+      <p class="firma__por">Clase preparada por</p>
+      <a class="firma__logo" href="https://www.studiogloz.com/" aria-label="Gloz Studio">
+        <svg aria-hidden="true" focusable="false"><use href="#logo-gloz"/></svg>
+      </a>
+      <p class="firma__lema">Detrás de cada post hay una <em>estrategia.</em></p>
+
+      <ul class="contacto">
+        <li><span>WhatsApp</span><a href="https://wa.me/50662652841" rel="noopener" target="_blank">+506 6265 2841</a></li>
+        <li><span>Correo</span><a href="mailto:holaagloz@gmail.com">holaagloz@gmail.com</a></li>
+        <li><span>Instagram</span><a href="https://www.instagram.com/studiogloz" rel="noopener" target="_blank">@studiogloz</a></li>
+        <li><span>Sitio web</span><a href="https://www.studiogloz.com/" rel="noopener" target="_blank">studiogloz.com</a></li>
+      </ul>
+
+      <div class="firma__pie">
+        <p>CTVS · Formación comercial digital · Clase 5</p>
+        <p>© 2026 Gloz Studio</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=1" defer></script>
+</body>
+</html>
