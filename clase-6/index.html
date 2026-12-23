@@ -1,0 +1,1095 @@
+<!doctype html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clase 6 · Optimización de campañas · CTVS</title>
+  <meta name="description" content="Clase 6 de la formación comercial digital de CTVS: cómo mejorar los resultados de una campaña con decisiones fundamentadas en el anuncio, el público y el presupuesto, con ficha de optimización y caso práctico.">
+  <meta name="author" content="Gloz Studio">
+  <!-- Material de clase privado: que no aparezca en buscadores. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#024AA9">
+  <meta name="color-scheme" content="light">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CR">
+  <meta property="og:site_name" content="Gloz Studio">
+  <meta property="og:title" content="Clase 6 · Optimización de campañas">
+  <meta property="og:description" content="Formación comercial digital CTVS: decidir qué mejorar, un cambio por vez, anuncios a partir de las conversaciones, público, presupuesto y ficha de optimización.">
+  <meta property="og:image" content="https://www.studiogloz.com/og-imagen.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Gloz: detrás de cada post hay una estrategia">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300..800&family=Yeseva+One&display=swap">
+  <!-- Estilos de la Clase 1 (tokens y base), componentes de las Clases 2 a 5 y los nuevos de esta clase -->
+  <link rel="stylesheet" href="../css/estilos.css?v=2">
+  <link rel="stylesheet" href="../clase-2/css/clase-2.css?v=1">
+  <link rel="stylesheet" href="../clase-3/css/clase-3.css?v=1">
+  <link rel="stylesheet" href="../clase-4/css/clase-4.css?v=1">
+  <link rel="stylesheet" href="../clase-5/css/clase-5.css?v=1">
+  <link rel="stylesheet" href="css/clase-6.css?v=1">
+
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+</head>
+<body>
+
+  <!-- Símbolos reutilizables: logo de Gloz e íconos de trazo -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="logo-gloz" viewBox="4.5 -71.5 211 73">
+      <path d="M32.50 1.50Q24.90 1.50 18.50-2.80Q12.10-7.10 8.30-15.35Q4.50-23.60 4.50-35L4.50-35Q4.50-46.50 8.45-54.75Q12.40-63 19.55-67.25Q26.70-71.50 36.10-71.50L36.10-71.50Q41.80-71.50 47.60-68.20L47.60-68.20Q49.80-67 52-65L52-65Q53.70-67.60 55.50-69.10L55.50-69.10Q57.30-70.40 57.50-70.50L57.50-70.50L60-70.50L60-51.50L56-51.50Q54.70-56.30 52.10-60.20L52.10-60.20Q49.70-64 46.15-66.50Q42.60-69 38-69L38-69Q31.10-69 26.55-61Q22-53 22-35L22-35Q22-17 26.05-9.50Q30.10-2 36.50-2L36.50-2Q40.20-2 43.20-6L43.20-6Q44.30-7.50 45.50-10L45.50-10L45.50-33L39.50-34.50L39.50-36L68-36L68-34.50L62-33L62 0.50L60.50 0.50Q53.20 0.50 49.40-3.50L49.40-3.50Q47.70-5.30 47-7.50L47-7.50Q45.60-5 43.70-3L43.70-3Q39.20 1.50 32.50 1.50L32.50 1.50Z"/>
+      <path d="M74 0L74-1.50L80-3L80-67L74-68.50L74-70L87-70Q96-70 96-61L96-61L96-3L102-1.50L102 0L74 0Z"/>
+      <path d="M134.50 1.50Q122.10 1.50 115.05-5.55Q108-12.60 108-25L108-25Q108-37.40 115.05-44.45Q122.10-51.50 134.50-51.50L134.50-51.50Q146.90-51.50 153.95-44.45Q161-37.40 161-25L161-25Q161-12.60 153.95-5.55Q146.90 1.50 134.50 1.50L134.50 1.50ZM134.50-0.50Q138.50-0.50 141.25-6.10Q144-11.70 144-25L144-25Q144-38.30 141.25-43.90Q138.50-49.50 134.50-49.50L134.50-49.50Q130.50-49.50 127.75-43.90Q125-38.30 125-25L125-25Q125-11.70 127.75-6.10Q130.50-0.50 134.50-0.50L134.50-0.50Z"/>
+      <path d="M169 0L169-2.50L197.50-47.50L179.50-47.50Q179.50-42 176.20-36.40L176.20-36.40Q174.90-34.30 173-32.50L173-32.50L170-32.50L170-50L215.50-50L215.50-47.50L187-2.50L206-2.50Q206-8.20 209.20-13.60L209.20-13.60Q210.60-15.90 212.50-17.50L212.50-17.50L215.50-17.50L215.50 0L169 0Z"/>
+    </symbol>
+    <symbol id="i-copiar" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-imprimir" viewBox="0 0 24 24"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></symbol>
+  </svg>
+
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- ========== BARRA FIJA: sección actual, cronómetro e índice ========== -->
+  <div class="barra" data-barra>
+    <div class="barra__fila">
+      <a class="barra__clase" href="#inicio">Clase 6</a>
+      <p class="barra__actual" aria-live="polite"><span class="barra__num" data-barra-num>·</span><span class="barra__tit" data-barra-tit>El recorrido de hoy</span></p>
+      <a class="barra__crono" href="#cronograma" data-crono-chip hidden><span class="barra__punto" aria-hidden="true"></span><span data-crono-chip-txt>00:00</span></a>
+      <button class="barra__indice" type="button" aria-expanded="false" aria-controls="indice" data-indice-btn>
+        <span class="barra__hamb" aria-hidden="true"><i></i><i></i></span>Índice
+      </button>
+    </div>
+    <span class="barra__progreso" aria-hidden="true"><span data-progreso></span></span>
+
+    <nav class="indice" id="indice" aria-label="Índice de la clase" data-indice hidden>
+      <div class="indice__cols">
+        <div>
+          <p class="indice__parte">Parte 1 · Decidir qué mejorar</p>
+          <ol class="indice__lista">
+            <li><a href="#recorrido"><span>·</span>El recorrido de hoy</a></li>
+            <li><a href="#diagnostico"><span>1</span>Del diagnóstico a la optimización</a></li>
+            <li><a href="#cambios"><span>2</span>Cómo realizar cambios y pruebas</a></li>
+            <li><a href="#anuncio"><span>3</span>El anuncio y la creatividad</a></li>
+          </ol>
+        </div>
+        <div>
+          <p class="indice__parte">Parte 2 · Público, presupuesto y práctica</p>
+          <ol class="indice__lista">
+            <li><a href="#publico"><span>4</span>El público y la segmentación</a></li>
+            <li><a href="#presupuesto"><span>5</span>Presupuesto: cuándo y cómo</a></li>
+            <li><a href="#errores"><span>6</span>Errores frecuentes al optimizar</a></li>
+            <li><a href="#ficha"><span>7</span>Ficha y caso práctico</a></li>
+            <li><a href="#cierre"><span>✓</span>Cierre de la clase</a></li>
+            <li><a href="#recursos"><span>+</span>Recursos</a></li>
+          </ol>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <!-- ========== /BARRA FIJA ========== -->
+
+  <!-- ========== PORTADA ========== -->
+  <header class="portada" id="inicio">
+    <div class="marco sobre-azul">
+      <nav class="nav" aria-label="Gloz Studio">
+        <a class="nav__logo" href="https://www.studiogloz.com/" aria-label="Gloz Studio, ir al sitio web">
+          <svg aria-hidden="true" focusable="false"><use href="#logo-gloz"/></svg>
+        </a>
+        <p class="nav__doc">CTVS<span class="nav__doc-extra"> / Formación comercial digital</span></p>
+      </nav>
+
+      <div class="portada__grid">
+        <div class="portada__texto">
+          <h1 class="titulo">
+            <span class="titulo__a">Clase</span>
+            <span class="titulo__b">06</span>
+            <span class="titulo__c">Optimización de campañas</span>
+          </h1>
+
+          <div class="proposito">
+            <p class="proposito__lbl">Objetivo de la clase</p>
+            <p>Que cada asesor aprenda a tomar decisiones de mejora sobre sus campañas a partir de los resultados y del diagnóstico realizado en la Clase 5.</p>
+          </div>
+
+          <dl class="datos">
+            <div class="dato">
+              <dt>Duración</dt>
+              <dd><span class="dato__num">90</span><span class="dato__ud">minutos</span></dd>
+            </div>
+            <div class="dato">
+              <dt>Módulos</dt>
+              <dd><span class="dato__num">7</span><span class="dato__ud">con práctica</span></dd>
+            </div>
+            <div class="dato">
+              <dt>Recursos</dt>
+              <dd><span class="dato__num">8</span><span class="dato__ud">interactivos</span></dd>
+            </div>
+          </dl>
+
+          <a class="boton" href="#recorrido">Empezar la clase
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+          </a>
+        </div>
+
+        <!-- Firma visual heredada de las clases anteriores: la ruta de hoy en tarjetas -->
+        <ol class="ruta" aria-label="La clase de hoy, por partes">
+          <li class="ruta__item" style="--i:0; --rot:-2deg">
+            <a class="ruta__card" href="#diagnostico">
+              <span class="ruta__sem">Parte 1 · 00:00–00:45</span>
+              <span class="ruta__tit">Decidir qué mejorar: un cambio con motivo, empezando por el anuncio</span>
+              <span class="ruta__clases">Módulos 1 a 3</span>
+            </a>
+            <svg class="ruta__flecha" viewBox="0 0 110 56" aria-hidden="true" focusable="false">
+              <path pathLength="1" d="M8 4c22 4 62 10 82 40"/>
+              <path pathLength="1" d="M78 41l13 6 2-14"/>
+            </svg>
+          </li>
+          <li class="ruta__item" style="--i:1; --rot:1.6deg">
+            <a class="ruta__card" href="#publico">
+              <span class="ruta__sem">Parte 2 · 00:45–01:25</span>
+              <span class="ruta__tit">Público, presupuesto y errores frecuentes al optimizar</span>
+              <span class="ruta__clases">Módulos 4 a 6</span>
+            </a>
+            <svg class="ruta__flecha" viewBox="0 0 110 56" aria-hidden="true" focusable="false">
+              <path pathLength="1" d="M8 4c22 4 62 10 82 40"/>
+              <path pathLength="1" d="M78 41l13 6 2-14"/>
+            </svg>
+          </li>
+          <li class="ruta__item" style="--i:2; --rot:-1.2deg">
+            <a class="ruta__card" href="#ficha">
+              <span class="ruta__sem">Cierre · 01:25–01:30</span>
+              <span class="ruta__tit">Ficha de optimización y caso práctico</span>
+              <span class="ruta__clases">Módulo 7 y cierre</span>
+            </a>
+          </li>
+        </ol>
+      </div>
+
+      <p class="vertical" aria-hidden="true">Clase 6 · Formación comercial digital</p>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ========== RECORRIDO Y CRONOGRAMA ========== -->
+    <section class="recorrido" id="recorrido" data-seccion="·" data-titulo="El recorrido de hoy" aria-labelledby="t-recorrido">
+      <div class="wrap">
+        <div class="recorrido__top">
+          <div>
+            <h2 class="titular" id="t-recorrido">Optimizar no es cambiar todo: <strong>es cambiar con un motivo</strong></h2>
+            <p class="intro">En la Clase 5 aprendimos a <strong>investigar y diagnosticar</strong> una campaña con el método RASTREO. Hoy damos el paso siguiente: <strong>decidir qué optimizar,</strong> aplicar el cambio de forma ordenada y evaluar qué pasa después.</p>
+            <div class="puente6" aria-hidden="true">
+              <span class="puente6__item">Clase 5<b>Investigar y diagnosticar</b></span>
+              <span class="puente6__flecha">→</span>
+              <span class="puente6__item puente6__item--hoy">Clase 6<b>Decidir qué optimizar</b></span>
+            </div>
+          </div>
+          <div class="poder">
+            <h3 class="sub">Lo que vamos a lograr</h3>
+            <ul class="lista">
+              <li>Identificar qué elemento de una campaña conviene mejorar.</li>
+              <li>Decidir cuándo modificar un anuncio, un público o un presupuesto.</li>
+              <li>Utilizar las conversaciones de WhatsApp para mejorar los anuncios.</li>
+              <li>Realizar cambios de manera ordenada y evaluar sus efectos.</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="manifiesto" data-reveal><span class="manifiesto__lbl">Concepto principal</span>Optimizar no significa cambiar todo lo que no funciona. Significa identificar qué podemos mejorar, realizar un cambio con un <span class="subraya">motivo concreto<svg viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M3 11C70 4 160 3 297 8"/></svg></span> y observar qué sucede después.</p>
+
+        <!-- Cronograma con cronómetro: la profesora lo inicia y la página marca el módulo en curso -->
+        <div class="crono" id="cronograma" data-crono data-crono-total="90">
+          <div class="crono__cab">
+            <div>
+              <h3 class="sub">Recorrido de los 90 minutos</h3>
+              <p class="crono__ayuda">Iniciá el cronómetro al empezar: el módulo en curso se marca solo y queda visible en la barra de arriba.</p>
+            </div>
+            <div class="crono__panel" data-crono-panel>
+              <p class="crono__reloj"><span data-crono-tiempo>00:00</span><span class="crono__total"> / 90:00</span></p>
+              <p class="crono__ahora" data-crono-ahora>Cronómetro detenido</p>
+              <div class="crono__btns">
+                <button class="btn btn--azul" type="button" data-crono-play>Iniciar</button>
+                <button class="btn btn--linea" type="button" data-crono-reset>Reiniciar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="crono__barra" aria-hidden="true" data-crono-barra>
+            <span style="--m:10">1</span><span style="--m:15">2</span><span style="--m:20">3</span><span style="--m:15">4</span><span style="--m:15">5</span><span style="--m:10">6</span><span style="--m:5">7</span>
+            <i class="crono__aguja" data-crono-aguja></i>
+          </div>
+          <div class="crono__partes" aria-hidden="true">
+            <span style="--m:45">Parte 1 · 45 min</span><span style="--m:40">Parte 2 · 40 min</span><span style="--m:5">Cierre</span>
+          </div>
+
+          <ol class="agenda" data-agenda>
+            <li data-min="0" data-dur="10"><span class="agenda__h">00:00–00:10</span><span class="agenda__d">10 min</span><a href="#diagnostico">Del diagnóstico a la optimización</a></li>
+            <li data-min="10" data-dur="15"><span class="agenda__h">00:10–00:25</span><span class="agenda__d">15 min</span><a href="#cambios">Cómo realizar cambios y pruebas</a></li>
+            <li data-min="25" data-dur="20"><span class="agenda__h">00:25–00:45</span><span class="agenda__d">20 min</span><a href="#anuncio">Optimización del anuncio y la creatividad</a></li>
+            <li data-min="45" data-dur="15"><span class="agenda__h">00:45–01:00</span><span class="agenda__d">15 min</span><a href="#publico">Optimización del público y la segmentación</a></li>
+            <li data-min="60" data-dur="15"><span class="agenda__h">01:00–01:15</span><span class="agenda__d">15 min</span><a href="#presupuesto">Presupuesto: cuándo y cómo ajustarlo</a></li>
+            <li data-min="75" data-dur="10"><span class="agenda__h">01:15–01:25</span><span class="agenda__d">10 min</span><a href="#errores">Errores frecuentes al optimizar</a></li>
+            <li data-min="85" data-dur="5"><span class="agenda__h">01:25–01:30</span><span class="agenda__d">5 min</span><a href="#ficha">Ficha de optimización, caso práctico y cierre</a></li>
+          </ol>
+          <p class="crono__nota">La ficha de optimización complementa el registro mensual de la Clase 4: allí queda el historial general de las campañas; aquí se documenta cada decisión y su seguimiento.</p>
+        </div>
+      </div>
+    </section>
+    <!-- ========== /RECORRIDO ========== -->
+
+    <!-- ========== PARTE 1 ========== -->
+    <div class="parte" aria-hidden="true">
+      <div class="wrap parte__fila">
+        <span class="parte__n">1</span>
+        <p class="parte__txt"><span>Parte 1 · 45 min</span>Decidir qué mejorar</p>
+      </div>
+    </div>
+
+    <!-- ========== MÓDULO 1. DEL DIAGNÓSTICO A LA OPTIMIZACIÓN ========== -->
+    <section class="bloque" id="diagnostico" data-seccion="1" data-titulo="Del diagnóstico a la optimización" aria-labelledby="t-diagnostico">
+      <div class="wrap">
+        <div class="dos dos--texto">
+          <div>
+            <p class="num-sec">Módulo 1 · 10 min</p>
+            <h2 class="titular" id="t-diagnostico">Del diagnóstico <strong>a la optimización</strong></h2>
+            <p class="modo"><span class="modo__dot" aria-hidden="true"></span>Sin pantalla compartida</p>
+          </div>
+          <div class="texto">
+            <p>Optimizar una campaña es <strong>realizar ajustes estratégicos</strong> para mejorar su funcionamiento: en el público, la ubicación geográfica, el anuncio, el mensaje o el presupuesto.</p>
+            <p>La optimización empieza <strong>después de investigar.</strong> No modificamos algo porque la campaña tuvo un día malo o porque queremos probar algo diferente: primero identificamos el problema, después pensamos qué podría causarlo y recién entonces decidimos qué cambio tiene sentido.</p>
+          </div>
+        </div>
+
+        <!-- Firma de la clase: problema → evidencia → decisión → cambio -->
+        <ol class="sec6" data-reveal aria-label="Secuencia de una optimización">
+          <li class="sec6__paso" style="--i:0"><span class="sec6__n">1</span><span class="sec6__tit">Problema detectado</span><span class="sec6__txt">Qué está pasando, dicho en una frase concreta.</span></li>
+          <li class="sec6__paso" style="--i:1"><span class="sec6__n">2</span><span class="sec6__tit">Evidencia</span><span class="sec6__txt">Qué información lo respalda: datos, conversaciones, el diagnóstico.</span></li>
+          <li class="sec6__paso" style="--i:2"><span class="sec6__n">3</span><span class="sec6__tit">Decisión</span><span class="sec6__txt">Qué elemento conviene mejorar y qué se mantiene igual.</span></li>
+          <li class="sec6__paso sec6__paso--fin" style="--i:3"><span class="sec6__n">4</span><span class="sec6__tit">Cambio</span><span class="sec6__txt">Un ajuste con motivo, registrado, para observar qué sucede.</span></li>
+        </ol>
+
+        <!-- Preguntas antes de modificar -->
+        <form class="diario antes6" data-check onsubmit="return false" aria-labelledby="t-antes">
+          <div class="diario__cab">
+            <div>
+              <p class="etiqueta">Antes de tocar la campaña</p>
+              <h3 class="sub" id="t-antes">¿Puedo responder estas cinco preguntas?</h3>
+              <p class="diario__cuenta js-solo" aria-live="polite"><span data-check-n>0</span> de <span data-check-total>5</span> respondidas</p>
+            </div>
+          </div>
+          <span class="diario__barra js-solo" aria-hidden="true"><span data-check-barra></span></span>
+          <fieldset class="diario__grupo" aria-label="Preguntas antes de modificar">
+            <label><input type="checkbox">¿Qué problema quiero solucionar?</label>
+            <label><input type="checkbox">¿Qué información tengo que justifica este cambio?</label>
+            <label><input type="checkbox">¿Qué elemento puede estar provocando el problema?</label>
+            <label><input type="checkbox">¿Qué quiero conseguir con la modificación?</label>
+            <label><input type="checkbox">¿Qué otros elementos voy a mantener sin cambios para poder evaluar el resultado?</label>
+          </fieldset>
+          <p class="diario__ok js-solo" data-check-ok hidden>Con las cinco respuestas claras, el cambio tiene un motivo. Registralo antes de aplicarlo.</p>
+        </form>
+
+        <!-- Tres ejemplos recorridos con la secuencia -->
+        <div class="ejs6" data-tabs-box>
+          <div class="ejs6__cab">
+            <div>
+              <p class="etiqueta">Tres ejemplos</p>
+              <h3 class="sub">Del problema al cambio, paso a paso</h3>
+            </div>
+            <div class="seg seg--claro ejs6__tabs" role="tablist" aria-label="Ejemplos de optimización" data-tabs>
+              <button type="button" class="seg__btn" role="tab" id="tab-ej1" aria-controls="ej-1" aria-selected="true">Zonas sin cobertura</button>
+              <button type="button" class="seg__btn" role="tab" id="tab-ej2" aria-controls="ej-2" aria-selected="false" tabindex="-1">¿Advantage+?</button>
+              <button type="button" class="seg__btn" role="tab" id="tab-ej3" aria-controls="ej-3" aria-selected="false" tabindex="-1">Pocos interesados</button>
+            </div>
+          </div>
+
+          <!-- Ejemplo 1 -->
+          <article class="ej6" id="ej-1" role="tabpanel" aria-labelledby="tab-ej1">
+            <p class="ej6__n">Ejemplo 1</p>
+            <h4 class="ej6__tit">Contactos de zonas sin cobertura</h4>
+            <ol class="ej6__sec">
+              <li><span>Problema</span>Llegan varios mensajes de personas que viven fuera de las zonas donde el asesor puede ofrecer el servicio.</li>
+              <li><span>Evidencia</span>Al investigar, descubre que la segmentación geográfica incluye localidades que no corresponden a su cobertura.</li>
+              <li><span>Decisión</span>El problema está relacionado con la <strong>ubicación.</strong> El diseño, el texto y el presupuesto se mantienen.</li>
+              <li><span>Cambio</span>Corregir las ubicaciones seleccionadas para alcanzar las zonas en las que sí puede trabajar.</li>
+            </ol>
+          </article>
+
+          <!-- Ejemplo 2 -->
+          <article class="ej6" id="ej-2" role="tabpanel" aria-labelledby="tab-ej2">
+            <p class="ej6__n">Ejemplo 2</p>
+            <h4 class="ej6__tit">Evaluar si conviene utilizar público Advantage+</h4>
+            <p class="ej6__intro">El objetivo <strong>no es quitar Advantage+ automáticamente</strong> cada vez que llega un contacto fuera de la segmentación indicada. Advantage+ puede ampliar la búsqueda y alcanzar personas que no coinciden exactamente con las sugerencias iniciales. La pregunta es si esa ampliación está siendo <strong>más beneficiosa que perjudicial</strong> para esa cuenta y ese asesor.</p>
+
+            <div class="cinco6" aria-label="Ejemplo: de cada cinco contactos, tres son potenciales clientes y dos están fuera de cobertura">
+              <div class="cinco6__fila" aria-hidden="true">
+                <span class="cinco6__p cinco6__p--ok">✓</span><span class="cinco6__p cinco6__p--ok">✓</span><span class="cinco6__p cinco6__p--ok">✓</span><span class="cinco6__p cinco6__p--no">✕</span><span class="cinco6__p cinco6__p--no">✕</span>
+              </div>
+              <p>De cada <strong>cinco contactos,</strong> dos vienen de zonas sin cobertura, pero <strong>tres son potenciales clientes interesados.</strong> ¿La ampliación aporta suficientes oportunidades válidas como para compensar los que no sirven? ¿O genera demasiados contactos fuera del perfil o de la cobertura?</p>
+            </div>
+
+            <p class="sub ej6__sub">Tres alternativas que se pueden probar</p>
+            <div class="alt6">
+              <div class="alt6__item">
+                <p class="alt6__tag">Alternativa A</p>
+                <p class="alt6__tit">Advantage+ con indicaciones</p>
+                <p>Usar Advantage+ y aportar sugerencias de público, intereses y zonas que el asesor considera relevantes. Según la configuración, algunas indicaciones funcionan como <strong>sugerencias y no como límites estrictos.</strong></p>
+              </div>
+              <div class="alt6__item">
+                <p class="alt6__tag">Alternativa B</p>
+                <p class="alt6__tit">Advantage+ sin indicaciones adicionales</p>
+                <p>Dejar que Meta busque oportunidades con una audiencia más amplia, respetando los <strong>controles obligatorios</strong> que correspondan a la campaña.</p>
+              </div>
+              <div class="alt6__item">
+                <p class="alt6__tag">Alternativa C</p>
+                <p class="alt6__tit">Segmentación definida por el asesor</p>
+                <p>Una configuración más específica, con las zonas e intereses que el asesor seleccione, sin expansión Advantage+, <strong>cuando la configuración de la campaña lo permita.</strong></p>
+              </div>
+            </div>
+            <p class="ej6__nota">La disponibilidad y el comportamiento de cada alternativa dependen de la configuración de la campaña y de la cuenta. <strong>No hay una única configuración que sea la mejor para todos:</strong> se prueban en distintos momentos y se comparan en la propia cuenta. En el Módulo 4 hay un comparador para registrar el balance de cada una.</p>
+
+            <div class="aviso aviso--clave">
+              <p class="aviso__lbl">Qué deben evaluar</p>
+              <p>No alcanza con contar cuántos contactos llegan de otras zonas. Hay que observar <strong>cuántos son realmente potenciales clientes, cuántos quedan fuera de cobertura</strong> y si el resultado general de la audiencia ampliada es más positivo o más negativo.</p>
+            </div>
+          </article>
+
+          <!-- Ejemplo 3 -->
+          <article class="ej6" id="ej-3" role="tabpanel" aria-labelledby="tab-ej3">
+            <p class="ej6__n">Ejemplo 3</p>
+            <h4 class="ej6__tit">Muchas conversaciones, pocos interesados</h4>
+            <div class="ej6__cifra" aria-hidden="true">
+              <span class="ej6__big">40</span><span class="ej6__de">conversaciones</span>
+              <span class="ej6__flecha">→</span>
+              <span class="ej6__big ej6__big--alerta">5</span><span class="ej6__de">con interés real</span>
+            </div>
+            <ol class="ej6__sec">
+              <li><span>Problema</span>El asesor recibe 40 conversaciones, pero solamente 5 personas muestran interés real en contratar.</li>
+              <li><span>Evidencia</span>Al revisar los mensajes, muchos preguntan por un beneficio que el servicio no incluye o que no está bien explicado.</li>
+              <li><span>Decisión</span>El problema podría estar en la <strong>comunicación</strong> y no necesariamente en el público.</li>
+              <li><span>Cambio</span>Revisar el anuncio y aclarar qué incluye el servicio, sus condiciones y sus beneficios.</li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- ========== /MÓDULO 1 ========== -->
+
+    <!-- ========== MÓDULO 2. CAMBIOS Y PRUEBAS ========== -->
+    <section class="bloque bloque--blanco" id="cambios" data-seccion="2" data-titulo="Cómo realizar cambios y pruebas" aria-labelledby="t-cambios">
+      <div class="wrap">
+        <div class="dos dos--texto">
+          <div>
+            <p class="num-sec">Módulo 2 · 15 min</p>
+            <h2 class="titular" id="t-cambios">Cómo realizar <strong>cambios y pruebas</strong></h2>
+          </div>
+          <div class="texto">
+            <p>Lo ideal es <strong>modificar un elemento por vez,</strong> siempre que sea posible. Si cambiamos el público, el presupuesto, el diseño y el texto al mismo tiempo, después no sabremos cuál de esos cambios influyó en los resultados.</p>
+            <p class="texto__nota">Ejemplo: si el anuncio no explica bien el beneficio principal, mejoramos el texto y mantenemos el resto de la configuración para observar si la nueva comunicación genera mejores conversaciones.</p>
+          </div>
+        </div>
+
+        <!-- Simulador: una variable por vez -->
+        <div class="var6" data-var>
+          <div class="var6__cab">
+            <p class="etiqueta">Probalo</p>
+            <h3 class="sub">¿Qué vas a cambiar esta vez?</h3>
+            <p class="var6__ayuda js-solo">Tocá los elementos que modificarías en la campaña.</p>
+          </div>
+          <div class="var6__btns js-solo" role="group" aria-label="Elementos que vas a modificar">
+            <button type="button" class="var6__btn" aria-pressed="false">Público</button>
+            <button type="button" class="var6__btn" aria-pressed="false">Presupuesto</button>
+            <button type="button" class="var6__btn" aria-pressed="false">Diseño</button>
+            <button type="button" class="var6__btn" aria-pressed="false">Texto</button>
+            <button type="button" class="var6__btn" aria-pressed="false">Ubicación</button>
+          </div>
+          <p class="var6__res" data-var-res aria-live="polite" data-estado="ok">Regla: <strong>una variable por vez.</strong> Así, si el resultado cambia, sabrás qué lo provocó.</p>
+        </div>
+
+        <div class="dos dos--texto cambios6">
+          <div>
+            <h3 class="sub">No realizar modificaciones constantemente</h3>
+            <p class="intro">Una campaña necesita tiempo y datos para que podamos evaluar su comportamiento. Si cambiamos algo hoy, mañana otra cosa y al día siguiente otra, será difícil saber qué está funcionando.</p>
+          </div>
+          <p class="texto__nota cambios6__nota">No existe un tiempo universal para todas las campañas. Depende del presupuesto, del volumen de conversaciones y del tipo de modificación realizada.</p>
+        </div>
+        <ol class="integra__lista ciclo6" data-reveal>
+          <li style="--i:0"><span class="integra__lbl">1 · Objetivo</span><p>Realizar un cambio con un objetivo claro.</p></li>
+          <li style="--i:1"><span class="integra__lbl">2 · Fecha</span><p>Registrar la fecha de la modificación.</p></li>
+          <li style="--i:2"><span class="integra__lbl">3 · Esperar</span><p>Dejar que la campaña acumule información.</p></li>
+          <li style="--i:3"><span class="integra__lbl">4 · Observar</span><p>Observar cómo evoluciona.</p></li>
+          <li style="--i:4"><span class="integra__lbl">5 · Comparar</span><p>Comparar los resultados con el período anterior.</p></li>
+        </ol>
+
+        <!-- Proceso de aprendizaje -->
+        <div class="aprende6">
+          <div>
+            <h3 class="sub">Entender el proceso de aprendizaje</h3>
+            <p>Meta usa un proceso de aprendizaje para identificar qué personas tienen más probabilidades de realizar la acción que buscamos. Cuando un conjunto de anuncios empieza a funcionar, el sistema necesita recopilar información.</p>
+            <p>Algunas modificaciones importantes pueden hacer que el conjunto <strong>vuelva a entrar en la fase de aprendizaje:</strong> cambios significativos en la segmentación, el evento de optimización, la estrategia de puja o los anuncios. <strong>El efecto depende del tipo y la magnitud del cambio:</strong> no todas las modificaciones producen el mismo efecto.</p>
+          </div>
+          <div class="tip6">
+            <p class="tip6__lbl">Tip sobre el presupuesto</p>
+            <p>Si hace falta aumentar o reducir el presupuesto durante el aprendizaje, se puede hacer <strong>de manera gradual,</strong> con ajustes pequeños en lugar de un salto brusco. Como práctica conservadora: probar aumentos cercanos al <strong>10–15 %</strong> y observar antes de volver a modificar.</p>
+            <p class="tip6__ej">₡5.000 → <b>₡5.500</b> (10 %) · <b>₡5.750</b> (15 %)</p>
+            <p class="tip6__ojo">No es una regla oficial de Meta ni garantiza que el aprendizaje no se reinicie. Es una forma prudente de evitar cambios abruptos. También sirven incrementos nominales pequeños, según el presupuesto y la moneda.</p>
+          </div>
+        </div>
+
+        <!-- Registrar cada modificación -->
+        <div class="registro6">
+          <div>
+            <h3 class="sub">Registrar cada modificación</h3>
+            <p class="intro">Cada cambio deja cinco datos. Los vamos a completar en la ficha de optimización del Módulo 7.</p>
+          </div>
+          <ol class="registro6__lista">
+            <li><span>1</span>Fecha del cambio</li>
+            <li><span>2</span>Problema que buscamos solucionar</li>
+            <li><span>3</span>Qué elemento modificamos</li>
+            <li><span>4</span>Qué elementos mantuvimos</li>
+            <li><span>5</span>Qué resultado esperamos conseguir</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    <!-- ========== /MÓDULO 2 ========== -->
+
+    <!-- ========== MÓDULO 3. ANUNCIO Y CREATIVIDAD ========== -->
+    <section class="bloque" id="anuncio" data-seccion="3" data-titulo="El anuncio y la creatividad" aria-labelledby="t-anuncio">
+      <div class="wrap">
+        <div class="dos dos--texto">
+          <div>
+            <p class="num-sec">Módulo 3 · 20 min</p>
+            <h2 class="titular" id="t-anuncio">Optimizar el anuncio <strong>y la creatividad</strong></h2>
+          </div>
+          <div class="texto">
+            <p>Muchas veces el problema no está en la configuración, sino en <strong>cómo comunicamos el servicio.</strong> Un anuncio puede llegar a muchas personas, pero si no se entiende qué ofrecemos, qué beneficio tiene o por qué debería interesar, generará pocas conversaciones de calidad.</p>
+          </div>
+        </div>
+
+        <!-- Cuándo cambiar un flyer o video + ejemplo visual -->
+        <div class="flyer6">
+          <div class="flyer6__txt">
+            <h3 class="sub">¿Cuándo conviene cambiar un flyer o video?</h3>
+            <ul class="lista">
+              <li>Cuando tiene demasiada información.</li>
+              <li>Cuando el texto es difícil de leer.</li>
+              <li>Cuando no se entiende rápidamente qué servicio se ofrece.</li>
+              <li>Cuando el beneficio principal no se destaca.</li>
+              <li>Cuando la promoción está poco visible o ya no está vigente.</li>
+              <li>Cuando las conversaciones muestran que los usuarios no entienden la oferta.</li>
+            </ul>
+          </div>
+          <div class="flyer6__vis">
+            <figure class="flyer6__fig">
+              <div class="flyer6__pieza flyer6__pieza--lleno" aria-hidden="true">
+                <b>Internet hogar</b>
+                <i>Beneficio 1</i><i>Beneficio 2</i><i>Beneficio 3</i><i>Beneficio 4</i><i>Beneficio 5</i><i>Beneficio 6</i><i>Beneficio 7</i><i>Beneficio 8</i>
+                <small>*Condiciones, requisitos, vigencia, restricciones y letra chica…</small>
+              </div>
+              <figcaption><span class="flyer6__mal">Antes</span> Ocho beneficios, varias condiciones y mucho texto: hay que leer demasiado.</figcaption>
+            </figure>
+            <figure class="flyer6__fig">
+              <div class="flyer6__pieza flyer6__pieza--claro" aria-hidden="true">
+                <b>Internet hogar</b>
+                <em>[Beneficio principal]</em>
+                <i>Beneficio 2</i><i>Beneficio 3</i>
+                <span class="flyer6__cta">Escribinos por WhatsApp</span>
+              </div>
+              <figcaption><span class="flyer6__bien">Después</span> Diseño simple que destaca solo los beneficios más importantes.</figcaption>
+            </figure>
+          </div>
+        </div>
+        <p class="fict6">Flyers ilustrativos: no son piezas reales de Liberty.</p>
+
+        <aside class="pantalla" aria-label="Momento de compartir pantalla">
+          <div class="pantalla__barra">
+            <span class="pantalla__puntos" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="pantalla__url">WhatsApp Business · conversaciones ficticias</span>
+            <span class="pantalla__vivo">En pantalla</span>
+          </div>
+          <div class="pantalla__cuerpo">
+            <p class="pantalla__lbl">De las conversaciones a los ganchos</p>
+            <p>Las conversaciones de WhatsApp muestran qué dudas tienen los clientes antes de contratar, qué preguntan con más frecuencia, qué beneficios les interesan y qué condiciones no comprenden. En lugar de inventar un mensaje, revisamos qué le importa realmente al público.</p>
+          </div>
+        </aside>
+
+        <!-- Extractor: conversaciones ficticias → dudas, beneficios e ideas de gancho -->
+        <div class="conv6" data-conv>
+          <div class="conv6__cab">
+            <div>
+              <p class="etiqueta">Ejercicio guiado</p>
+              <h3 class="sub">¿Qué nos dicen estas conversaciones?</h3>
+              <p class="conv6__ayuda">Mensajes ficticios recibidos en una semana. Leelos y pensá: ¿qué dudas se repiten? ¿Qué beneficios llaman la atención?</p>
+            </div>
+            <button type="button" class="btn btn--azul btn--chico js-solo" data-conv-btn>Analizar las conversaciones</button>
+          </div>
+
+          <div class="conv6__grid">
+            <div class="chat conv6__chat" data-conv-chat>
+              <p class="chat__msg chat__msg--cliente" data-tipo="duda" data-tema="Cobertura">¿Llega el servicio a mi barrio?<span class="conv6__tag">Duda · Cobertura</span></p>
+              <p class="chat__msg chat__msg--cliente" data-tipo="beneficio" data-tema="Velocidad">Vi que dice internet más rápido, ¿de cuánto es?<span class="conv6__tag">Beneficio · Velocidad</span></p>
+              <p class="chat__msg chat__msg--cliente" data-tipo="duda" data-tema="Cómo contratar">¿Qué tengo que hacer para contratar?<span class="conv6__tag">Duda · Cómo contratar</span></p>
+              <p class="chat__msg chat__msg--cliente" data-tipo="duda" data-tema="Cobertura">Hola, ¿tienen cobertura en mi zona?<span class="conv6__tag">Duda · Cobertura</span></p>
+              <p class="chat__msg chat__msg--cliente" data-tipo="beneficio" data-tema="Instalación">¿La instalación tiene costo?<span class="conv6__tag">Beneficio · Instalación</span></p>
+              <p class="chat__msg chat__msg--cliente" data-tipo="duda" data-tema="Promoción">¿La promo es solo para clientes nuevos?<span class="conv6__tag">Duda · Promoción</span></p>
+              <p class="chat__msg chat__msg--cliente" data-tipo="beneficio" data-tema="Velocidad">Necesito buena velocidad para trabajar desde casa.<span class="conv6__tag">Beneficio · Velocidad</span></p>
+              <p class="chat__msg chat__msg--cliente" data-tipo="duda" data-tema="Cobertura">¿Hasta dónde llega? Vivo un poco lejos del centro.<span class="conv6__tag">Duda · Cobertura</span></p>
+              <p class="chat__msg chat__msg--cliente" data-tipo="duda" data-tema="Cómo contratar">¿Qué documentos piden?<span class="conv6__tag">Duda · Cómo contratar</span></p>
+              <p class="chat__msg chat__msg--cliente" data-tipo="beneficio" data-tema="Instalación">¿En cuánto tiempo lo instalan?<span class="conv6__tag">Beneficio · Instalación</span></p>
+              <p class="chat__msg chat__msg--cliente" data-tipo="beneficio" data-tema="Velocidad">¿Aguanta varios equipos conectados a la vez?<span class="conv6__tag">Beneficio · Velocidad</span></p>
+            </div>
+
+            <div class="conv6__res" data-conv-res>
+              <div class="conv6__col">
+                <p class="conv6__lbl conv6__lbl--duda">Las 3 dudas más frecuentes</p>
+                <ol class="conv6__rank" data-conv-rank="duda">
+                  <li><b>Cobertura</b><span>3</span></li>
+                  <li><b>Cómo contratar</b><span>2</span></li>
+                  <li><b>Promoción</b><span>1</span></li>
+                </ol>
+              </div>
+              <div class="conv6__col">
+                <p class="conv6__lbl conv6__lbl--ben">Los beneficios que más llaman la atención</p>
+                <ol class="conv6__rank" data-conv-rank="beneficio">
+                  <li><b>Velocidad</b><span>3</span></li>
+                  <li><b>Instalación</b><span>2</span></li>
+                </ol>
+              </div>
+              <div class="conv6__ideas">
+                <p class="conv6__lbl">Ideas de gancho que salen de acá</p>
+                <ul class="conv6__ganchos">
+                  <li><span>Si preguntan por la cobertura</span>«¿Llega a tu zona? Escribinos y te confirmamos la cobertura.»</li>
+                  <li><span>Si preguntan por la velocidad</span>Empezar el anuncio mostrando el beneficio que más les interesa: «Internet para trabajar desde casa».</li>
+                  <li><span>Si no entienden cómo contratar</span>Explicar el siguiente paso en una línea: «Escribinos por WhatsApp y te guiamos».</li>
+                </ul>
+                <p class="conv6__nota">Una idea principal por anuncio. No se trata de poner todas las respuestas en un flyer.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="aviso aviso--clave regla6">
+          <p class="aviso__lbl">Regla práctica</p>
+          <p>Revisar las conversaciones, identificar <strong>las tres dudas más frecuentes y los tres beneficios que más llaman la atención.</strong> Esa información se convierte en nuevas ideas para los anuncios: elegimos <strong>una idea principal</strong> para captar la atención.</p>
+        </div>
+
+        <!-- Comunicar mejor los beneficios -->
+        <div class="benef6">
+          <div class="benef6__txt">
+            <h3 class="sub">Cómo comunicar mejor los beneficios</h3>
+            <p class="intro">Un anuncio no tiene que explicar todo: tiene que mostrar lo que más le puede interesar al potencial cliente, de forma directa.</p>
+            <ul class="chips">
+              <li>Frases cortas</li>
+              <li>Sin palabras demasiado técnicas</li>
+              <li>Beneficios principales destacados</li>
+              <li>Información en ítems</li>
+              <li>Sin párrafos extensos</li>
+              <li>Sin frases que confundan</li>
+              <li>Información correcta</li>
+            </ul>
+          </div>
+          <div class="benef6__vs">
+            <div class="benef6__caja benef6__caja--mal">
+              <p class="benef6__lbl">Párrafo largo</p>
+              <p>Contratá el servicio de internet hogar que incluye una serie de ventajas como mayor velocidad de navegación y otros beneficios adicionales sujetos a condiciones, requisitos y disponibilidad según la zona, con instalación que podría tener costo según el caso…</p>
+            </div>
+            <div class="benef6__caja benef6__caja--bien">
+              <p class="benef6__lbl">Organizado</p>
+              <p class="benef6__sub">Beneficios principales</p>
+              <ul class="lista"><li>[Beneficio principal]</li><li>[Segundo beneficio]</li></ul>
+              <p class="benef6__sub">Condiciones importantes</p>
+              <ul class="lista"><li>[Condición que no debemos ocultar]</li></ul>
+              <p class="benef6__sub">Siguiente paso</p>
+              <p>Escribinos por WhatsApp y te contamos si llega a tu zona.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Textos demasiado extensos -->
+        <div class="extenso6">
+          <h3 class="sub">Cómo explicar textos demasiado extensos</h3>
+          <p class="intro">Cuando recibimos información comercial extensa, no hace falta trasladarla completa al anuncio. <strong>Resumimos sin eliminar información fundamental ni modificar las condiciones del servicio.</strong></p>
+          <div class="extenso6__grid">
+            <div class="extenso6__item extenso6__item--ad"><span>En el anuncio</span>Qué necesita saber el cliente sí o sí.</div>
+            <div class="extenso6__item extenso6__item--ad"><span>En el anuncio</span>Qué beneficio puede resultarle más atractivo.</div>
+            <div class="extenso6__item extenso6__item--ad"><span>En el anuncio</span>Qué condición importante no debemos ocultar.</div>
+            <div class="extenso6__item extenso6__item--chat"><span>En la conversación</span>Qué información puede explicarse después, por WhatsApp.</div>
+          </div>
+        </div>
+
+        <!-- ¿Conservar la creatividad? -->
+        <div class="conserva6" data-conserva>
+          <div class="conserva6__cab">
+            <p class="etiqueta">Antes de reemplazar un anuncio</p>
+            <h3 class="sub">¿Conviene conservar esta creatividad?</h3>
+            <p class="conserva6__ayuda">No siempre que queremos mejorar una campaña hay que cambiar el anuncio. Respondé sobre un anuncio que estés usando.</p>
+          </div>
+          <ol class="conserva6__lista">
+            <li data-q="si"><span class="conserva6__q">¿Está generando conversaciones?</span><span class="seg conserva6__seg js-solo" role="group" aria-label="¿Está generando conversaciones?"><button type="button" class="seg__btn" aria-pressed="false" data-v="si">Sí</button><button type="button" class="seg__btn" aria-pressed="false" data-v="no">No</button></span></li>
+            <li data-q="si"><span class="conserva6__q">¿Los contactos tienen interés real?</span><span class="seg conserva6__seg js-solo" role="group" aria-label="¿Los contactos tienen interés real?"><button type="button" class="seg__btn" aria-pressed="false" data-v="si">Sí</button><button type="button" class="seg__btn" aria-pressed="false" data-v="no">No</button></span></li>
+            <li data-q="si"><span class="conserva6__q">¿El beneficio se entiende?</span><span class="seg conserva6__seg js-solo" role="group" aria-label="¿El beneficio se entiende?"><button type="button" class="seg__btn" aria-pressed="false" data-v="si">Sí</button><button type="button" class="seg__btn" aria-pressed="false" data-v="no">No</button></span></li>
+            <li data-q="si"><span class="conserva6__q">¿La promoción sigue vigente?</span><span class="seg conserva6__seg js-solo" role="group" aria-label="¿La promoción sigue vigente?"><button type="button" class="seg__btn" aria-pressed="false" data-v="si">Sí</button><button type="button" class="seg__btn" aria-pressed="false" data-v="no">No</button></span></li>
+            <li data-q="no"><span class="conserva6__q">¿Hay algún problema concreto que justifique el cambio?</span><span class="seg conserva6__seg js-solo" role="group" aria-label="¿Hay algún problema concreto que justifique el cambio?"><button type="button" class="seg__btn" aria-pressed="false" data-v="si">Sí</button><button type="button" class="seg__btn" aria-pressed="false" data-v="no">No</button></span></li>
+          </ol>
+          <p class="conserva6__res" data-conserva-res aria-live="polite">Si genera conversaciones relevantes, la oferta se entiende y llegan buenos contactos, <strong>puede ser conveniente conservarla.</strong></p>
+        </div>
+
+        <p class="manifiesto" data-reveal><span class="manifiesto__lbl">Idea principal</span>Los anuncios se mejoran con <span class="subraya">información real<svg viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M3 11C70 4 160 3 297 8"/></svg></span> de los clientes, no solamente con nuestra percepción de qué diseño es más lindo.</p>
+      </div>
+    </section>
+    <!-- ========== /MÓDULO 3 ========== -->
+
+    <!-- ========== PARTE 2 ========== -->
+    <div class="parte" aria-hidden="true">
+      <div class="wrap parte__fila">
+        <span class="parte__n">2</span>
+        <p class="parte__txt"><span>Parte 2 · 40 min</span>Público, presupuesto y errores</p>
+      </div>
+    </div>
+
+    <!-- ========== MÓDULO 4. PÚBLICO Y SEGMENTACIÓN ========== -->
+    <section class="bloque bloque--blanco" id="publico" data-seccion="4" data-titulo="El público y la segmentación" aria-labelledby="t-publico">
+      <div class="wrap">
+        <div class="dos dos--texto">
+          <div>
+            <p class="num-sec">Módulo 4 · 15 min</p>
+            <h2 class="titular" id="t-publico">Optimizar el público <strong>y la segmentación</strong></h2>
+          </div>
+          <div class="texto">
+            <p>El público determina a qué personas puede llegar el anuncio. Una buena segmentación orienta la inversión hacia personas con <strong>posibilidades reales de contratar.</strong> En Liberty, cada asesor debe considerar las zonas donde puede ofrecer el servicio.</p>
+          </div>
+        </div>
+
+        <div class="pub6">
+          <div class="pub6__item">
+            <p class="pub6__tit">¿Cuándo revisar los intereses?</p>
+            <p>Cuando la campaña llega a personas que no coinciden con el perfil. Pero <strong>no agregamos intereses solo para achicar el público.</strong></p>
+            <ul class="preg5">
+              <li>¿Los contactos tienen interés en el servicio?</li>
+              <li>¿Los intereses tienen relación con el servicio?</li>
+              <li>¿Estamos limitando demasiado el público?</li>
+            </ul>
+            <p class="pub6__clave">Un público más pequeño no necesariamente es un público mejor.</p>
+          </div>
+          <div class="pub6__item">
+            <p class="pub6__tit">¿Cuándo ajustar las edades?</p>
+            <p>Cuando las conversaciones muestran que llegamos a personas que no corresponden al perfil del servicio, o cuando existen <strong>requisitos de edad para contratar.</strong></p>
+            <p class="pub6__clave">Siempre respetando los requisitos reales del servicio y las opciones de segmentación que Meta permite usar.</p>
+          </div>
+          <div class="pub6__item pub6__item--ok">
+            <p class="pub6__tit">¿Cuándo mantener el público actual?</p>
+            <p>Cuando la campaña llega a <strong>personas interesadas, dentro de las zonas</strong> donde el asesor puede ofrecer el servicio y con posibilidades reales de convertirse en clientes.</p>
+            <p class="pub6__clave">Si el público está funcionando, no hay razón suficiente para modificarlo.</p>
+          </div>
+        </div>
+
+        <!-- Advantage+ -->
+        <div class="dos dos--texto adv6">
+          <div>
+            <h3 class="sub">¿Qué hacer con Advantage+?</h3>
+            <p class="intro">Advantage+ usa la inteligencia artificial de Meta para encontrar oportunidades de entrega. Según el tipo de campaña y la configuración, algunas indicaciones de público funcionan como sugerencias y Meta puede ampliar la búsqueda.</p>
+          </div>
+          <div class="texto">
+            <p>No asumimos que Advantage+ es un problema porque ocasionalmente llega un contacto que no coincide. <strong>Comparamos el balance</strong> entre contactos válidos y contactos que no sirven, probando las tres alternativas del <a href="#ej-2" data-abrir-tab="ej-2">Módulo 1</a> en distintos momentos.</p>
+            <p class="texto__nota">No existe una configuración universalmente mejor. No afirmamos que Advantage+ sea siempre mejor o peor.</p>
+          </div>
+        </div>
+
+        <!-- Comparador de balance de contactos -->
+        <div class="bal6" data-bal>
+          <div class="bal6__cab">
+            <div>
+              <p class="etiqueta">Comparador de alternativas</p>
+              <h3 class="sub">Registrá el balance de contactos de cada prueba</h3>
+              <p class="bal6__ayuda">Completá con lo que observaste en tu cuenta, cada alternativa en su propio período. Los valores de ejemplo son ficticios.</p>
+            </div>
+          </div>
+          <div class="bal6__grid">
+            <div class="bal6__col" data-bal-col>
+              <p class="bal6__tit"><span>A</span>Advantage+ con indicaciones</p>
+              <label class="bal6__campo"><span>Contactos recibidos</span><input type="number" inputmode="numeric" min="0" max="9999" value="20" data-bal-total></label>
+              <label class="bal6__campo"><span>Potenciales clientes (en cobertura y con interés)</span><input type="number" inputmode="numeric" min="0" max="9999" value="12" data-bal-ok></label>
+              <label class="bal6__campo"><span>Fuera de cobertura</span><input type="number" inputmode="numeric" min="0" max="9999" value="5" data-bal-fuera></label>
+              <div class="bal6__barra" aria-hidden="true"><i class="bal6__ok" data-bal-bar-ok></i><i class="bal6__fuera" data-bal-bar-fuera></i></div>
+              <p class="bal6__res" data-bal-res aria-live="polite">—</p>
+            </div>
+            <div class="bal6__col" data-bal-col>
+              <p class="bal6__tit"><span>B</span>Advantage+ sin indicaciones</p>
+              <label class="bal6__campo"><span>Contactos recibidos</span><input type="number" inputmode="numeric" min="0" max="9999" value="30" data-bal-total></label>
+              <label class="bal6__campo"><span>Potenciales clientes (en cobertura y con interés)</span><input type="number" inputmode="numeric" min="0" max="9999" value="15" data-bal-ok></label>
+              <label class="bal6__campo"><span>Fuera de cobertura</span><input type="number" inputmode="numeric" min="0" max="9999" value="11" data-bal-fuera></label>
+              <div class="bal6__barra" aria-hidden="true"><i class="bal6__ok" data-bal-bar-ok></i><i class="bal6__fuera" data-bal-bar-fuera></i></div>
+              <p class="bal6__res" data-bal-res aria-live="polite">—</p>
+            </div>
+            <div class="bal6__col" data-bal-col>
+              <p class="bal6__tit"><span>C</span>Segmentación del asesor</p>
+              <label class="bal6__campo"><span>Contactos recibidos</span><input type="number" inputmode="numeric" min="0" max="9999" value="14" data-bal-total></label>
+              <label class="bal6__campo"><span>Potenciales clientes (en cobertura y con interés)</span><input type="number" inputmode="numeric" min="0" max="9999" value="9" data-bal-ok></label>
+              <label class="bal6__campo"><span>Fuera de cobertura</span><input type="number" inputmode="numeric" min="0" max="9999" value="1" data-bal-fuera></label>
+              <div class="bal6__barra" aria-hidden="true"><i class="bal6__ok" data-bal-bar-ok></i><i class="bal6__fuera" data-bal-bar-fuera></i></div>
+              <p class="bal6__res" data-bal-res aria-live="polite">—</p>
+            </div>
+          </div>
+          <div class="bal6__ley" aria-hidden="true"><span class="bal6__ley-ok">Potenciales clientes</span><span class="bal6__ley-fuera">Fuera de cobertura</span><span class="bal6__ley-resto">Otros contactos</span></div>
+          <p class="bal6__nota">Mirá las dos cosas a la vez: <strong>cuántos potenciales clientes</strong> aporta cada alternativa y <strong>qué proporción</strong> queda fuera de cobertura. Más contactos no siempre es mejor, y menos contactos tampoco. El resultado vale para tu cuenta y ese período; no es una regla general.</p>
+        </div>
+      </div>
+    </section>
+    <!-- ========== /MÓDULO 4 ========== -->
+
+    <!-- ========== MÓDULO 5. PRESUPUESTO ========== -->
+    <section class="bloque" id="presupuesto" data-seccion="5" data-titulo="Presupuesto: cuándo y cómo" aria-labelledby="t-presupuesto">
+      <div class="wrap">
+        <div class="dos dos--texto">
+          <div>
+            <p class="num-sec">Módulo 5 · 15 min</p>
+            <h2 class="titular" id="t-presupuesto">Presupuesto: <strong>cuándo y cómo ajustarlo</strong></h2>
+          </div>
+          <div class="texto">
+            <p>El presupuesto es el dinero que destinamos a una campaña. Ajustarlo bien ayuda a aprovechar la inversión, pero <strong>aumentarlo no garantiza más clientes.</strong> La decisión depende del comportamiento de la campaña, la calidad de los contactos y el dinero disponible.</p>
+          </div>
+        </div>
+
+        <!-- Mantener · Aumentar · Reducir -->
+        <div class="pres6" data-tabs-box>
+          <div class="seg seg--claro pres6__tabs" role="tablist" aria-label="Decisiones de presupuesto" data-tabs>
+            <button type="button" class="seg__btn" role="tab" id="tab-mant" aria-controls="pres-mant" aria-selected="true">Mantener</button>
+            <button type="button" class="seg__btn" role="tab" id="tab-aum" aria-controls="pres-aum" aria-selected="false" tabindex="-1">Aumentar</button>
+            <button type="button" class="seg__btn" role="tab" id="tab-red" aria-controls="pres-red" aria-selected="false" tabindex="-1">Reducir</button>
+          </div>
+
+          <div class="pres6__panel" id="pres-mant" role="tabpanel" aria-labelledby="tab-mant">
+            <h3 class="pres6__tit">¿Cuándo mantener el presupuesto?</h3>
+            <p>Cuando la campaña tiene un comportamiento estable y genera resultados razonables:</p>
+            <ul class="pres6__senales">
+              <li>Recibimos conversaciones todos los días.</li>
+              <li>El costo por conversación se mantiene dentro de un promedio que podemos sostener.</li>
+              <li>Los contactos tienen interés real.</li>
+              <li>Estamos consiguiendo potenciales clientes.</li>
+              <li>No identificamos un problema importante que requiera una modificación.</li>
+            </ul>
+            <p class="pres6__nota">No todas las campañas tienen que generar una cantidad extraordinaria de mensajes para ser útiles. Si trabaja de manera estable y trae buenos contactos, no hay por qué modificar su presupuesto constantemente.</p>
+          </div>
+
+          <div class="pres6__panel" id="pres-aum" role="tabpanel" aria-labelledby="tab-aum">
+            <h3 class="pres6__tit">¿Cuándo considerar un aumento?</h3>
+            <div class="pres6__sits">
+              <div class="pres6__sit"><span class="pres6__letra">A</span><p class="pres6__stit">Mejoró después de corregir errores</p><p>Venía con malos resultados, el asesor investigó, corrigió la configuración y empieza a generar mejores conversaciones. <strong>Primero corregimos; después evaluamos si conviene invertir más.</strong></p></div>
+              <div class="pres6__sit"><span class="pres6__letra">B</span><p class="pres6__stit">Meta recomienda aumentar</p><p>Se puede considerar si hay dinero disponible, la campaña da resultados que nos interesan y la sugerencia tiene sentido. <strong>Las recomendaciones de Meta son orientaciones, no obligaciones.</strong></p></div>
+              <div class="pres6__sit"><span class="pres6__letra">C</span><p class="pres6__stit">Está funcionando muy bien</p><p>Conversaciones de calidad, clientes y comportamiento estable: se puede evaluar aumentarla <strong>antes de destinar todo a una campaña nueva,</strong> que necesita recopilar información, monitoreo y posibles correcciones.</p></div>
+            </div>
+            <p class="pres6__nota"><strong>Importante:</strong> aumentar el presupuesto no garantiza conservar exactamente el mismo rendimiento. Los costos y la calidad de los contactos pueden variar: hay que monitorear la campaña después del aumento.</p>
+          </div>
+
+          <div class="pres6__panel" id="pres-red" role="tabpanel" aria-labelledby="tab-red">
+            <h3 class="pres6__tit">¿Cuándo reducir el presupuesto?</h3>
+            <div class="pres6__sits pres6__sits--2">
+              <div class="pres6__sit"><span class="pres6__letra">A</span><p class="pres6__stit">Mucho gasto y pocos resultados</p><p>Consume una parte importante del presupuesto sin suficientes conversaciones relevantes. Antes, revisar si hay un problema de configuración, público o anuncio. <strong>Reducir no soluciona esos problemas,</strong> pero ayuda a controlar el gasto mientras los investigamos.</p></div>
+              <div class="pres6__sit"><span class="pres6__letra">B</span><p class="pres6__stit">Darle más importancia a otra campaña</p><p>Una campaña anterior todavía genera algunos contactos y otra nueva tiene una promoción vigente o mejores oportunidades: se reduce gradualmente la primera y se invierte más en la segunda. <strong>No hace falta apagar una campaña que todavía trae contactos útiles.</strong></p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Calculadora de aumento gradual -->
+        <div class="calc6" data-calc>
+          <div class="calc6__txt">
+            <p class="etiqueta">Aumentos graduales</p>
+            <h3 class="sub">Del ₡5.000 al siguiente paso</h3>
+            <p>Una práctica prudente: incrementos pequeños, <strong>cercanos al 10–15 %,</strong> y observar cómo evoluciona la campaña antes de volver a aumentar. También sirven incrementos nominales pequeños.</p>
+            <div class="tabla-scroll calc6__tabla">
+              <table class="tabla">
+                <thead><tr><th scope="col">Presupuesto actual</th><th scope="col">Aumento</th><th scope="col">Nuevo presupuesto</th></tr></thead>
+                <tbody>
+                  <tr><td>₡5.000</td><td>10 %</td><td><strong>₡5.500</strong></td></tr>
+                  <tr><td>₡5.000</td><td>15 %</td><td><strong>₡5.750</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="calc6__box js-solo">
+            <label class="calc6__campo"><span>Presupuesto diario actual (₡)</span><input type="number" inputmode="numeric" min="0" max="10000000" step="500" value="5000" data-calc-base></label>
+            <div class="seg seg--claro calc6__seg" role="group" aria-label="Porcentaje de aumento">
+              <button type="button" class="seg__btn" aria-pressed="true" data-calc-pct="10">+10 %</button>
+              <button type="button" class="seg__btn" aria-pressed="false" data-calc-pct="15">+15 %</button>
+            </div>
+            <div class="calc6__vis" aria-hidden="true">
+              <span class="calc6__bar calc6__bar--a"><b data-calc-a>₡5.000</b></span>
+              <span class="calc6__bar calc6__bar--b" data-calc-barb><b data-calc-b>₡5.500</b></span>
+            </div>
+            <p class="calc6__res" aria-live="polite">Nuevo presupuesto: <strong data-calc-res>₡5.500</strong> <span data-calc-dif>(+₡500 por día)</span></p>
+          </div>
+          <p class="calc6__ojo">Es una pauta conservadora de trabajo, <strong>no una regla oficial de Meta ni una garantía</strong> de que no se reiniciará el aprendizaje. Después del aumento, observar si se mantienen las conversaciones, si el costo por conversación sigue siendo razonable, si la calidad de los contactos continúa siendo buena y si el gasto adicional genera oportunidades reales.</p>
+        </div>
+
+        <!-- Por qué invertir más no siempre es mejor -->
+        <div class="piezas6">
+          <div>
+            <h3 class="sub">¿Por qué invertir más no siempre significa mejores resultados?</h3>
+            <p class="intro">El presupuesto es <strong>solo una parte</strong> de la campaña. Si hay un problema de comunicación, aumentarlo puede hacer que gastemos más sin solucionarlo. Y una campaña que funciona con cierta inversión puede comportarse distinto si la aumentamos mucho.</p>
+          </div>
+          <ul class="piezas6__lista" data-reveal>
+            <li class="piezas6__pres" style="--i:0">Presupuesto</li>
+            <li style="--i:1">Público adecuado</li>
+            <li style="--i:2">Buena comunicación</li>
+            <li style="--i:3">Anuncio que se entienda</li>
+            <li style="--i:4">Segmentación correcta</li>
+            <li style="--i:5">Seguimiento constante</li>
+            <li style="--i:6">Atención comercial</li>
+          </ul>
+        </div>
+
+        <p class="manifiesto" data-reveal><span class="manifiesto__lbl">Idea principal</span>Antes de invertir más, tenemos que asegurarnos de que estamos <span class="subraya">aprovechando bien<svg viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M3 11C70 4 160 3 297 8"/></svg></span> la inversión actual.</p>
+      </div>
+    </section>
+    <!-- ========== /MÓDULO 5 ========== -->
+
+    <!-- ========== MÓDULO 6. ERRORES FRECUENTES ========== -->
+    <section class="bloque bloque--blanco" id="errores" data-seccion="6" data-titulo="Errores frecuentes al optimizar" aria-labelledby="t-errores">
+      <div class="wrap">
+        <div class="dos dos--texto">
+          <div>
+            <p class="num-sec">Módulo 6 · 10 min</p>
+            <h2 class="titular" id="t-errores">Errores frecuentes <strong>al optimizar</strong></h2>
+          </div>
+          <div class="texto">
+            <p>Seis errores que se repiten y qué hacer en cada caso.</p>
+          </div>
+        </div>
+
+        <div class="errores5 errores6">
+          <div class="errores5__grid" data-reveal>
+            <div class="errores5__item" style="--i:0"><p class="errores5__no">Cambiar dos o más cosas al mismo tiempo</p><p class="errores5__si">Hacer modificaciones controladas y registrar cada una. Si cambiamos público, presupuesto y creatividad a la vez, no sabremos qué influyó.</p></div>
+            <div class="errores5__item" style="--i:1"><p class="errores5__no">Modificar sin información suficiente</p><p class="errores5__si">Un día con pocos mensajes no significa que funcione mal. Observar un período razonable, comparar y usar el diagnóstico antes de decidir.</p></div>
+            <div class="errores5__item" style="--i:2"><p class="errores5__no">Aumentar el presupuesto para solucionar cualquier problema</p><p class="errores5__si">Si el anuncio no se entiende, más dinero no lo soluciona. Identificar primero la causa y después decidir si corresponde ajustar la inversión.</p></div>
+            <div class="errores5__item" style="--i:3"><p class="errores5__no">Cambiar una campaña que ya está funcionando</p><p class="errores5__si">Conservar lo que funciona y cambiar solo aquello que tenga una razón concreta.</p></div>
+            <div class="errores5__item" style="--i:4"><p class="errores5__no">Confundir un problema de configuración con uno de rendimiento</p><p class="errores5__si">Los malos resultados pueden venir del anuncio, pero también de la configuración, la entrega, el pago o la segmentación. Investigar qué tipo de problema es antes de modificar.</p></div>
+            <div class="errores5__item" style="--i:5"><p class="errores5__no">No registrar las modificaciones</p><p class="errores5__si">Usar la ficha de optimización y mantener actualizado el registro de campañas de la Clase 4.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ========== /MÓDULO 6 ========== -->
+
+    <!-- ========== MÓDULO 7. FICHA Y CASO PRÁCTICO ========== -->
+    <section class="bloque" id="ficha" data-seccion="7" data-titulo="Ficha y caso práctico" aria-labelledby="t-ficha-mod">
+      <div class="wrap">
+        <div class="dos dos--texto">
+          <div>
+            <p class="num-sec">Módulo 7 · 5 min</p>
+            <h2 class="titular" id="t-ficha-mod">Ficha de optimización <strong>y caso práctico</strong></h2>
+            <p class="modo"><span class="modo__dot" aria-hidden="true"></span>Actividad en grupo</p>
+          </div>
+          <div class="texto">
+            <p>La ficha documenta <strong>cada decisión de optimización y su seguimiento.</strong> Complementa el registro mensual de la Clase 4, donde se guarda el historial general de las campañas: no lo reemplaza.</p>
+          </div>
+        </div>
+
+        <!-- El caso ficticio -->
+        <div class="caso5 caso6">
+          <div class="am__barra">
+            <span class="pantalla__puntos" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="am__url">Caso práctico · campaña ficticia</span>
+            <span class="panel-am__fict">Datos ficticios</span>
+          </div>
+          <div class="caso5__cuerpo">
+            <div class="caso5__problema">
+              <p class="caso5__lbl">La situación</p>
+              <p>Un asesor tiene una campaña activa de Liberty que recibe conversaciones diariamente.</p>
+            </div>
+            <ul class="caso6__hechos">
+              <li><span>1</span>Una parte de los contactos pertenece a <strong>zonas sin cobertura.</strong></li>
+              <li><span>2</span>Muchas personas preguntan por un <strong>beneficio que no está suficientemente explicado</strong> en el anuncio.</li>
+              <li><span>3</span>El flyer tiene bastante información y <strong>el beneficio principal no se destaca.</strong></li>
+              <li><span>4</span>La campaña tiene un presupuesto que el asesor <strong>puede sostener.</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="consigna5">
+          <div>
+            <p class="etiqueta">Consigna</p>
+            <h3 class="sub">En grupo, sobre este caso</h3>
+          </div>
+          <ol class="consigna5__lista">
+            <li>¿Qué problemas identifican?</li>
+            <li>¿Qué elementos de la campaña conviene optimizar?</li>
+            <li>¿Qué cambios realizarían primero?</li>
+            <li>¿Qué elementos mantendrían sin modificar?</li>
+            <li>¿Aumentarían, reducirían o mantendrían el presupuesto? ¿Por qué?</li>
+            <li>¿Qué información usarían para evaluar si la optimización funcionó?</li>
+          </ol>
+        </div>
+
+        <details class="lectura5">
+          <summary>Solo para la instructora: resolución orientativa</summary>
+          <div class="lectura5__cuerpo">
+            <ol class="consigna5__lista">
+              <li>Revisar y corregir la segmentación geográfica.</li>
+              <li>Usar las preguntas frecuentes de WhatsApp para mejorar el mensaje del anuncio.</li>
+              <li>Simplificar el flyer y destacar el beneficio principal.</li>
+              <li>Mantener inicialmente el presupuesto mientras se evalúan los cambios.</li>
+              <li>Registrar las modificaciones y observar la evolución de los resultados.</li>
+            </ol>
+            <p class="lectura5__pie">No buscamos que todos respondan igual. Lo importante es que <strong>justifiquen sus decisiones con información</strong> y no solamente con suposiciones.</p>
+          </div>
+        </details>
+
+        <!-- Ficha de optimización: se completa y se reutiliza -->
+        <form class="ficha5 ficha6" data-ficha onsubmit="return false" aria-labelledby="t-ficha">
+          <div class="ficha5__cab">
+            <div>
+              <p class="etiqueta">Plantilla reutilizable</p>
+              <h3 class="sub" id="t-ficha">Ficha de optimización</h3>
+              <p class="ficha5__ayuda">Se guarda solo en este navegador. No escribas nombres, teléfonos ni datos de clientes.</p>
+            </div>
+            <div class="ficha5__acc js-solo">
+              <button type="button" class="btn btn--azul btn--chico" data-ficha-copiar><svg class="ico-btn" aria-hidden="true" focusable="false"><use href="#i-copiar"/></svg>Copiar la ficha</button>
+              <button type="button" class="btn btn--linea btn--chico" data-imprimir="ficha6"><svg class="ico-btn" aria-hidden="true" focusable="false"><use href="#i-imprimir"/></svg>Imprimir</button>
+              <button type="button" class="btn btn--linea btn--chico" data-ficha-borrar>Borrar</button>
+            </div>
+          </div>
+          <p class="ficha5__msg" data-ficha-msg aria-live="polite"></p>
+
+          <div class="ficha5__hoja">
+            <div class="ficha5__paso">
+              <span class="letra5" aria-hidden="true">1</span>
+              <div class="ficha5__fila ficha6__fila--3">
+                <label class="ficha5__campo"><span>Nombre de la campaña</span><input type="text" data-ficha="campana" data-lbl="1 · Campaña" maxlength="120"></label>
+                <label class="ficha5__campo"><span>Servicio promocionado</span><input type="text" data-ficha="servicio" data-lbl="1 · Servicio" maxlength="120"></label>
+                <label class="ficha5__campo"><span>Fecha</span><input type="date" data-ficha="fecha" data-lbl="1 · Fecha"></label>
+              </div>
+            </div>
+            <div class="ficha5__paso">
+              <span class="letra5" aria-hidden="true">2</span>
+              <div class="ficha5__fila ficha5__fila--2">
+                <label class="ficha5__campo"><span>Problema detectado: qué está sucediendo</span><textarea rows="2" data-ficha="problema" data-lbl="2 · Problema detectado" maxlength="400"></textarea></label>
+                <label class="ficha5__campo"><span>Qué información lo respalda</span><textarea rows="2" data-ficha="evidencia" data-lbl="2 · Información que lo respalda" maxlength="400"></textarea></label>
+              </div>
+            </div>
+            <div class="ficha5__paso">
+              <span class="letra5" aria-hidden="true">3</span>
+              <div class="ficha5__fila ficha5__fila--2">
+                <label class="ficha5__campo"><span>Modificación: qué elemento voy a cambiar</span>
+                  <select data-ficha="elemento" data-lbl="3 · Elemento a cambiar"><option value="">Elegir…</option><option>Anuncio: texto</option><option>Anuncio: flyer o video</option><option>Público: intereses</option><option>Público: edades</option><option>Ubicación geográfica</option><option>Advantage+</option><option>Presupuesto</option><option>Otro</option></select>
+                </label>
+                <label class="ficha5__campo"><span>Por qué</span><textarea rows="2" data-ficha="porque" data-lbl="3 · Por qué" maxlength="400"></textarea></label>
+              </div>
+            </div>
+            <div class="ficha5__paso">
+              <span class="letra5" aria-hidden="true">4</span>
+              <label class="ficha5__campo"><span>Elementos que voy a mantener sin modificar</span><textarea rows="2" data-ficha="mantengo" data-lbl="4 · Elementos que mantengo" maxlength="400"></textarea></label>
+            </div>
+            <div class="ficha5__paso">
+              <span class="letra5" aria-hidden="true">5</span>
+              <label class="ficha5__campo"><span>Resultado esperado: qué quiero mejorar</span><textarea rows="2" data-ficha="esperado" data-lbl="5 · Resultado esperado" maxlength="400"></textarea></label>
+            </div>
+            <div class="ficha5__paso">
+              <span class="letra5" aria-hidden="true">6</span>
+              <div class="ficha5__fila ficha5__fila--2">
+                <label class="ficha5__campo"><span>Seguimiento: cuándo vuelvo a revisar</span><input type="date" data-ficha="revision" data-lbl="6 · Próxima revisión"></label>
+                <label class="ficha5__campo"><span>Qué resultados obtuve</span><textarea rows="2" data-ficha="obtenido" data-lbl="6 · Resultados obtenidos" maxlength="400"></textarea></label>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <div class="aviso aviso--alerta">
+          <p class="aviso__lbl">Datos del ejercicio</p>
+          <p>La campaña, las cifras y las conversaciones de esta clase son <strong>completamente ficticias.</strong> No se muestra información personal de clientes.</p>
+        </div>
+      </div>
+    </section>
+    <!-- ========== /MÓDULO 7 ========== -->
+
+    <!-- ========== CIERRE ========== -->
+    <section class="cierre" id="cierre" data-seccion="✓" data-titulo="Cierre de la clase" aria-labelledby="t-cierre">
+      <div class="marco sobre-azul cierre__marco">
+        <div class="wrap">
+          <h2 class="cierre__lbl" id="t-cierre">Cierre de la clase</h2>
+          <p class="cierre__txt">Optimizar es <strong>tomar decisiones con criterio.</strong> No se trata de modificar constantemente, sino de investigar, elegir una mejora, aplicarla y evaluar sus resultados. <em>Primero entendemos qué pasa; después cambiamos una cosa, con un motivo, y la registramos.</em></p>
+          <ul class="cierre3">
+            <li>No todo se soluciona aumentando el presupuesto: a veces el problema está en el público, la configuración o la comunicación del anuncio.</li>
+            <li>Las conversaciones son información valiosa: muestran qué busca el cliente, qué le interesa y qué debemos comunicar mejor.</li>
+            <li>Optimizar es investigar, elegir una mejora, aplicarla y evaluar sus resultados.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <!-- ========== /CIERRE ========== -->
+
+    <!-- ========== QUÉ SIGUE ========== -->
+    <section class="bloque bloque--blanco sigue" aria-labelledby="t-sigue">
+      <div class="wrap">
+        <div class="antes sigue__caja">
+          <p class="etiqueta">Qué sigue en la clase 7</p>
+          <h2 class="sub" id="t-sigue">Análisis de resultados y rendimiento comercial</h2>
+          <p class="intro">Después de aprender a optimizar campañas, vamos a analizar cómo esos resultados se traducen en oportunidades comerciales y ventas.</p>
+          <ul class="proximas">
+            <li><span>Clase 8</span>Planificación de nuevas campañas y escalamiento</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== RECURSOS ========== -->
+    <section class="bloque recursos" id="recursos" data-seccion="+" data-titulo="Recursos de consulta y referencias" aria-labelledby="t-recursos">
+      <div class="wrap recursos__grid">
+        <div>
+          <p class="etiqueta">Consulta | Material de apoyo</p>
+          <h2 class="titular" id="t-recursos"><strong>Recursos</strong> de consulta y referencias</h2>
+          <p class="intro">Este contenido se elaboró a partir del plan de estudios de CTVS y de las decisiones didácticas de la capacitación. Los ejemplos, cifras, flyers y conversaciones son ficticios.</p>
+          <div class="aviso">
+            <p class="aviso__lbl">Nota sobre presupuesto y Advantage+</p>
+            <p>El aumento cercano al 10–15 % es una pauta conservadora de trabajo, no una regla oficial de Meta, y no garantiza que la fase de aprendizaje no se reinicie. La disponibilidad y el comportamiento de Advantage+ dependen de la configuración de la campaña y de la cuenta. Consultá las fuentes antes de impartir la clase, ya que las funciones pueden cambiar.</p>
+          </div>
+        </div>
+        <div>
+          <h3 class="sub">Enlaces de consulta</h3>
+          <ul class="links">
+            <li><a href="../propuesta/"><span>CTVS</span>Plan de estudio CTVS</a></li>
+            <li><a href="../"><span>CTVS</span>Clase 1 · El potencial de las ventas digitales</a></li>
+            <li><a href="../clase-2/"><span>CTVS</span>Clase 2 · De la estrategia al lanzamiento</a></li>
+            <li><a href="../clase-3/"><span>CTVS</span>Clase 3 · Seguimiento de campañas y primeras métricas</a></li>
+            <li><a href="../clase-4/"><span>CTVS</span>Clase 4 · Seguimiento de campañas y gestión de contactos</a></li>
+            <li><a href="../clase-5/"><span>CTVS</span>Clase 5 · Método de investigación y diagnóstico de campañas</a></li>
+            <li><a href="https://www.facebook.com/business/resources/advertising-strategies" target="_blank" rel="noopener"><span>Meta for Business</span>Estrategias de publicidad</a></li>
+            <li><a href="https://www.facebook.com/business/help" target="_blank" rel="noopener"><span>Meta</span>Servicio de ayuda para empresas</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <!-- ========== /RECURSOS ========== -->
+
+  </main>
+
+  <!-- ========== FIRMA ========== -->
+  <footer class="firma">
+    <div class="wrap">
+      <p class="firma__por">Clase preparada por</p>
+      <a class="firma__logo" href="https://www.studiogloz.com/" aria-label="Gloz Studio">
+        <svg aria-hidden="true" focusable="false"><use href="#logo-gloz"/></svg>
+      </a>
+      <p class="firma__lema">Detrás de cada post hay una <em>estrategia.</em></p>
+
+      <ul class="contacto">
+        <li><span>WhatsApp</span><a href="https://wa.me/50662652841" rel="noopener" target="_blank">+506 6265 2841</a></li>
+        <li><span>Correo</span><a href="mailto:holaagloz@gmail.com">holaagloz@gmail.com</a></li>
+        <li><span>Instagram</span><a href="https://www.instagram.com/studiogloz" rel="noopener" target="_blank">@studiogloz</a></li>
+        <li><span>Sitio web</span><a href="https://www.studiogloz.com/" rel="noopener" target="_blank">studiogloz.com</a></li>
+      </ul>
+
+      <div class="firma__pie">
+        <p>CTVS · Formación comercial digital · Clase 6</p>
+        <p>© 2026 Gloz Studio</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=1" defer></script>
+</body>
+</html>
