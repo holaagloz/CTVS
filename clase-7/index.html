@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clase 7 · Segmentación avanzada y resolución de dudas · CTVS</title>
+  <meta name="description" content="Clase 7 de la formación comercial digital de CTVS: cómo tener más control sobre la segmentación, dudas frecuentes sobre las herramientas de Meta, puntuación y casos prácticos.">
+  <meta name="author" content="Gloz Studio">
+  <!-- Material de clase privado: que no aparezca en buscadores. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#024AA9">
+  <meta name="color-scheme" content="light">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CR">
+  <meta property="og:site_name" content="Gloz Studio">
+  <meta property="og:title" content="Clase 7 · Segmentación avanzada y resolución de dudas">
+  <meta property="og:description" content="Formación comercial digital CTVS: campaña sin público Advantage en vivo, dudas sobre Meta, contactos más interesados, puntuación y casos prácticos.">
+  <meta property="og:image" content="https://www.studiogloz.com/og-imagen.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Gloz: detrás de cada post hay una estrategia">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300..800&family=Yeseva+One&display=swap">
+  <!-- Estilos de la Clase 1 (tokens y base), componentes de las Clases 2 a 6 y los nuevos de esta clase -->
+  <link rel="stylesheet" href="../css/estilos.css?v=2">
+  <link rel="stylesheet" href="../clase-2/css/clase-2.css?v=1">
+  <link rel="stylesheet" href="../clase-3/css/clase-3.css?v=1">
+  <link rel="stylesheet" href="../clase-4/css/clase-4.css?v=1">
+  <link rel="stylesheet" href="../clase-5/css/clase-5.css?v=1">
+  <link rel="stylesheet" href="../clase-6/css/clase-6.css?v=1">
+  <link rel="stylesheet" href="css/clase-7.css?v=1">
+
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+</head>
+<body>
+
+  <!-- Símbolos reutilizables: logo de Gloz e íconos de trazo -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="logo-gloz" viewBox="4.5 -71.5 211 73">
+      <path d="M32.50 1.50Q24.90 1.50 18.50-2.80Q12.10-7.10 8.30-15.35Q4.50-23.60 4.50-35L4.50-35Q4.50-46.50 8.45-54.75Q12.40-63 19.55-67.25Q26.70-71.50 36.10-71.50L36.10-71.50Q41.80-71.50 47.60-68.20L47.60-68.20Q49.80-67 52-65L52-65Q53.70-67.60 55.50-69.10L55.50-69.10Q57.30-70.40 57.50-70.50L57.50-70.50L60-70.50L60-51.50L56-51.50Q54.70-56.30 52.10-60.20L52.10-60.20Q49.70-64 46.15-66.50Q42.60-69 38-69L38-69Q31.10-69 26.55-61Q22-53 22-35L22-35Q22-17 26.05-9.50Q30.10-2 36.50-2L36.50-2Q40.20-2 43.20-6L43.20-6Q44.30-7.50 45.50-10L45.50-10L45.50-33L39.50-34.50L39.50-36L68-36L68-34.50L62-33L62 0.50L60.50 0.50Q53.20 0.50 49.40-3.50L49.40-3.50Q47.70-5.30 47-7.50L47-7.50Q45.60-5 43.70-3L43.70-3Q39.20 1.50 32.50 1.50L32.50 1.50Z"/>
+      <path d="M74 0L74-1.50L80-3L80-67L74-68.50L74-70L87-70Q96-70 96-61L96-61L96-3L102-1.50L102 0L74 0Z"/>
+      <path d="M134.50 1.50Q122.10 1.50 115.05-5.55Q108-12.60 108-25L108-25Q108-37.40 115.05-44.45Q122.10-51.50 134.50-51.50L134.50-51.50Q146.90-51.50 153.95-44.45Q161-37.40 161-25L161-25Q161-12.60 153.95-5.55Q146.90 1.50 134.50 1.50L134.50 1.50ZM134.50-0.50Q138.50-0.50 141.25-6.10Q144-11.70 144-25L144-25Q144-38.30 141.25-43.90Q138.50-49.50 134.50-49.50L134.50-49.50Q130.50-49.50 127.75-43.90Q125-38.30 125-25L125-25Q125-11.70 127.75-6.10Q130.50-0.50 134.50-0.50L134.50-0.50Z"/>
+      <path d="M169 0L169-2.50L197.50-47.50L179.50-47.50Q179.50-42 176.20-36.40L176.20-36.40Q174.90-34.30 173-32.50L173-32.50L170-32.50L170-50L215.50-50L215.50-47.50L187-2.50L206-2.50Q206-8.20 209.20-13.60L209.20-13.60Q210.60-15.90 212.50-17.50L212.50-17.50L215.50-17.50L215.50 0L169 0Z"/>
+    </symbol>
+    <symbol id="i-copiar" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-imprimir" viewBox="0 0 24 24"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></symbol>
+  </svg>
+
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- ========== BARRA FIJA: sección actual, cronómetro e índice ========== -->
+  <div class="barra" data-barra>
+    <div class="barra__fila">
+      <a class="barra__clase" href="#inicio">Clase 7</a>
+      <p class="barra__actual" aria-live="polite"><span class="barra__num" data-barra-num>·</span><span class="barra__tit" data-barra-tit>El recorrido de hoy</span></p>
+      <a class="barra__crono" href="#cronograma" data-crono-chip hidden><span class="barra__punto" aria-hidden="true"></span><span data-crono-chip-txt>00:00</span></a>
+      <button class="barra__indice" type="button" aria-expanded="false" aria-controls="indice" data-indice-btn>
+        <span class="barra__hamb" aria-hidden="true"><i></i><i></i></span>Índice
+      </button>
+    </div>
+    <span class="barra__progreso" aria-hidden="true"><span data-progreso></span></span>
+
+    <nav class="indice" id="indice" aria-label="Índice de la clase" data-indice hidden>
+      <div class="indice__cols">
+        <div>
+          <p class="indice__parte">Parte 1 · Control y herramientas</p>
+          <ol class="indice__lista">
+            <li><a href="#recorrido"><span>·</span>El recorrido de hoy</a></li>
+            <li><a href="#demo"><span>1</span>Campaña sin público Advantage</a></li>
+            <li><a href="#dudas"><span>2</span>Dudas sobre campañas y Meta</a></li>
+          </ol>
+        </div>
+        <div>
+          <p class="indice__parte">Parte 2 · Contactos, casos y consultas</p>
+          <ol class="indice__lista">
+            <li><a href="#contactos"><span>3</span>Atraer contactos más interesados</a></li>
+            <li><a href="#puntuacion"><span>4</span>La puntuación de Meta</a></li>
+            <li><a href="#casos"><span>5</span>Situaciones reales de campañas</a></li>
+            <li><a href="#consultas"><span>6</span>Dudas particulares y consultas</a></li>
+            <li><a href="#cierre"><span>✓</span>Cierre de la clase</a></li>
+            <li><a href="#recursos"><span>+</span>Recursos</a></li>
+          </ol>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <!-- ========== /BARRA FIJA ========== -->
+
+  <!-- ========== PORTADA ========== -->
+  <header class="portada" id="inicio">
+    <div class="marco sobre-azul">
+      <nav class="nav" aria-label="Gloz Studio">
+        <a class="nav__logo" href="https://www.studiogloz.com/" aria-label="Gloz Studio, ir al sitio web">
+          <svg aria-hidden="true" focusable="false"><use href="#logo-gloz"/></svg>
+        </a>
+        <p class="nav__doc">CTVS<span class="nav__doc-extra"> / Formación comercial digital</span></p>
+      </nav>
+
+      <div class="portada__grid">
+        <div class="portada__texto">
+          <h1 class="titulo">
+            <span class="titulo__a">Clase</span>
+            <span class="titulo__b">07</span>
+            <span class="titulo__c">Segmentación avanzada y resolución de dudas</span>
+          </h1>
+
+          <div class="proposito">
+            <p class="proposito__lbl">Objetivo de la clase</p>
+            <p>Que cada asesor tenga mayor control sobre la segmentación de sus campañas, conozca las diferencias entre las herramientas de promoción y Ads Manager, y resuelva dudas frecuentes a partir de situaciones reales.</p>
+          </div>
+
+          <dl class="datos">
+            <div class="dato">
+              <dt>Duración</dt>
+              <dd><span class="dato__num">90</span><span class="dato__ud">minutos</span></dd>
+            </div>
+            <div class="dato">
+              <dt>Bloques</dt>
+              <dd><span class="dato__num">6</span><span class="dato__ud">con demo en vivo</span></dd>
+            </div>
+            <div class="dato">
+              <dt>Recursos</dt>
+              <dd><span class="dato__num">8</span><span class="dato__ud">interactivos</span></dd>
+            </div>
+          </dl>
+
+          <a class="boton" href="#recorrido">Empezar la clase
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+          </a>
+        </div>
+
+        <!-- Firma visual heredada de las clases anteriores: la ruta de hoy en tarjetas -->
+        <ol class="ruta" aria-label="La clase de hoy, por partes">
+          <li class="ruta__item" style="--i:0; --rot:-2deg">
+            <a class="ruta__card" href="#demo">
+              <span class="ruta__sem">Parte 1 · 00:00–00:40</span>
+              <span class="ruta__tit">Campaña sin público Advantage, en vivo, y dudas sobre Meta</span>
+              <span class="ruta__clases">Bloques 1 y 2</span>
+            </a>
+            <svg class="ruta__flecha" viewBox="0 0 110 56" aria-hidden="true" focusable="false">
+              <path pathLength="1" d="M8 4c22 4 62 10 82 40"/>
+              <path pathLength="1" d="M78 41l13 6 2-14"/>
+            </svg>
+          </li>
+          <li class="ruta__item" style="--i:1; --rot:1.6deg">
+            <a class="ruta__card" href="#contactos">
+              <span class="ruta__sem">Parte 2 · 00:40–01:15</span>
+              <span class="ruta__tit">Contactos más interesados, puntuación de Meta y casos prácticos</span>
+              <span class="ruta__clases">Bloques 3 a 5</span>
+            </a>
+            <svg class="ruta__flecha" viewBox="0 0 110 56" aria-hidden="true" focusable="false">
+              <path pathLength="1" d="M8 4c22 4 62 10 82 40"/>
+              <path pathLength="1" d="M78 41l13 6 2-14"/>
+            </svg>
+          </li>
+          <li class="ruta__item" style="--i:2; --rot:-1.2deg">
+            <a class="ruta__card" href="#consultas">
+              <span class="ruta__sem">Cierre · 01:15–01:30</span>
+              <span class="ruta__tit">Dudas particulares y consultas finales</span>
+              <span class="ruta__clases">Bloque 6 y cierre</span>
+            </a>
+          </li>
+        </ol>
+      </div>
+
+      <p class="vertical" aria-hidden="true">Clase 7 · Formación comercial digital</p>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ========== RECORRIDO Y CRONOGRAMA ========== -->
+    <section class="recorrido" id="recorrido" data-seccion="·" data-titulo="El recorrido de hoy" aria-labelledby="t-recorrido">
+      <div class="wrap">
+        <div class="recorrido__top">
+          <div>
+            <h2 class="titular" id="t-recorrido">Más control no es más filtros: <strong>es elegir con criterio</strong></h2>
+            <p class="intro">Hoy es una clase <strong>principalmente práctica.</strong> No repetimos lo básico: vemos las herramientas en vivo y resolvemos situaciones que surgieron de las consultas de los asesores.</p>
+            <div class="puente6" aria-hidden="true">
+              <span class="puente6__item">Clase 6<b>Decidir qué optimizar</b></span>
+              <span class="puente6__flecha">→</span>
+              <span class="puente6__item puente6__item--hoy">Clase 7<b>Segmentar con más control</b></span>
+            </div>
+          </div>
+          <div class="poder">
+            <h3 class="sub">Lo que vamos a lograr</h3>
+            <ul class="lista">
+              <li>Comprender cómo se configura una audiencia manual cuando la opción está disponible.</li>
+              <li>Definir un público sin limitarlo innecesariamente.</li>
+              <li>Saber dónde encontrar más controles de edición.</li>
+              <li>Interpretar las recomendaciones de Meta sin confundirlas con resultados.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Cronograma con cronómetro: la profesora lo inicia y la página marca el bloque en curso -->
+        <div class="crono" id="cronograma" data-crono data-crono-total="90">
+          <div class="crono__cab">
+            <div>
+              <h3 class="sub">Recorrido de los 90 minutos</h3>
+              <p class="crono__ayuda">Iniciá el cronómetro al empezar: el bloque en curso se marca solo y queda visible en la barra de arriba.</p>
+            </div>
+            <div class="crono__panel" data-crono-panel>
+              <p class="crono__reloj"><span data-crono-tiempo>00:00</span><span class="crono__total"> / 90:00</span></p>
+              <p class="crono__ahora" data-crono-ahora>Cronómetro detenido</p>
+              <div class="crono__btns">
+                <button class="btn btn--azul" type="button" data-crono-play>Iniciar</button>
+                <button class="btn btn--linea" type="button" data-crono-reset>Reiniciar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="crono__barra" aria-hidden="true" data-crono-barra>
+            <span style="--m:25">1</span><span style="--m:15">2</span><span style="--m:15">3</span><span style="--m:5">4</span><span style="--m:15">5</span><span style="--m:15">6</span>
+            <i class="crono__aguja" data-crono-aguja></i>
+          </div>
+          <div class="crono__partes" aria-hidden="true">
+            <span style="--m:40">Parte 1 · 40 min</span><span style="--m:35">Parte 2 · 35 min</span><span style="--m:15">Consultas</span>
+          </div>
+
+          <ol class="agenda" data-agenda>
+            <li data-min="0" data-dur="25"><span class="agenda__h">00:00–00:25</span><span class="agenda__d">25 min</span><a href="#demo">Campañas sin público Advantage: demostración en vivo</a></li>
+            <li data-min="25" data-dur="15"><span class="agenda__h">00:25–00:40</span><span class="agenda__d">15 min</span><a href="#dudas">Dudas sobre campañas y herramientas de Meta</a></li>
+            <li data-min="40" data-dur="15"><span class="agenda__h">00:40–00:55</span><span class="agenda__d">15 min</span><a href="#contactos">Cómo atraer contactos más interesados</a></li>
+            <li data-min="55" data-dur="5"><span class="agenda__h">00:55–01:00</span><span class="agenda__d">5 min</span><a href="#puntuacion">Cómo interpretar la puntuación de Meta</a></li>
+            <li data-min="60" data-dur="15"><span class="agenda__h">01:00–01:15</span><span class="agenda__d">15 min</span><a href="#casos">Actividad práctica: situaciones reales de campañas</a></li>
+            <li data-min="75" data-dur="15"><span class="agenda__h">01:15–01:30</span><span class="agenda__d">15 min</span><a href="#consultas">Dudas particulares y consultas finales</a></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    <!-- ========== /RECORRIDO ========== -->
+
+    <!-- ========== PARTE 1 ========== -->
+    <div class="parte" aria-hidden="true">
+      <div class="wrap parte__fila">
+        <span class="parte__n">1</span>
+        <p class="parte__txt"><span>Parte 1 · 40 min</span>Control y herramientas</p>
+      </div>
+    </div>
+
+    <!-- ========== BLOQUE 1. CAMPAÑA SIN PÚBLICO ADVANTAGE ========== -->
+    <section class="bloque" id="demo" data-seccion="1" data-titulo="Campaña sin público Advantage" aria-labelledby="t-demo">
+      <div class="wrap">
+        <div class="dos dos--texto">
+          <div>
+            <p class="num-sec">Bloque 1 · 25 min</p>
+            <h2 class="titular" id="t-demo">Crear una campaña <strong>sin público Advantage</strong></h2>
+          </div>
+          <div class="texto">
+            <p>Configurar la audiencia manualmente da <strong>más control sobre ciertos criterios.</strong> No garantiza por sí solo que todas las personas que escriban estén interesadas o vayan a contratar.</p>
+          </div>
+        </div>
+
+        <!-- Demostración en vivo: guion para seguirla, no un tutorial interactivo -->
+        <aside class="pantalla" aria-label="Demostración en vivo dirigida por la capacitadora">
+          <div class="pantalla__barra">
+            <span class="pantalla__puntos" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="pantalla__url">Administrador de anuncios · pantalla compartida</span>
+            <span class="pantalla__vivo">En vivo</span>
+          </div>
+          <div class="pantalla__cuerpo">
+            <p class="pantalla__lbl">Demostración dirigida por la capacitadora</p>
+            <p>Mirá la pantalla compartida: este es el orden que vamos a seguir. No hace falta que hagas los pasos ahora.</p>
+            <ol class="guion7">
+              <li><b>Ingresar</b>Abrir el Administrador de anuncios y comenzar una campaña.</li>
+              <li><b>Objetivo</b>Elegirlo y avanzar hasta el conjunto de anuncios y el público.</li>
+              <li class="guion7__clave"><b>Público</b>Ubicar la configuración de público Advantage y la alternativa original o manual, si está disponible.</li>
+              <li><b>Ubicación</b>Configurar las zonas donde el asesor realmente puede ofrecer el servicio.</li>
+              <li><b>Criterios</b>Revisar edad, género e intereses, según las opciones que muestre la cuenta.</li>
+              <li><b>Tamaño</b>Mirar el tamaño estimado y qué implica una audiencia más acotada.</li>
+              <li><b>Anuncio</b>Configurarlo y repasar los puntos esenciales antes de publicar.</li>
+            </ol>
+          </div>
+        </aside>
+        <p class="fict6 nota7">Las opciones pueden variar según el objetivo, el tipo de campaña, la cuenta, la región y las actualizaciones de Meta. Puede que tu pantalla no se vea igual.</p>
+
+        <!-- Firma de la clase: el público que se abre y se cierra -->
+        <div class="foco7" data-foco>
+          <div class="foco7__txt">
+            <p class="etiqueta">Probalo</p>
+            <h3 class="sub">¿Qué pasa cuando acoto el público?</h3>
+            <div class="seg seg--claro foco7__seg js-solo" role="group" aria-label="Amplitud del público">
+              <button type="button" class="seg__btn" aria-pressed="false" data-foco-v="abierto">Muy abierto</button>
+              <button type="button" class="seg__btn" aria-pressed="true" data-foco-v="criterio">Con criterio</button>
+              <button type="button" class="seg__btn" aria-pressed="false" data-foco-v="cerrado">Muy limitado</button>
+            </div>
+            <div class="foco7__res" aria-live="polite">
+              <p data-foco-txt="abierto"><strong>Mucho alcance, poca relación.</strong> Meta tiene más personas para elegir, pero el mensaje puede llegar a muchas que no necesitan el servicio.</p>
+              <p data-foco-txt="criterio"><strong>Cada criterio tiene una razón.</strong> El público se relaciona con el servicio y la cobertura, y conserva espacio para que la campaña entregue y crezca.</p>
+              <p data-foco-txt="cerrado"><strong>Queda poca gente a quien mostrarle el anuncio.</strong> Puede dificultar la entrega o el crecimiento, sobre todo con un presupuesto limitado.</p>
+            </div>
+            <p class="foco7__nota">Representación ilustrativa: no son datos de una cuenta.</p>
+          </div>
+          <div class="foco7__vis" data-foco-vis data-v="criterio" aria-hidden="true">
+            <div class="foco7__puntos" data-foco-puntos></div>
+            <span class="foco7__aro"></span>
+          </div>
+        </div>
+
+        <!-- Intereses: primero el perfil, después el criterio -->
+        <div class="inter7" data-inter>
+          <div class="inter7__cab">
+            <div>
+              <p class="etiqueta">Intereses con una razón</p>
+              <h3 class="sub">Primero el perfil, después los intereses</h3>
+              <p class="inter7__ayuda">Ni dos o tres intereses al azar, ni decenas sin relación. Antes de elegir, definí a quién buscás.</p>
+            </div>
+            <p class="inter7__perfil"><span>Perfil ficticio</span>Persona que trabaja desde su casa y necesita una conexión estable para hacer videollamadas.</p>
+          </div>
+          <p class="inter7__q js-solo">¿Cuáles tienen relación con este perfil? Tocá cada uno para ver la razón.</p>
+          <ul class="inter7__lista">
+            <li><button type="button" class="inter7__op" aria-expanded="false" data-tipo="si"><b>Trabajo remoto</b><span class="inter7__fb">Tiene relación: describe directamente la actividad del perfil.</span></button></li>
+            <li><button type="button" class="inter7__op" aria-expanded="false" data-tipo="no"><b>Recetas de cocina</b><span class="inter7__fb">Sin una razón clara: le puede gustar a cualquiera y no dice nada de su necesidad de conexión.</span></button></li>
+            <li><button type="button" class="inter7__op" aria-expanded="false" data-tipo="si"><b>Trabajo independiente</b><span class="inter7__fb">Tiene relación: muchas personas independientes trabajan desde su casa.</span></button></li>
+            <li><button type="button" class="inter7__op" aria-expanded="false" data-tipo="quiza"><b>Tecnología</b><span class="inter7__fb">Depende: es muy amplio. Pensá si aporta algo que los otros criterios no cubren.</span></button></li>
+            <li><button type="button" class="inter7__op" aria-expanded="false" data-tipo="si"><b>Videoconferencias</b><span class="inter7__fb">Tiene relación: es justamente el uso para el que necesita estabilidad.</span></button></li>
+            <li><button type="button" class="inter7__op" aria-expanded="false" data-tipo="no"><b>Moda</b><span class="inter7__fb">Sin relación: suma personas, pero no acerca al perfil que buscamos.</span></button></li>
+          </ul>
+          <p class="inter7__nota">Son ideas para pensar el criterio. No todos los intereses aparecen en todas las cuentas o mercados.</p>
+        </div>
+
+        <!-- Criterios que deben quedar claros -->
+        <div class="pub6">
+          <div class="pub6__item">
+            <p class="pub6__tit">Público y presupuesto van juntos</p>
+            <p>Un público muy reducido con un presupuesto limitado puede tener dificultades para generar suficiente entrega.</p>
+            <p class="pub6__clave">Aumentar el presupuesto no garantiza contactos de mejor calidad.</p>
+          </div>
+          <div class="pub6__item">
+            <p class="pub6__tit">Más acotado, menos personas</p>
+            <p>Cada criterio que agregamos reduce el universo de personas al que Meta puede llegar.</p>
+            <p class="pub6__clave">Si no podés explicar por qué está un criterio, revisalo.</p>
+          </div>
+          <div class="pub6__item pub6__item--ok">
+            <p class="pub6__tit">Control no es garantía</p>
+            <p>La segmentación manual orienta mejor ciertos criterios. No filtra perfectamente a cada persona que escribe.</p>
+            <p class="pub6__clave">El control ayuda a decidir; los contactos se siguen revisando.</p>
+          </div>
+        </div>
+
+        <!-- Tutorial complementario: posterior, separado de la demostración -->
+        <div class="tuto7" id="tutorial">
+          <span class="tuto7__ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4M8.5 12.5h7M8.5 16h5"/></svg></span>
+          <div>
+            <p class="tuto7__tag">Material complementario · Consulta posterior</p>
+            <h3 class="sub">Tutorial: crear una campaña sin público Advantage, paso a paso</h3>
+            <p>Para repetir el procedimiento por tu cuenta o repasarlo si no pudiste seguir la demostración. <strong>No reemplaza lo que vemos en vivo.</strong></p>
+          </div>
+          <p class="tuto7__estado">La capacitadora lo comparte antes de terminar la capacitación</p>
+        </div>
+      </div>
+    </section>
+    <!-- ========== /BLOQUE 1 ========== -->
+
+    <!-- ========== BLOQUE 2. DUDAS ========== -->
+    <section class="bloque bloque--blanco" id="dudas" data-seccion="2" data-titulo="Dudas sobre campañas y Meta" aria-labelledby="t-dudas">
+      <div class="wrap">
+        <div class="dos dos--texto">
+          <div>
+            <p class="num-sec">Bloque 2 · 15 min</p>
+            <h2 class="titular" id="t-dudas">Dudas sobre campañas <strong>y herramientas de Meta</strong></h2>
+          </div>
+          <div class="texto">
+            <p>Tres preguntas que surgieron en las consultas de los asesores. <strong>Elegí una para ver la respuesta.</strong></p>
+          </div>
+        </div>
+
+        <div class="dudas7" data-tabs-box>
+          <div class="dudas7__tabs" role="tablist" aria-label="Dudas frecuentes" data-tabs>
+            <button type="button" class="dudas7__tab" role="tab" id="tab-d1" aria-controls="duda-zonas" aria-selected="true"><span>A</span>¿Por qué me escriben de otras zonas si segmenté?</button>
+            <button type="button" class="dudas7__tab" role="tab" id="tab-d2" aria-controls="duda-radio" aria-selected="false" tabindex="-1"><span>B</span>¿Por qué aparece un radio de 40 km en WhatsApp?</button>
+            <button type="button" class="dudas7__tab" role="tab" id="tab-d3" aria-controls="duda-imagen" aria-selected="false" tabindex="-1"><span>C</span>¿Por qué no puedo cambiar la imagen desde el teléfono?</button>
+          </div>
+
+          <!-- A -->
+          <article class="ej6" id="duda-zonas" role="tabpanel" aria-labelledby="tab-d1">
+            <h3 class="ej6__tit">¿Por qué llegan mensajes de otras zonas si segmenté mi campaña?</h3>
+            <p class="ej6__intro">La segmentación geográfica <strong>ayuda a orientar la entrega,</strong> pero no garantiza que nunca llegue una consulta desde otra zona.</p>
+            <div class="par7">
+              <div class="par7__item"><p class="par7__lbl">La que usa Meta</p><p class="par7__tit">Ubicación para orientar anuncios</p><p>Es la que Meta utiliza para decidir a quién mostrarle el anuncio.</p></div>
+              <span class="par7__signo" aria-hidden="true">≠</span>
+              <div class="par7__item"><p class="par7__lbl">La que cuenta la persona</p><p class="par7__tit">Ubicación que declara al escribir</p><p>Es la zona donde dice que vive o donde quiere el servicio. Puede ser otra.</p></div>
+            </div>
+            <p class="sub ej6__sub">Qué revisar</p>
+            <ol class="consigna5__lista dudas7__pasos">
+              <li>Qué ubicación quedó configurada realmente en el conjunto de anuncios.</li>
+              <li>Si hay opciones de expansión o Advantage activas.</li>
+              <li>Si la persona está dentro de tu zona de cobertura, antes de continuar la gestión.</li>
+            </ol>
+          </article>
+
+          <!-- B -->
+          <article class="ej6" id="duda-radio" role="tabpanel" aria-labelledby="tab-d2">
+            <h3 class="ej6__tit">¿Por qué al promocionar desde WhatsApp aparece un radio de 40 km?</h3>
+            <div class="radio7">
+              <div class="radio7__mapa" aria-hidden="true"><i></i><i></i><i></i><b>40 km</b></div>
+              <p>Las herramientas simplificadas de promoción pueden traer <strong>configuraciones predeterminadas</strong> o menos opciones de segmentación. Un radio amplio puede incluir zonas donde no tenés cobertura.</p>
+            </div>
+            <div class="alt6 alt7">
+              <div class="alt6__item">
+                <p class="alt6__tag">Promoción simplificada</p>
+                <p class="alt6__tit">Desde WhatsApp</p>
+                <ul class="lista"><li>Menos pasos para publicar.</li><li>Puede traer valores predeterminados.</li><li>Suele tener menos opciones de segmentación.</li></ul>
+              </div>
+              <div class="alt6__item alt7__item--ok">
+                <p class="alt6__tag">Más controles</p>
+                <p class="alt6__tit">Desde el Administrador de anuncios</p>
+                <ul class="lista"><li>Más pasos de configuración.</li><li>Suele tener más controles de ubicación y público.</li><li>Permite revisar cada decisión antes de publicar.</li></ul>
+              </div>
+            </div>
+            <p class="ej6__nota">No todas las cuentas o promociones muestran exactamente el mismo radio: la interfaz y las opciones pueden variar.</p>
+          </article>
+
+          <!-- C -->
+          <article class="ej6" id="duda-imagen" role="tabpanel" aria-labelledby="tab-d3">
+            <h3 class="ej6__tit">¿Por qué no puedo cambiar la imagen de una campaña desde el teléfono?</h3>
+            <p class="ej6__intro">Depende de <strong>cómo se creó</strong> la promoción, del <strong>estado del anuncio</strong> y de la <strong>herramienta</strong> que uses para editarlo.</p>
+            <div class="alt6">
+              <div class="alt6__item">
+                <p class="alt6__tag">Botón «Promocionar»</p>
+                <p class="alt6__tit">Publicación promocionada</p>
+                <p>Parte de una publicación que ya existe. No es lo mismo que un anuncio creado desde el Administrador de anuncios.</p>
+              </div>
+              <div class="alt6__item">
+                <p class="alt6__tag">En el teléfono</p>
+                <p class="alt6__tit">Aplicación de Ads Manager</p>
+                <p>Permite algunas modificaciones, pero no necesariamente todas. No es correcto decir que desde el teléfono nunca se puede editar.</p>
+              </div>
+              <div class="alt6__item alt7__item--ok">
+                <p class="alt6__tag">En la computadora</p>
+                <p class="alt6__tit">Administrador de anuncios</p>
+                <p>Suele ofrecer controles más completos para editar el anuncio y reemplazar la creatividad.</p>
+              </div>
+            </div>
+            <p class="ej6__nota">Para saber qué pasó en un caso particular hay que revisar esa campaña. Si el tiempo lo permite, vemos en pantalla dónde se edita el anuncio desde la computadora.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- ========== /BLOQUE 2 ========== -->
+
+    <!-- ========== PARTE 2 ========== -->
+    <div class="parte" aria-hidden="true">
+      <div class="wrap parte__fila">
+        <span class="parte__n">2</span>
+        <p class="parte__txt"><span>Parte 2 · 35 min</span>Contactos, puntuación y casos</p>
+      </div>
+    </div>
+
+    <!-- ========== BLOQUE 3. CONTACTOS MÁS INTERESADOS ========== -->
+    <section class="bloque" id="contactos" data-seccion="3" data-titulo="Atraer contactos más interesados" aria-labelledby="t-contactos">
+      <div class="wrap">
+        <div class="dos dos--texto">
+          <div>
+            <p class="num-sec">Bloque 3 · 15 min</p>
+            <h2 class="titular" id="t-contactos">Cómo atraer contactos <strong>más interesados</strong></h2>
+          </div>
+          <div class="texto">
+            <p>No existe una configuración que filtre perfectamente a todos los contactos. Sí podemos <strong>acercar la campaña</strong> a quien realmente podría necesitar el servicio, revisando tres cosas.</p>
+          </div>
+        </div>
+
+        <ol class="sec6 tres7" data-reveal aria-label="Tres cosas para revisar">
+          <li class="sec6__paso" style="--i:0"><span class="sec6__n">A</span><span class="sec6__tit">El público</span><span class="sec6__txt">¿A quién le puede servir y por qué?</span></li>
+          <li class="sec6__paso" style="--i:1"><span class="sec6__n">B</span><span class="sec6__tit">El anuncio</span><span class="sec6__txt">¿Se entiende qué ofrecemos y para quién es?</span></li>
+          <li class="sec6__paso" style="--i:2"><span class="sec6__n">C</span><span class="sec6__tit">El presupuesto</span><span class="sec6__txt">¿Alcanza para el público que definimos?</span></li>
+        </ol>
+
+        <!-- A. Armador de perfil -->
+        <form class="ficha5 perfil7" data-perfil onsubmit="return false" aria-labelledby="t-perfil">
+          <div class="ficha5__cab">
+            <div>
+              <p class="etiqueta">A · El público</p>
+              <h3 class="sub" id="t-perfil">Describí a quién buscás, antes de abrir Meta</h3>
+              <p class="ficha5__ayuda">Se guarda solo en este navegador. Describí un tipo de persona o negocio, no a un cliente real.</p>
+            </div>
+            <div class="ficha5__acc js-solo">
+              <button type="button" class="btn btn--azul btn--chico" data-perfil-copiar><svg class="ico-btn" aria-hidden="true" focusable="false"><use href="#i-copiar"/></svg>Copiar el perfil</button>
+              <button type="button" class="btn btn--linea btn--chico" data-perfil-borrar>Borrar</button>
+            </div>
+          </div>
+          <p class="ficha5__msg" data-perfil-msg aria-live="polite"></p>
+          <div class="perfil7__grid">
+            <div class="perfil7__campos">
+              <label class="ficha5__campo"><span>Tipo de persona o negocio</span><input type="text" data-perfil-c="quien" maxlength="120" placeholder="Ej.: un negocio pequeño de barrio"></label>
+              <label class="ficha5__campo"><span>¿Para qué necesita el servicio?</span><input type="text" data-perfil-c="necesidad" maxlength="140" placeholder="Ej.: cobrar y atender pedidos en línea"></label>
+              <label class="ficha5__campo"><span>¿En qué zona con cobertura está?</span><input type="text" data-perfil-c="zona" maxlength="100" placeholder="Ej.: las zonas donde puedo ofrecer el servicio"></label>
+              <label class="ficha5__campo"><span>Actividades, profesiones, sectores o intereses relacionados</span><input type="text" data-perfil-c="intereses" maxlength="160" placeholder="Ej.: comercio, emprendimientos"></label>
+            </div>
+            <div class="perfil7__vista js-solo">
+              <p class="perfil7__lbl">Tu público, en una frase</p>
+              <p class="perfil7__frase">Busco llegar a <b data-perfil-v="quien">un negocio pequeño de barrio</b> que necesita el servicio para <b data-perfil-v="necesidad">cobrar y atender pedidos en línea</b>, en <b data-perfil-v="zona">las zonas donde puedo ofrecer el servicio</b>. Voy a explorar criterios relacionados con <b data-perfil-v="intereses">comercio, emprendimientos</b>.</p>
+              <p class="perfil7__nota">Un interés no equivale a ingresos, capacidad económica ni intención de compra.</p>
+            </div>
+          </div>
+        </form>
+
+        <!-- B. El anuncio: general vs. claro -->
+        <div class="benef6">
+          <div class="benef6__txt">
+            <p class="etiqueta">B · El anuncio</p>
+            <h3 class="sub">Un mensaje general atrae consultas generales</h3>
+            <p class="intro">Si queda claro qué se ofrece y para quién, la persona puede reconocerse en el anuncio, o darse cuenta de que no es para ella.</p>
+          </div>
+          <div class="benef6__vs">
+            <div class="benef6__caja benef6__caja--mal">
+              <p class="benef6__lbl">Demasiado general</p>
+              <p>«¡Tenemos lo que buscás! Las mejores promociones. Escribinos ya.»</p>
+            </div>
+            <div class="benef6__caja benef6__caja--bien">
+              <p class="benef6__lbl">Claro</p>
+              <p class="benef6__sub">Servicio y para quién</p>
+              <p>Internet para quienes trabajan desde casa.</p>
+              <p class="benef6__sub">Beneficio y condición</p>
+              <p>[Beneficio concreto]. Disponible según cobertura.</p>
+              <p class="benef6__sub">Qué hacer</p>
+              <p>Escribinos tu zona por WhatsApp y te confirmamos si llega.</p>
+            </div>
+          </div>
+        </div>
+        <p class="fict6">Textos ilustrativos: no son piezas reales de Liberty.</p>
+
+        <form class="diario anuncio7" data-check onsubmit="return false" aria-labelledby="t-check">
+          <div class="diario__cab">
+            <div>
+              <h3 class="sub" id="t-check">Revisá un anuncio que estés usando</h3>
+              <p class="diario__cuenta js-solo" aria-live="polite"><span data-check-n>0</span> de <span data-check-total>5</span> revisados</p>
+            </div>
+          </div>
+          <span class="diario__barra js-solo" aria-hidden="true"><span data-check-barra></span></span>
+          <fieldset class="diario__grupo" aria-label="Revisión del anuncio">
+            <label><input type="checkbox">Dice con claridad qué servicio se ofrece.</label>
+            <label><input type="checkbox">Se entiende para quién puede ser útil.</label>
+            <label><input type="checkbox">Destaca beneficios concretos, no frases generales.</label>
+            <label><input type="checkbox">Incluye cobertura, condiciones o características importantes, cuando corresponde.</label>
+            <label><input type="checkbox">El llamado a la acción explica qué hacer si le interesa.</label>
+          </fieldset>
+          <p class="diario__ok js-solo" data-check-ok hidden>El mensaje está claro. Ahora comprobá que hable del mismo perfil que definiste en el público.</p>
+        </form>
+
+        <!-- C. Presupuesto -->
+        <div class="presu7">
+          <div>
+            <p class="etiqueta">C · El presupuesto</p>
+            <h3 class="sub">Si el público es muy específico, dale con qué trabajar</h3>
+          </div>
+          <ul class="presu7__lista">
+            <li><b>Suficiente presupuesto y tiempo</b>Una audiencia muy específica puede necesitarlos para lograr una entrega adecuada.</li>
+            <li><b>¿Quedó demasiado reducido?</b>Revisá si todos los criterios son necesarios o si podés ampliar sin perder relevancia.</li>
+            <li><b>Ajustes graduales</b>Según la situación de la campaña. Por sí solos no garantizan mejores contactos.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <!-- ========== /BLOQUE 3 ========== -->
+
+    <!-- ========== BLOQUE 4. PUNTUACIÓN DE META ========== -->
+    <section class="bloque bloque--blanco" id="puntuacion" data-seccion="4" data-titulo="La puntuación de Meta" aria-labelledby="t-puntuacion">
+      <div class="wrap">
+        <div class="dos dos--texto">
+          <div>
+            <p class="num-sec">Bloque 4 · 5 min</p>
+            <h2 class="titular" id="t-puntuacion">Cómo interpretar <strong>la puntuación de Meta</strong></h2>
+          </div>
+          <div class="texto">
+            <p>La puntuación refleja <strong>recomendaciones u oportunidades de configuración</strong> que Meta identifica. No mide directamente la calidad real de los contactos ni las ventas.</p>
+          </div>
+        </div>
+
+        <div class="punt7" data-punt>
+          <p class="punt7__ayuda js-solo">Tocá una puntuación: ¿qué nos dice sobre los resultados?</p>
+          <div class="punt7__aros" role="group" aria-label="Ejemplos de puntuación">
+            <button type="button" class="punt7__aro" style="--v:100" aria-pressed="false" data-punt-v="100"><span>100%</span></button>
+            <button type="button" class="punt7__aro" style="--v:82" aria-pressed="false" data-punt-v="82"><span>82%</span></button>
+            <button type="button" class="punt7__aro" style="--v:70" aria-pressed="false" data-punt-v="70"><span>70%</span></button>
+            <button type="button" class="punt7__aro" style="--v:60" aria-pressed="false" data-punt-v="60"><span>60%</span></button>
+            <button type="button" class="punt7__aro" style="--v:50" aria-pressed="false" data-punt-v="50"><span>50%</span></button>
+          </div>
+          <p class="punt7__res" data-punt-res aria-live="polite"><strong>La puntuación no equivale al rendimiento de la campaña.</strong> Ni 100% asegura buenos resultados, ni 50% significa automáticamente que esté funcionando mal.</p>
+        </div>
+
+        <div class="par7 punt7__par">
+          <div class="par7__item"><p class="par7__lbl">Sí es</p><p class="par7__tit">Una lista de sugerencias</p><p>Se evalúan según el objetivo y la estrategia del asesor. No es obligatorio activarlas todas.</p></div>
+          <span class="par7__signo" aria-hidden="true">≠</span>
+          <div class="par7__item"><p class="par7__lbl">No es</p><p class="par7__tit">Una nota de tu campaña</p><p>Para saber cómo va, mirá los contactos reales que recibís, no solo el porcentaje.</p></div>
+        </div>
+      </div>
+    </section>
+    <!-- ========== /BLOQUE 4 ========== -->
+
+    <!-- ========== BLOQUE 5. CASOS ========== -->
+    <section class="bloque" id="casos" data-seccion="5" data-titulo="Situaciones reales de campañas" aria-labelledby="t-casos">
+      <div class="wrap">
+        <div class="dos dos--texto">
+          <div>
+            <p class="num-sec">Bloque 5 · 15 min</p>
+            <h2 class="titular" id="t-casos">Actividad práctica: <strong>¿qué revisarías?</strong></h2>
+            <p class="modo"><span class="modo__dot" aria-hidden="true"></span>Actividad en grupo · sin nota</p>
+          </div>
+          <div class="texto">
+            <p>Leé la situación, pensá qué revisarías y anotalo. <strong>Después</strong> abrí la orientación y compará. Los casos son ficticios.</p>
+          </div>
+        </div>
+
+        <div class="ejs6" data-tabs-box>
+          <div class="seg seg--claro ejs6__tabs casos7__tabs" role="tablist" aria-label="Casos" data-tabs>
+            <button type="button" class="seg__btn" role="tab" id="tab-c1" aria-controls="caso-1" aria-selected="true">1 · Fuera de cobertura</button>
+            <button type="button" class="seg__btn" role="tab" id="tab-c2" aria-controls="caso-2" aria-selected="false" tabindex="-1">2 · Casi no entrega</button>
+            <button type="button" class="seg__btn" role="tab" id="tab-c3" aria-controls="caso-3" aria-selected="false" tabindex="-1">3 · Solo curiosidad</button>
+          </div>
+
+          <article class="ej6" id="caso-1" role="tabpanel" aria-labelledby="tab-c1">
+            <p class="ej6__n">Caso 1</p>
+            <h3 class="ej6__tit">Consultas fuera de cobertura</h3>
+            <p class="caso7__sit">Un asesor recibe mensajes de personas de zonas donde no puede ofrecer el servicio.</p>
+            <div class="caso7__grid">
+              <ul class="preg5"><li>¿Qué revisarías en la configuración geográfica?</li><li>¿Qué otros elementos podrían explicar esas consultas?</li></ul>
+              <label class="ficha5__campo"><span>Lo que yo revisaría</span><textarea rows="4" data-caso="1" maxlength="500"></textarea></label>
+            </div>
+            <details class="lectura5"><summary>Ver la orientación</summary><div class="lectura5__cuerpo"><ul class="lista">
+              <li>La ubicación que quedó realmente configurada en el conjunto de anuncios.</li>
+              <li>Si hay opciones de expansión o Advantage activas.</li>
+              <li>Si se promocionó con una herramienta simplificada, con un radio predeterminado.</li>
+              <li>Que la ubicación que usa Meta puede no ser la que la persona declara al escribir.</li>
+              <li>Si el anuncio menciona la cobertura.</li>
+            </ul></div></details>
+          </article>
+
+          <article class="ej6" id="caso-2" role="tabpanel" aria-labelledby="tab-c2">
+            <p class="ej6__n">Caso 2</p>
+            <h3 class="ej6__tit">Público demasiado limitado</h3>
+            <p class="caso7__sit">Un asesor creó una audiencia manual con muy pocos intereses y la campaña casi no entrega.</p>
+            <div class="caso7__grid">
+              <ul class="preg5"><li>¿Qué criterios revisarías?</li><li>¿Qué se podría ampliar sin agregar intereses irrelevantes?</li><li>¿Cómo influye el presupuesto?</li></ul>
+              <label class="ficha5__campo"><span>Lo que yo revisaría</span><textarea rows="4" data-caso="2" maxlength="500"></textarea></label>
+            </div>
+            <details class="lectura5"><summary>Ver la orientación</summary><div class="lectura5__cuerpo"><ul class="lista">
+              <li>El tamaño estimado del público y si cada criterio es realmente necesario.</li>
+              <li>Volver al perfil: qué otras actividades, profesiones o necesidades tienen relación con el servicio.</li>
+              <li>Si edad, género o ubicación están más cerrados de lo que hace falta, sin salir de la cobertura.</li>
+              <li>Un público muy reducido con poco presupuesto puede tener dificultades para entregar. Aumentarlo no garantiza mejores contactos.</li>
+            </ul></div></details>
+          </article>
+
+          <article class="ej6" id="caso-3" role="tabpanel" aria-labelledby="tab-c3">
+            <p class="ej6__n">Caso 3</p>
+            <h3 class="ej6__tit">Consultas poco relacionadas con el servicio</h3>
+            <p class="caso7__sit">Llegan mensajes de personas que preguntan por curiosidad o que no parecen necesitar el servicio.</p>
+            <div class="caso7__grid">
+              <ul class="preg5"><li>¿Qué revisarías del público?</li><li>¿Qué información del anuncio podría aclarar mejor la oferta?</li></ul>
+              <label class="ficha5__campo"><span>Lo que yo revisaría</span><textarea rows="4" data-caso="3" maxlength="500"></textarea></label>
+            </div>
+            <details class="lectura5"><summary>Ver la orientación</summary><div class="lectura5__cuerpo"><ul class="lista">
+              <li>Si el público parte de un perfil concreto o de intereses sin relación con el servicio.</li>
+              <li>Si el anuncio dice qué se ofrece y para quién puede ser útil.</li>
+              <li>Si los beneficios son concretos o el mensaje es demasiado general.</li>
+              <li>Si aparecen la cobertura, las condiciones importantes y un llamado a la acción claro.</li>
+            </ul></div></details>
+          </article>
+        </div>
+        <p class="fict6 nota7">Tus anotaciones se guardan solo en este navegador. No escribas nombres, teléfonos ni datos de clientes.</p>
+      </div>
+    </section>
+    <!-- ========== /BLOQUE 5 ========== -->
+
+    <!-- ========== BLOQUE 6. CONSULTAS ========== -->
+    <section class="bloque bloque--blanco" id="consultas" data-seccion="6" data-titulo="Dudas particulares y consultas" aria-labelledby="t-consultas">
+      <div class="wrap">
+        <div class="dos dos--texto">
+          <div>
+            <p class="num-sec">Bloque 6 · 15 min</p>
+            <h2 class="titular" id="t-consultas">Dudas particulares <strong>y consultas finales</strong></h2>
+          </div>
+          <div class="texto">
+            <p>Un espacio para las preguntas que no aplican a todos y para lo que quedó pendiente del grupo.</p>
+          </div>
+        </div>
+
+        <div class="cap7">
+          <p class="etiqueta">Ejemplo de consulta particular</p>
+          <h3 class="sub">«Quiero llegar a un perfil de mayor capacidad económica»</h3>
+          <p class="intro">Meta <strong>no siempre permite segmentar directamente por nivel de ingresos,</strong> y la disponibilidad de criterios varía. Este es un camino posible:</p>
+          <ol class="integra__lista cap7__pasos" data-reveal>
+            <li style="--i:0"><span class="integra__lbl">1 · Describir</span><p>Qué características tiene el público que buscás.</p></li>
+            <li style="--i:1"><span class="integra__lbl">2 · Justificar</span><p>Por qué ese perfil podría necesitar el servicio.</p></li>
+            <li style="--i:2"><span class="integra__lbl">3 · Explorar</span><p>Profesiones, actividades empresariales, sectores o tipos de negocio disponibles y pertinentes.</p></li>
+            <li style="--i:3"><span class="integra__lbl">4 · Respetar</span><p>Las políticas de Meta y las restricciones de las categorías especiales de anuncios.</p></li>
+          </ol>
+          <div class="cap7__ej">
+            <p>Ejemplos para explorar, no una segmentación garantizada:</p>
+            <ul class="chips"><li>Abogados</li><li>Médicos</li><li>Emprendedores</li><li>Profesionales</li><li>Sectores empresariales</li></ul>
+          </div>
+          <div class="aviso aviso--alerta">
+            <p class="aviso__lbl">Cuidado</p>
+            <p>Que alguien tenga uno de esos intereses <strong>no prueba</strong> que tenga ingresos altos ni intención de compra.</p>
+          </div>
+        </div>
+
+        <!-- Pizarra de consultas del grupo -->
+        <div class="piz7 js-solo" data-piz>
+          <div>
+            <p class="etiqueta">Pizarra del grupo</p>
+            <h3 class="sub">Consultas para resolver hoy</h3>
+            <p class="piz7__ayuda">Anotá las preguntas y marcalas a medida que se responden. Quedan solo en este navegador; no escribas datos de clientes ni de cuentas.</p>
+          </div>
+          <form class="piz7__form" data-piz-form>
+            <input type="text" aria-label="Nueva consulta" maxlength="180" placeholder="Escribí una consulta…" autocomplete="off" data-piz-txt>
+            <button type="submit" class="btn btn--azul">Agregar</button>
+          </form>
+          <p class="piz7__cuenta" data-piz-cuenta aria-live="polite"></p>
+          <ul class="piz7__lista" data-piz-lista></ul>
+        </div>
+      </div>
+    </section>
+    <!-- ========== /BLOQUE 6 ========== -->
+
+    <!-- ========== CIERRE ========== -->
+    <section class="cierre" id="cierre" data-seccion="✓" data-titulo="Cierre de la clase" aria-labelledby="t-cierre">
+      <div class="marco sobre-azul cierre__marco">
+        <div class="wrap">
+          <h2 class="cierre__lbl" id="t-cierre">Cierre de la clase</h2>
+          <p class="cierre__txt">Una campaña puede configurarse con <strong>distintos niveles de automatización o de control manual.</strong> <em>La decisión responde al servicio, la cobertura y el público que queremos alcanzar.</em></p>
+          <ul class="cierre3">
+            <li>Primero definimos el perfil; después elegimos criterios que tengan una razón.</li>
+            <li>El Administrador de anuncios suele dar más controles que las herramientas simplificadas.</li>
+            <li>La puntuación de Meta muestra sugerencias, no resultados.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <!-- ========== /CIERRE ========== -->
+
+    <!-- ========== QUÉ SIGUE ========== -->
+    <section class="bloque bloque--blanco sigue" aria-labelledby="t-sigue">
+      <div class="wrap">
+        <div class="antes sigue__caja">
+          <p class="etiqueta">Qué sigue en la clase 8</p>
+          <h2 class="sub" id="t-sigue">Planificación de nuevas campañas y escalamiento</h2>
+          <p class="intro">Con el público, el mensaje y las herramientas más claros, en la próxima clase vamos a planificar nuevas campañas y trabajar el escalamiento.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== RECURSOS ========== -->
+    <section class="bloque recursos" id="recursos" data-seccion="+" data-titulo="Recursos de consulta y referencias" aria-labelledby="t-recursos">
+      <div class="wrap recursos__grid">
+        <div>
+          <p class="etiqueta">Consulta | Material de apoyo</p>
+          <h2 class="titular" id="t-recursos"><strong>Recursos</strong> de consulta y referencias</h2>
+          <p class="intro">Los ejemplos, perfiles, textos y casos de esta clase son ficticios. No se muestra información de clientes ni de cuentas reales.</p>
+          <div class="aviso">
+            <p class="aviso__lbl">Las opciones de Meta cambian</p>
+            <p>La interfaz y la disponibilidad de cada opción pueden variar según la cuenta, la región, el objetivo y las actualizaciones de Meta. Consultá la ayuda oficial si tu pantalla se ve distinta.</p>
+          </div>
+        </div>
+        <div>
+          <h3 class="sub">Enlaces de consulta</h3>
+          <ul class="links">
+            <li><a href="#tutorial"><span>Material complementario</span>Tutorial: campaña sin público Advantage (se comparte más adelante)</a></li>
+            <li><a href="../propuesta/"><span>CTVS</span>Plan de estudio CTVS</a></li>
+            <li><a href="../"><span>CTVS</span>Clase 1 · El potencial de las ventas digitales</a></li>
+            <li><a href="../clase-2/"><span>CTVS</span>Clase 2 · De la estrategia al lanzamiento</a></li>
+            <li><a href="../clase-3/"><span>CTVS</span>Clase 3 · Seguimiento de campañas y primeras métricas</a></li>
+            <li><a href="../clase-4/"><span>CTVS</span>Clase 4 · Seguimiento de campañas y gestión de contactos</a></li>
+            <li><a href="../clase-5/"><span>CTVS</span>Clase 5 · Método de investigación y diagnóstico de campañas</a></li>
+            <li><a href="../clase-6/"><span>CTVS</span>Clase 6 · Optimización de campañas</a></li>
+            <li><a href="https://www.facebook.com/business/help" target="_blank" rel="noopener"><span>Meta</span>Servicio de ayuda para empresas</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <!-- ========== /RECURSOS ========== -->
+
+  </main>
+
+  <!-- ========== FIRMA ========== -->
+  <footer class="firma">
+    <div class="wrap">
+      <p class="firma__por">Clase preparada por</p>
+      <a class="firma__logo" href="https://www.studiogloz.com/" aria-label="Gloz Studio">
+        <svg aria-hidden="true" focusable="false"><use href="#logo-gloz"/></svg>
+      </a>
+      <p class="firma__lema">Detrás de cada post hay una <em>estrategia.</em></p>
+
+      <ul class="contacto">
+        <li><span>WhatsApp</span><a href="https://wa.me/50662652841" rel="noopener" target="_blank">+506 6265 2841</a></li>
+        <li><span>Correo</span><a href="mailto:holaagloz@gmail.com">holaagloz@gmail.com</a></li>
+        <li><span>Instagram</span><a href="https://www.instagram.com/studiogloz" rel="noopener" target="_blank">@studiogloz</a></li>
+        <li><span>Sitio web</span><a href="https://www.studiogloz.com/" rel="noopener" target="_blank">studiogloz.com</a></li>
+      </ul>
+
+      <div class="firma__pie">
+        <p>CTVS · Formación comercial digital · Clase 7</p>
+        <p>© 2026 Gloz Studio</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=1" defer></script>
+</body>
+</html>
